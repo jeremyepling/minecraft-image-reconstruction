@@ -15,14 +15,33 @@ from benchmark import relative_face_assembly as solver
 from benchmark.expanded_baseline import SOURCE, read, save, digest
 from benchmark.floating_expanded_run import score_export
 from benchmark.floating_selective_replay import assemble_arm, expanded
+from engine.geometry import UNIT, project
 from runtime.mode import image_only
 
 
-ARMS = ('keep-compass', 'keep-owner', 'keep-both')
+ARMS = ('keep-compass', 'keep-owner', 'keep-both', 'area-owner', 'compass-area-owner')
 ARTIFACTS = ('charts.json','assembly.json','oriented-charts.json','reconstruction.zip','aligned-placements.json.gz')
 
 
-def anchored_group(original_factory, original_ids, changed):
+def measured_area(group, charts, shape, *, only_verified):
+    mask = np.zeros(shape, np.uint8)
+    for chart_id in group['origins']:
+        c = charts.get(chart_id)
+        if c is None:
+            continue
+        allowed = set(map(tuple,c['export_uv'])) if 'export_uv' in c else None
+        uv = [(v['u'],v['v']) for v in c['cells'] if (not only_verified or not v.get('fallback')) and
+              (allowed is None or (v['u'],v['v']) in allowed)]
+        if not uv:
+            continue
+        polys = project(np.asarray(c['H']),np.array(uv)[:, None]+UNIT)
+        for quad in polys:
+            if np.isfinite(quad).all() and abs(quad).max()<1e6:
+                cv2.fillConvexPoly(mask,np.rint(quad).astype(np.int32),1)
+    return int(mask.sum())
+
+
+def anchored_group(original_factory, original_ids, changed, visible_charts=None, shape=None):
     def factory(base):
         ordinary = original_factory(base)
         def assemble(charts, **kwargs):
@@ -35,6 +54,11 @@ def anchored_group(original_factory, original_ids, changed):
             eligible = [g for g in groups if set(g['origins']) & original_ids & changed]
             if eligible:
                 target = eligible[0]
+                if visible_charts is not None and not (set(target['origins']) | set(groups[0]['origins'])) <= visible_charts.keys():
+                    return result
+                if visible_charts is not None and measured_area(target,visible_charts,shape,only_verified=True) < measured_area(
+                        groups[0],visible_charts,shape,only_verified=False):
+                    return result
                 result['groups'] = [target]+[g for g in groups if g is not target]
             return result
         return assemble
@@ -67,11 +91,12 @@ def run(job):
             save(dst/'case.json',dict(row,arm=arm,carried_forward=True))
             continue
         with image_only(), ExitStack() as stack, TemporaryDirectory(dir=dst.parent) as tmp:
-            if arm in ('keep-compass','keep-both'):
+            if arm in ('keep-compass','keep-both','compass-area-owner'):
                 stack.enter_context(patch.object(solver,'oriented',lambda charts:solver._walls(charts,anchor_id=anchor)))
-            if arm in ('keep-owner','keep-both'):
+            if arm in ('keep-owner','keep-both','area-owner','compass-area-owner'):
+                by_id = {c['id']:c for c in packet['charts']} if 'area-owner' in arm else None
                 stack.enter_context(patch.object(expanded,'with_visible_export',
-                    anchored_group(expanded.with_visible_export, original_ids, affected)))
+                    anchored_group(expanded.with_visible_export, original_ids, affected, by_id, rgb.shape[:2])))
             temp=Path(tmp)/'export'
             assembly=assemble_arm(packet,planes,rgb,{},2.5,temp,save_trace=True)
             copyfile(base/'charts.json',temp/'charts.json')
