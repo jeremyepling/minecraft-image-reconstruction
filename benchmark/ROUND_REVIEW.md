@@ -33,6 +33,8 @@ For an expensive model, a low-scoring handoff, or a feedback rule, run a small p
 
 Before calling an input perfect, verify its handoff: compare decoded mask ownership at each native pixel center, reproject integer world corners with the recorded camera and state the tolerance, or decode the pack and compare integer cell sets. Report the actual scope. A correct camera used only for reading textures leaves placement untouched. For a removal decision, bypass a single active sub-stage, check it actually changed the intermediate output, and run the remaining stages through export.
 
+Agents can execute bounded local training during an authorized round. Use the [model choice and evaluation guide](FLOATING_MODEL_EVALUATION.md) to choose between a simple rule, a pretrained cue, a learned chooser and a new proposal generator. Freeze the source inputs, model and holdout before independent export scoring.
+
 Use frame-identical controls and the same visible-only scoring and alignment. State the number of views, exact interventions, and any gap between the replay baseline and published packs. A ground-truth mask carries pixel grouping and coverage together; do not attribute a bundled result to a single cue. One-plane-at-a-time gains do not add up to a whole-build ceiling. For a small deterministic bug with a direct reproduction, the focused regression test is usually quicker. [Measured stage handoffs and source-only follow-ups](reviews/pipeline-impact-01/README.md)
 
 ## Floating branch scorecard
