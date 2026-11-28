@@ -30,8 +30,28 @@ def area_at(h, point):
     return abs(np.linalg.det(jacobian(h, uv)))
 
 
-def candidate(chart, all_charts, plane, rgb, sky):
+def child_support(chart, mask):
+    """Limit a split component to the photographed parent pixels in its source-supported UV cells."""
+    y,x = np.nonzero(mask)
+    h = np.asarray(chart['H'])
+    uv = np.floor(project(np.linalg.inv(h),np.column_stack((x,y))+.5)).astype(np.int64)
+    cells = np.asarray(chart.get('export_uv',[(c['u'],c['v']) for c in chart['cells']]),dtype=np.int64)
+    if not len(cells):
+        return np.zeros_like(mask)
+    row_dtype = np.dtype((np.void, 2*uv.itemsize))
+    take = np.isin(np.ascontiguousarray(uv).view(row_dtype).ravel(),
+                   np.ascontiguousarray(cells).view(row_dtype).ravel())
+    result = np.zeros_like(mask)
+    result[y[take],x[take]] = True
+    return result
+
+
+def candidate(chart, all_charts, plane, rgb, sky, *, child=False):
     mask = native_mask(plane, rgb.shape[1::-1])
+    if child:
+        mask = child_support(chart, mask)
+        if mask.sum()<512:
+            return chart, chart, dict(old_cells=len(chart['cells']),selected=None,reason='small child footprint',scores={})
     sample = np.column_stack(np.where(mask)[::-1])[::4]+.5
     at = np.median(sample, axis=0)
     old = np.asarray(chart['H'])
@@ -80,7 +100,7 @@ def candidate(chart, all_charts, plane, rgb, sky):
     return ordinary, verified, log
 
 
-def freeze(entry, baseline, alternate, out):
+def freeze(entry, baseline, alternate, out, split_from=None):
     cid = entry['id']
     folder = baseline/'original'/cid
     da3 = alternate/'original'/cid if alternate else None
@@ -99,10 +119,23 @@ def freeze(entry, baseline, alternate, out):
     rgb = np.asarray(Image.open(path).convert('RGB'))
     sky = sky_support(Image.fromarray(rgb))
     new, strict, logs = [], [], {}
+    prior = {}
+    if split_from is not None:
+        parent = split_from/'harmonic/original'/cid/'charts.json'
+        old_log = read(split_from/'predictions'/f'{cid}.json')
+        if old_log['source_sha256']!=entry['rgb_sha256'] or old_log['v2_charts_sha256']!=digest(folder/'charts.json'):
+            raise ValueError('Prior source inputs differ')
+        prior = {c['id']:c for c in read(parent)['charts']}
+        logs.update(old_log['charts'])
     for c in packet['charts']:
-        if (c['id'] in by_id and len(c['cells'])>=192 and c['confidence']<.15
+        root = c['id'].partition('~p')[0]
+        is_child = split_from is not None and root != c['id'] and root in by_id
+        if c['id'] in logs and c['id'] in prior:
+            updated = checked = prior[c['id']]
+        elif ((c['id'] in by_id or is_child) and len(c['cells'])>=192 and c['confidence']<.15
                 and abs(c['normal_camera'][1])<.67):
-            updated, checked, detail = candidate(c, all_charts, by_id[c['id']], rgb, sky)
+            updated, checked, detail = candidate(c, all_charts, by_id[root if is_child else c['id']], rgb, sky, child=is_child)
+            detail['split_child'] = is_child
             logs[c['id']] = detail
             print(cid, c['id'], detail['selected'], detail.get('ordinary_cells'), flush=True)
         else:
@@ -119,7 +152,7 @@ def run(entry, args):
     cid = entry['id']
     cv2.setNumThreads(1)
     with image_only():
-        packets, planes, rgb = freeze(entry,args.baseline,args.da3,args.out)
+        packets, planes, rgb = freeze(entry,args.baseline,args.da3,args.out,args.split_from)
     src = args.baseline/'original'/cid
     row = read(src/'case.json')
     for arm,packet in zip(ARMS, packets,strict=True):
@@ -165,11 +198,14 @@ if __name__=='__main__':
     p.add_argument('--frame',nargs='+',required=True,help='Identifiers in evaluation order, or all')
     p.add_argument('--v2-only',action='store_true')
     p.add_argument('--single',action='store_true',help='Emit only the production-shaped candidate and carry identical packets forward')
+    p.add_argument('--split-from',type=Path,help='Reuse parent proposals and also fit supported split-child footprints')
     p.add_argument('--workers',type=int,default=1)
     args=p.parse_args()
     cv2.setNumThreads(1)
     if args.v2_only:
         args.da3=None
+    if args.split_from and not (args.v2_only and args.single):
+        p.error('--split-from requires --v2-only and --single')
     entries={e['id']:e for e in read(args.fixtures)['cases']}
     order=list(entries) if args.frame==['all'] else args.frame
     for arm in (('harmonic',) if args.single else ARMS):
