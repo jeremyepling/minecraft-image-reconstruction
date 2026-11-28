@@ -43,7 +43,7 @@ def pencil(segments, anchor, axis):
     return np.r_[vp[:2] + anchor * vp[2]/1000., vp[2]/1000.]
 
 
-def source_rectification(rgb, mask):
+def source_rectification(rgb, mask, scale=.38):
     yy, xx = np.where(mask)
     anchor = np.array([np.median(xx), np.median(yy)])
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
@@ -62,7 +62,6 @@ def source_rectification(rgb, mask):
     corners = project(np.linalg.inv(h), np.c_[xx[::16], yy[::16]])
     low = corners.min(0)-3
     high = corners.max(0)+3
-    scale = .38
     size = np.ceil((high-low)*scale).astype(int)
     if min(size) < 10 or max(size) > 1400:
         return
@@ -74,8 +73,8 @@ def source_rectification(rgb, mask):
             cv2.remap(mask.astype('B'), *maps, cv2.INTER_NEAREST).astype(bool))
 
 
-def template_proposals(rgb, mask):
-    rectified = source_rectification(rgb, mask)
+def template_proposals(rgb, mask, scale=.38):
+    rectified = source_rectification(rgb, mask, scale)
     if rectified is None:
         return [], {}
     h, patch, valid = rectified
@@ -152,8 +151,12 @@ def judge(h, points, mask, rgb):
     # Reward the coverage of coherent, above-threshold native whole sprites.
     area = np.array([abs(cv2.contourArea(q.astype('f'))) for q in quads])
     score = (area*quality**2).mean()*len(bins)/mask.sum()
+    verified_centers = quads[quality>0].mean(1)
+    extent = np.ptp(quads.mean(1), axis=0)
+    span = np.ptp(verified_centers,axis=0) if len(verified_centers) else np.zeros(2)
     return float(score), dict(viable_cells=len(bins), verified=sum(r is not None for r in hits),
-                              tested=len(chosen), mean_corr=float(quality.mean()))
+                              tested=len(chosen), mean_corr=float(quality.mean()),
+                              verified_span_fraction=float(np.linalg.norm(span)/max(1., np.linalg.norm(extent))))
 
 
 def refine(h, mask, rgb, points):
