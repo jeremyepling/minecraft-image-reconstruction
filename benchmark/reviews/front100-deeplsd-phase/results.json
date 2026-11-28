@@ -1,0 +1,2374 @@
+{
+  "dataset": "floating-front-100-v1",
+  "split": "clean full-block noon",
+  "integration_revision": "476f9cc",
+  "source_run_measured_revision": "b0b6e3bfb28c41f3dfa85815afcbfcedd6f529fe",
+  "fixture_sha256": "14d3eabb595f62fe36babd0aa0d24c55b0e586476b00d8d0bfb3b4ad8e79ede0",
+  "phase_probe": [
+    {
+      "id": "front-008-observatory-full-noon",
+      "split": "train",
+      "methods": {
+        "lsd": {
+          "win": 989,
+          "tie": 407,
+          "lose": 739
+        },
+        "canny": {
+          "win": 531,
+          "tie": 780,
+          "lose": 824
+        },
+        "deeplsd": {
+          "win": 430,
+          "tie": 845,
+          "lose": 860
+        }
+      }
+    },
+    {
+      "id": "front-013-windmill-full-noon",
+      "split": "test",
+      "methods": {
+        "lsd": {
+          "win": 35,
+          "tie": 78,
+          "lose": 71
+        },
+        "canny": {
+          "win": 33,
+          "tie": 67,
+          "lose": 84
+        },
+        "deeplsd": {
+          "win": 80,
+          "tie": 48,
+          "lose": 56
+        }
+      }
+    },
+    {
+      "id": "front-014-vault-full-noon",
+      "split": "test",
+      "methods": {
+        "lsd": {
+          "win": 268,
+          "tie": 147,
+          "lose": 135
+        },
+        "canny": {
+          "win": 242,
+          "tie": 158,
+          "lose": 150
+        },
+        "deeplsd": {
+          "win": 403,
+          "tie": 71,
+          "lose": 76
+        }
+      }
+    },
+    {
+      "id": "front-034-bell-tower-full-noon",
+      "split": "train",
+      "methods": {
+        "lsd": {
+          "win": 111,
+          "tie": 28,
+          "lose": 46
+        },
+        "canny": {
+          "win": 105,
+          "tie": 20,
+          "lose": 60
+        },
+        "deeplsd": {
+          "win": 123,
+          "tie": 47,
+          "lose": 15
+        }
+      }
+    },
+    {
+      "id": "front-040-water-tower-full-noon",
+      "split": "validation",
+      "methods": {
+        "lsd": {
+          "win": 60,
+          "tie": 50,
+          "lose": 87
+        },
+        "canny": {
+          "win": 58,
+          "tie": 22,
+          "lose": 117
+        },
+        "deeplsd": {
+          "win": 66,
+          "tie": 63,
+          "lose": 68
+        }
+      }
+    },
+    {
+      "id": "front-049-viaduct-full-noon",
+      "split": "train",
+      "methods": {
+        "lsd": {
+          "win": 180,
+          "tie": 16,
+          "lose": 29
+        },
+        "canny": {
+          "win": 154,
+          "tie": 43,
+          "lose": 28
+        },
+        "deeplsd": {
+          "win": 183,
+          "tie": 5,
+          "lose": 37
+        }
+      }
+    },
+    {
+      "id": "front-054-water-tower-full-noon",
+      "split": "validation",
+      "methods": {
+        "lsd": {
+          "win": 1741,
+          "tie": 7316,
+          "lose": 1235
+        },
+        "canny": {
+          "win": 2880,
+          "tie": 6434,
+          "lose": 978
+        },
+        "deeplsd": {
+          "win": 6392,
+          "tie": 1786,
+          "lose": 2114
+        }
+      }
+    },
+    {
+      "id": "front-055-windmill-full-noon",
+      "split": "test",
+      "methods": {
+        "lsd": {
+          "win": 101,
+          "tie": 41,
+          "lose": 105
+        },
+        "canny": {
+          "win": 96,
+          "tie": 102,
+          "lose": 49
+        },
+        "deeplsd": {
+          "win": 103,
+          "tie": 44,
+          "lose": 100
+        }
+      }
+    },
+    {
+      "id": "front-066-gabled-hall-full-noon",
+      "split": "train",
+      "methods": {
+        "lsd": {
+          "win": 3102,
+          "tie": 4009,
+          "lose": 2638
+        },
+        "canny": {
+          "win": 5213,
+          "tie": 1751,
+          "lose": 2785
+        },
+        "deeplsd": {
+          "win": 8560,
+          "tie": 764,
+          "lose": 425
+        }
+      }
+    },
+    {
+      "id": "front-070-vault-full-noon",
+      "split": "test",
+      "methods": {
+        "lsd": {
+          "win": 231,
+          "tie": 40,
+          "lose": 49
+        },
+        "canny": {
+          "win": 223,
+          "tie": 54,
+          "lose": 43
+        },
+        "deeplsd": {
+          "win": 258,
+          "tie": 21,
+          "lose": 41
+        }
+      }
+    },
+    {
+      "id": "front-081-crane-full-noon",
+      "split": "validation",
+      "methods": {
+        "lsd": {
+          "win": 1043,
+          "tie": 4823,
+          "lose": 419
+        },
+        "canny": {
+          "win": 1728,
+          "tie": 4037,
+          "lose": 520
+        },
+        "deeplsd": {
+          "win": 3938,
+          "tie": 1141,
+          "lose": 1206
+        }
+      }
+    },
+    {
+      "id": "front-100-sawtooth-full-noon",
+      "split": "train",
+      "methods": {
+        "lsd": {
+          "win": 37,
+          "tie": 73,
+          "lose": 89
+        },
+        "canny": {
+          "win": 25,
+          "tie": 71,
+          "lose": 103
+        },
+        "deeplsd": {
+          "win": 77,
+          "tie": 68,
+          "lose": 54
+        }
+      }
+    }
+  ],
+  "paired": {
+    "all": {
+      "baseline": {
+        "tested": 12,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 12,
+        "exported": 16610,
+        "visible_truth": 10366,
+        "required_truth": 9656,
+        "geometry": {
+          "strict": {
+            "correct": 2510,
+            "missed": 7856,
+            "extras": 14100,
+            "f1": 0.18609134045077105
+          },
+          "facade": {
+            "correct": 2509,
+            "missed": 7147,
+            "extras": 14100,
+            "f1": 0.19105273177232057
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 303,
+            "missed": 10063,
+            "extras": 16307,
+            "f1": 0.0224644128113879
+          },
+          "facade": {
+            "correct": 303,
+            "missed": 9353,
+            "extras": 16306,
+            "f1": 0.02307252998286693
+          },
+          "material": {
+            "correct": 303,
+            "positions": 2510,
+            "accuracy": 0.12071713147410358
+          },
+          "assigned": 16610,
+          "fallback": 0,
+          "assigned_correct": 303,
+          "assigned_positions": 2510
+        },
+        "stages": {
+          "masks_proposed": 314,
+          "masks_kept": 314,
+          "counted_surfaces": 314,
+          "surfaces_with_both_dimensions": 11,
+          "split_border_charts": 44,
+          "oriented_charts": 40,
+          "selected_charts": 14,
+          "recorded_joins": 2
+        }
+      },
+      "candidate": {
+        "tested": 12,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 12,
+        "exported": 16566,
+        "visible_truth": 10366,
+        "required_truth": 9656,
+        "geometry": {
+          "strict": {
+            "correct": 2498,
+            "missed": 7868,
+            "extras": 14068,
+            "f1": 0.18550423288281598
+          },
+          "facade": {
+            "correct": 2497,
+            "missed": 7159,
+            "extras": 14068,
+            "f1": 0.19045802982342397
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 298,
+            "missed": 10068,
+            "extras": 16268,
+            "f1": 0.02212980840635675
+          },
+          "facade": {
+            "correct": 298,
+            "missed": 9358,
+            "extras": 16267,
+            "f1": 0.022729873002555204
+          },
+          "material": {
+            "correct": 298,
+            "positions": 2498,
+            "accuracy": 0.11929543634907927
+          },
+          "assigned": 16453,
+          "fallback": 113,
+          "assigned_correct": 298,
+          "assigned_positions": 2448
+        },
+        "stages": {
+          "masks_proposed": 314,
+          "masks_kept": 314,
+          "counted_surfaces": 314,
+          "surfaces_with_both_dimensions": 11,
+          "split_border_charts": 44,
+          "oriented_charts": 40,
+          "selected_charts": 14,
+          "recorded_joins": 2
+        }
+      },
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": -12,
+            "missed": 12,
+            "extras": -32,
+            "f1": -0.0005871075679550752
+          },
+          "facade": {
+            "correct": -12,
+            "missed": 12,
+            "extras": -32,
+            "f1": -0.0005947019488966032
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": -5,
+            "missed": 5,
+            "extras": -39,
+            "f1": -0.00033460440503114974
+          },
+          "facade": {
+            "correct": -5,
+            "missed": 5,
+            "extras": -39,
+            "f1": -0.00034265698031172784
+          }
+        }
+      },
+      "aligned_pairs": 12,
+      "cost_sensitivity": {
+        "strict": {
+          "extra_weights": {
+            "1": {
+              "baseline": 21956,
+              "candidate": 21936,
+              "change": -20
+            },
+            "3": {
+              "baseline": 50156,
+              "candidate": 50072,
+              "change": -84
+            },
+            "5": {
+              "baseline": 78356,
+              "candidate": 78208,
+              "change": -148
+            },
+            "10": {
+              "baseline": 148856,
+              "candidate": 148548,
+              "change": -308
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 37668,
+              "candidate": 37672,
+              "change": 4
+            },
+            "5": {
+              "baseline": 53380,
+              "candidate": 53408,
+              "change": 28
+            },
+            "10": {
+              "baseline": 92660,
+              "candidate": 92748,
+              "change": 88
+            }
+          }
+        },
+        "facade": {
+          "extra_weights": {
+            "1": {
+              "baseline": 21247,
+              "candidate": 21227,
+              "change": -20
+            },
+            "3": {
+              "baseline": 49447,
+              "candidate": 49363,
+              "change": -84
+            },
+            "5": {
+              "baseline": 77647,
+              "candidate": 77499,
+              "change": -148
+            },
+            "10": {
+              "baseline": 148147,
+              "candidate": 147839,
+              "change": -308
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 35541,
+              "candidate": 35545,
+              "change": 4
+            },
+            "5": {
+              "baseline": 49835,
+              "candidate": 49863,
+              "change": 28
+            },
+            "10": {
+              "baseline": 85570,
+              "candidate": 85658,
+              "change": 88
+            }
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 1,
+        "correct_lost": 13,
+        "extras_added": 2,
+        "extras_removed": 34,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 5
+      }
+    },
+    "split:train": {
+      "baseline": {
+        "tested": 5,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 5,
+        "exported": 13455,
+        "visible_truth": 4526,
+        "required_truth": 4364,
+        "geometry": {
+          "strict": {
+            "correct": 970,
+            "missed": 3556,
+            "extras": 12485,
+            "f1": 0.10789166342250153
+          },
+          "facade": {
+            "correct": 970,
+            "missed": 3394,
+            "extras": 12485,
+            "f1": 0.10887255177058196
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 97,
+            "missed": 4429,
+            "extras": 13358,
+            "f1": 0.010789166342250153
+          },
+          "facade": {
+            "correct": 97,
+            "missed": 4267,
+            "extras": 13358,
+            "f1": 0.010887255177058196
+          },
+          "material": {
+            "correct": 97,
+            "positions": 970,
+            "accuracy": 0.1
+          },
+          "assigned": 13455,
+          "fallback": 0,
+          "assigned_correct": 97,
+          "assigned_positions": 970
+        },
+        "stages": {
+          "masks_proposed": 124,
+          "masks_kept": 124,
+          "counted_surfaces": 124,
+          "surfaces_with_both_dimensions": 8,
+          "split_border_charts": 17,
+          "oriented_charts": 14,
+          "selected_charts": 6,
+          "recorded_joins": 1
+        }
+      },
+      "candidate": {
+        "tested": 5,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 5,
+        "exported": 13455,
+        "visible_truth": 4526,
+        "required_truth": 4364,
+        "geometry": {
+          "strict": {
+            "correct": 970,
+            "missed": 3556,
+            "extras": 12485,
+            "f1": 0.10789166342250153
+          },
+          "facade": {
+            "correct": 970,
+            "missed": 3394,
+            "extras": 12485,
+            "f1": 0.10887255177058196
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 97,
+            "missed": 4429,
+            "extras": 13358,
+            "f1": 0.010789166342250153
+          },
+          "facade": {
+            "correct": 97,
+            "missed": 4267,
+            "extras": 13358,
+            "f1": 0.010887255177058196
+          },
+          "material": {
+            "correct": 97,
+            "positions": 970,
+            "accuracy": 0.1
+          },
+          "assigned": 13455,
+          "fallback": 0,
+          "assigned_correct": 97,
+          "assigned_positions": 970
+        },
+        "stages": {
+          "masks_proposed": 124,
+          "masks_kept": 124,
+          "counted_surfaces": 124,
+          "surfaces_with_both_dimensions": 8,
+          "split_border_charts": 17,
+          "oriented_charts": 14,
+          "selected_charts": 6,
+          "recorded_joins": 1
+        }
+      },
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "aligned_pairs": 5,
+      "cost_sensitivity": {
+        "strict": {
+          "extra_weights": {
+            "1": {
+              "baseline": 16041,
+              "candidate": 16041,
+              "change": 0
+            },
+            "3": {
+              "baseline": 41011,
+              "candidate": 41011,
+              "change": 0
+            },
+            "5": {
+              "baseline": 65981,
+              "candidate": 65981,
+              "change": 0
+            },
+            "10": {
+              "baseline": 128406,
+              "candidate": 128406,
+              "change": 0
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 23153,
+              "candidate": 23153,
+              "change": 0
+            },
+            "5": {
+              "baseline": 30265,
+              "candidate": 30265,
+              "change": 0
+            },
+            "10": {
+              "baseline": 48045,
+              "candidate": 48045,
+              "change": 0
+            }
+          }
+        },
+        "facade": {
+          "extra_weights": {
+            "1": {
+              "baseline": 15879,
+              "candidate": 15879,
+              "change": 0
+            },
+            "3": {
+              "baseline": 40849,
+              "candidate": 40849,
+              "change": 0
+            },
+            "5": {
+              "baseline": 65819,
+              "candidate": 65819,
+              "change": 0
+            },
+            "10": {
+              "baseline": 128244,
+              "candidate": 128244,
+              "change": 0
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 22667,
+              "candidate": 22667,
+              "change": 0
+            },
+            "5": {
+              "baseline": 29455,
+              "candidate": 29455,
+              "change": 0
+            },
+            "10": {
+              "baseline": 46425,
+              "candidate": 46425,
+              "change": 0
+            }
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    "split:validation": {
+      "baseline": {
+        "tested": 3,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 3,
+        "exported": 2269,
+        "visible_truth": 5304,
+        "required_truth": 4777,
+        "geometry": {
+          "strict": {
+            "correct": 1402,
+            "missed": 3902,
+            "extras": 867,
+            "f1": 0.3702627756503367
+          },
+          "facade": {
+            "correct": 1402,
+            "missed": 3375,
+            "extras": 867,
+            "f1": 0.39795628725518023
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 185,
+            "missed": 5119,
+            "extras": 2084,
+            "f1": 0.04885778423346098
+          },
+          "facade": {
+            "correct": 185,
+            "missed": 4592,
+            "extras": 2084,
+            "f1": 0.052512063582174286
+          },
+          "material": {
+            "correct": 185,
+            "positions": 1402,
+            "accuracy": 0.13195435092724678
+          },
+          "assigned": 2269,
+          "fallback": 0,
+          "assigned_correct": 185,
+          "assigned_positions": 1402
+        },
+        "stages": {
+          "masks_proposed": 58,
+          "masks_kept": 58,
+          "counted_surfaces": 58,
+          "surfaces_with_both_dimensions": 0,
+          "split_border_charts": 9,
+          "oriented_charts": 9,
+          "selected_charts": 4,
+          "recorded_joins": 1
+        }
+      },
+      "candidate": {
+        "tested": 3,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 3,
+        "exported": 2269,
+        "visible_truth": 5304,
+        "required_truth": 4777,
+        "geometry": {
+          "strict": {
+            "correct": 1402,
+            "missed": 3902,
+            "extras": 867,
+            "f1": 0.3702627756503367
+          },
+          "facade": {
+            "correct": 1402,
+            "missed": 3375,
+            "extras": 867,
+            "f1": 0.39795628725518023
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 185,
+            "missed": 5119,
+            "extras": 2084,
+            "f1": 0.04885778423346098
+          },
+          "facade": {
+            "correct": 185,
+            "missed": 4592,
+            "extras": 2084,
+            "f1": 0.052512063582174286
+          },
+          "material": {
+            "correct": 185,
+            "positions": 1402,
+            "accuracy": 0.13195435092724678
+          },
+          "assigned": 2269,
+          "fallback": 0,
+          "assigned_correct": 185,
+          "assigned_positions": 1402
+        },
+        "stages": {
+          "masks_proposed": 58,
+          "masks_kept": 58,
+          "counted_surfaces": 58,
+          "surfaces_with_both_dimensions": 0,
+          "split_border_charts": 9,
+          "oriented_charts": 9,
+          "selected_charts": 4,
+          "recorded_joins": 1
+        }
+      },
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "aligned_pairs": 3,
+      "cost_sensitivity": {
+        "strict": {
+          "extra_weights": {
+            "1": {
+              "baseline": 4769,
+              "candidate": 4769,
+              "change": 0
+            },
+            "3": {
+              "baseline": 6503,
+              "candidate": 6503,
+              "change": 0
+            },
+            "5": {
+              "baseline": 8237,
+              "candidate": 8237,
+              "change": 0
+            },
+            "10": {
+              "baseline": 12572,
+              "candidate": 12572,
+              "change": 0
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 12573,
+              "candidate": 12573,
+              "change": 0
+            },
+            "5": {
+              "baseline": 20377,
+              "candidate": 20377,
+              "change": 0
+            },
+            "10": {
+              "baseline": 39887,
+              "candidate": 39887,
+              "change": 0
+            }
+          }
+        },
+        "facade": {
+          "extra_weights": {
+            "1": {
+              "baseline": 4242,
+              "candidate": 4242,
+              "change": 0
+            },
+            "3": {
+              "baseline": 5976,
+              "candidate": 5976,
+              "change": 0
+            },
+            "5": {
+              "baseline": 7710,
+              "candidate": 7710,
+              "change": 0
+            },
+            "10": {
+              "baseline": 12045,
+              "candidate": 12045,
+              "change": 0
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 10992,
+              "candidate": 10992,
+              "change": 0
+            },
+            "5": {
+              "baseline": 17742,
+              "candidate": 17742,
+              "change": 0
+            },
+            "10": {
+              "baseline": 34617,
+              "candidate": 34617,
+              "change": 0
+            }
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    "split:test": {
+      "baseline": {
+        "tested": 4,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 4,
+        "exported": 886,
+        "visible_truth": 536,
+        "required_truth": 515,
+        "geometry": {
+          "strict": {
+            "correct": 138,
+            "missed": 398,
+            "extras": 748,
+            "f1": 0.1940928270042194
+          },
+          "facade": {
+            "correct": 137,
+            "missed": 378,
+            "extras": 748,
+            "f1": 0.1957142857142857
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 21,
+            "missed": 515,
+            "extras": 865,
+            "f1": 0.029535864978902954
+          },
+          "facade": {
+            "correct": 21,
+            "missed": 494,
+            "extras": 864,
+            "f1": 0.03
+          },
+          "material": {
+            "correct": 21,
+            "positions": 138,
+            "accuracy": 0.15217391304347827
+          },
+          "assigned": 886,
+          "fallback": 0,
+          "assigned_correct": 21,
+          "assigned_positions": 138
+        },
+        "stages": {
+          "masks_proposed": 132,
+          "masks_kept": 132,
+          "counted_surfaces": 132,
+          "surfaces_with_both_dimensions": 3,
+          "split_border_charts": 18,
+          "oriented_charts": 17,
+          "selected_charts": 4,
+          "recorded_joins": 0
+        }
+      },
+      "candidate": {
+        "tested": 4,
+        "empty_exports": 0,
+        "unresolved_nonempty": 0,
+        "oriented_nonempty": 4,
+        "exported": 842,
+        "visible_truth": 536,
+        "required_truth": 515,
+        "geometry": {
+          "strict": {
+            "correct": 126,
+            "missed": 410,
+            "extras": 716,
+            "f1": 0.18287373004354138
+          },
+          "facade": {
+            "correct": 125,
+            "missed": 390,
+            "extras": 716,
+            "f1": 0.18436578171091444
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 16,
+            "missed": 520,
+            "extras": 826,
+            "f1": 0.023222060957910014
+          },
+          "facade": {
+            "correct": 16,
+            "missed": 499,
+            "extras": 825,
+            "f1": 0.02359882005899705
+          },
+          "material": {
+            "correct": 16,
+            "positions": 126,
+            "accuracy": 0.12698412698412698
+          },
+          "assigned": 729,
+          "fallback": 113,
+          "assigned_correct": 16,
+          "assigned_positions": 76
+        },
+        "stages": {
+          "masks_proposed": 132,
+          "masks_kept": 132,
+          "counted_surfaces": 132,
+          "surfaces_with_both_dimensions": 3,
+          "split_border_charts": 18,
+          "oriented_charts": 17,
+          "selected_charts": 4,
+          "recorded_joins": 0
+        }
+      },
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": -12,
+            "missed": 12,
+            "extras": -32,
+            "f1": -0.011219096960678021
+          },
+          "facade": {
+            "correct": -12,
+            "missed": 12,
+            "extras": -32,
+            "f1": -0.011348504003371257
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": -5,
+            "missed": 5,
+            "extras": -39,
+            "f1": -0.006313804020992939
+          },
+          "facade": {
+            "correct": -5,
+            "missed": 5,
+            "extras": -39,
+            "f1": -0.006401179941002949
+          }
+        }
+      },
+      "aligned_pairs": 4,
+      "cost_sensitivity": {
+        "strict": {
+          "extra_weights": {
+            "1": {
+              "baseline": 1146,
+              "candidate": 1126,
+              "change": -20
+            },
+            "3": {
+              "baseline": 2642,
+              "candidate": 2558,
+              "change": -84
+            },
+            "5": {
+              "baseline": 4138,
+              "candidate": 3990,
+              "change": -148
+            },
+            "10": {
+              "baseline": 7878,
+              "candidate": 7570,
+              "change": -308
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 1942,
+              "candidate": 1946,
+              "change": 4
+            },
+            "5": {
+              "baseline": 2738,
+              "candidate": 2766,
+              "change": 28
+            },
+            "10": {
+              "baseline": 4728,
+              "candidate": 4816,
+              "change": 88
+            }
+          }
+        },
+        "facade": {
+          "extra_weights": {
+            "1": {
+              "baseline": 1126,
+              "candidate": 1106,
+              "change": -20
+            },
+            "3": {
+              "baseline": 2622,
+              "candidate": 2538,
+              "change": -84
+            },
+            "5": {
+              "baseline": 4118,
+              "candidate": 3970,
+              "change": -148
+            },
+            "10": {
+              "baseline": 7858,
+              "candidate": 7550,
+              "change": -308
+            }
+          },
+          "missed_weights": {
+            "3": {
+              "baseline": 1882,
+              "candidate": 1886,
+              "change": 4
+            },
+            "5": {
+              "baseline": 2638,
+              "candidate": 2666,
+              "change": 28
+            },
+            "10": {
+              "baseline": 4528,
+              "candidate": 4616,
+              "change": 88
+            }
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 1,
+        "correct_lost": 13,
+        "extras_added": 2,
+        "extras_removed": 34,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 5
+      }
+    }
+  },
+  "identity_resampler": {
+    "baseline": {
+      "tested": 12,
+      "empty_exports": 0,
+      "unresolved_nonempty": 0,
+      "oriented_nonempty": 12,
+      "exported": 16610,
+      "visible_truth": 10366,
+      "required_truth": 9656,
+      "geometry": {
+        "strict": {
+          "correct": 2510,
+          "missed": 7856,
+          "extras": 14100,
+          "f1": 0.18609134045077105
+        },
+        "facade": {
+          "correct": 2509,
+          "missed": 7147,
+          "extras": 14100,
+          "f1": 0.19105273177232057
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 303,
+          "missed": 10063,
+          "extras": 16307,
+          "f1": 0.0224644128113879
+        },
+        "facade": {
+          "correct": 303,
+          "missed": 9353,
+          "extras": 16306,
+          "f1": 0.02307252998286693
+        },
+        "material": {
+          "correct": 303,
+          "positions": 2510,
+          "accuracy": 0.12071713147410358
+        },
+        "assigned": 16610,
+        "fallback": 0,
+        "assigned_correct": 303,
+        "assigned_positions": 2510
+      },
+      "stages": {
+        "masks_proposed": 314,
+        "masks_kept": 314,
+        "counted_surfaces": 314,
+        "surfaces_with_both_dimensions": 11,
+        "split_border_charts": 44,
+        "oriented_charts": 40,
+        "selected_charts": 14,
+        "recorded_joins": 2
+      }
+    },
+    "candidate": {
+      "tested": 12,
+      "empty_exports": 0,
+      "unresolved_nonempty": 0,
+      "oriented_nonempty": 12,
+      "exported": 16610,
+      "visible_truth": 10366,
+      "required_truth": 9656,
+      "geometry": {
+        "strict": {
+          "correct": 2510,
+          "missed": 7856,
+          "extras": 14100,
+          "f1": 0.18609134045077105
+        },
+        "facade": {
+          "correct": 2509,
+          "missed": 7147,
+          "extras": 14100,
+          "f1": 0.19105273177232057
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 300,
+          "missed": 10066,
+          "extras": 16310,
+          "f1": 0.02224199288256228
+        },
+        "facade": {
+          "correct": 300,
+          "missed": 9356,
+          "extras": 16309,
+          "f1": 0.022844089091947458
+        },
+        "material": {
+          "correct": 300,
+          "positions": 2510,
+          "accuracy": 0.11952191235059761
+        },
+        "assigned": 16478,
+        "fallback": 132,
+        "assigned_correct": 300,
+        "assigned_positions": 2462
+      },
+      "stages": {
+        "masks_proposed": 314,
+        "masks_kept": 314,
+        "counted_surfaces": 314,
+        "surfaces_with_both_dimensions": 11,
+        "split_border_charts": 44,
+        "oriented_charts": 40,
+        "selected_charts": 14,
+        "recorded_joins": 2
+      }
+    },
+    "deltas": {
+      "geometry": {
+        "strict": {
+          "correct": 0,
+          "missed": 0,
+          "extras": 0,
+          "f1": 0.0
+        },
+        "facade": {
+          "correct": 0,
+          "missed": 0,
+          "extras": 0,
+          "f1": 0.0
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": -3,
+          "missed": 3,
+          "extras": 3,
+          "f1": -0.00022241992882562206
+        },
+        "facade": {
+          "correct": -3,
+          "missed": 3,
+          "extras": 3,
+          "f1": -0.0002284408909194735
+        }
+      }
+    },
+    "aligned_pairs": 12,
+    "cost_sensitivity": {
+      "strict": {
+        "extra_weights": {
+          "1": {
+            "baseline": 21956,
+            "candidate": 21956,
+            "change": 0
+          },
+          "3": {
+            "baseline": 50156,
+            "candidate": 50156,
+            "change": 0
+          },
+          "5": {
+            "baseline": 78356,
+            "candidate": 78356,
+            "change": 0
+          },
+          "10": {
+            "baseline": 148856,
+            "candidate": 148856,
+            "change": 0
+          }
+        },
+        "missed_weights": {
+          "3": {
+            "baseline": 37668,
+            "candidate": 37668,
+            "change": 0
+          },
+          "5": {
+            "baseline": 53380,
+            "candidate": 53380,
+            "change": 0
+          },
+          "10": {
+            "baseline": 92660,
+            "candidate": 92660,
+            "change": 0
+          }
+        }
+      },
+      "facade": {
+        "extra_weights": {
+          "1": {
+            "baseline": 21247,
+            "candidate": 21247,
+            "change": 0
+          },
+          "3": {
+            "baseline": 49447,
+            "candidate": 49447,
+            "change": 0
+          },
+          "5": {
+            "baseline": 77647,
+            "candidate": 77647,
+            "change": 0
+          },
+          "10": {
+            "baseline": 148147,
+            "candidate": 148147,
+            "change": 0
+          }
+        },
+        "missed_weights": {
+          "3": {
+            "baseline": 35541,
+            "candidate": 35541,
+            "change": 0
+          },
+          "5": {
+            "baseline": 49835,
+            "candidate": 49835,
+            "change": 0
+          },
+          "10": {
+            "baseline": 85570,
+            "candidate": 85570,
+            "change": 0
+          }
+        }
+      }
+    },
+    "changed_cells": {
+      "correct_gained": 0,
+      "correct_lost": 0,
+      "extras_added": 0,
+      "extras_removed": 0,
+      "exact_ids_gained": 0,
+      "exact_ids_lost": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "front-008-observatory-full-noon",
+      "split": "train",
+      "family": "observatory",
+      "source_sha256": "8b7577f1c823a8c88bae4101e1700926544d95aa3016793f366633c14c819a95",
+      "reference_sha256": {
+        "camera.json": "16e71755a50b01be95fbcc328d119bacda77eccb4e3e9491baeb197de29d51cc",
+        "labels.json": "85acfd2a43dbf258870fda1c8504f210540cb31d4e127f4d7d0023bbd30a2830",
+        "labels.npz": "f330fdf460a4a42c0cbb22e5506af833d404fb2d536f6be4a45840e9cbffa78c"
+      },
+      "baseline_pack_sha256": "2cab5881f0e0e961cbae918f51fa448da6ec6704ac74c7f42867b2397db71977",
+      "candidate_pack_sha256": "342b601717a3e31676635d644a5840c1e275499cb9f22db92c980d2c0787d11d",
+      "baseline_field_sha256": {
+        "normal": "7420fcb92223f52c165e8c4817aecc4844a04b89a9c1c919adce868bdb4862da",
+        "depth": "e1d72a6a2d28db073fbfffd223248f90559fced63fd8e686102ccd1c015cc7d4"
+      },
+      "candidate_field_sha256": {
+        "normal": "7420fcb92223f52c165e8c4817aecc4844a04b89a9c1c919adce868bdb4862da",
+        "depth": "e1d72a6a2d28db073fbfffd223248f90559fced63fd8e686102ccd1c015cc7d4"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        3074,
+        130,
+        2
+      ],
+      "candidate_translation": [
+        3074,
+        130,
+        2
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-013-windmill-full-noon",
+      "split": "test",
+      "family": "windmill",
+      "source_sha256": "004ea8e06160a1148d846f5466d57ecfd969e1ceda837b75b5aaeff3e9dc9ac4",
+      "reference_sha256": {
+        "camera.json": "98efb476cd9e873f817550ac9196a9d3abb7a27b035b2b00e2ef837a7fd532f7",
+        "labels.json": "20132350b71eef065d020318955420f217c8583e1015fdb365ddfe8ba4f5cf89",
+        "labels.npz": "9b8ee83336f05e773c7f253cac9bc9a005595b37bfee16124d6c288281d2a8d8"
+      },
+      "baseline_pack_sha256": "b6989de83104fc2301dc6606cf803aca560d1a1c48d61734b1851ede746d8be8",
+      "candidate_pack_sha256": "c75a12d3f954ff9252970e8e73d7d9f2570197b04c8ab6fa457f84783985a797",
+      "baseline_field_sha256": {
+        "normal": "d86fb30950b19c6069b8c071222abb53127361edeea83c7819dd1a80f7c8b33a",
+        "depth": "66e97eb488579cde29f8ccd13f84b62126b6e89b77ec9bc66038f0a4be4a85c4"
+      },
+      "candidate_field_sha256": {
+        "normal": "d86fb30950b19c6069b8c071222abb53127361edeea83c7819dd1a80f7c8b33a",
+        "depth": "66e97eb488579cde29f8ccd13f84b62126b6e89b77ec9bc66038f0a4be4a85c4"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        4994,
+        152,
+        3
+      ],
+      "candidate_translation": [
+        4994,
+        152,
+        3
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-014-vault-full-noon",
+      "split": "test",
+      "family": "vault",
+      "source_sha256": "9fc7c198cbf29a7a382ec6e113294591d18d64722f647c762bd03a4ff233d7ad",
+      "reference_sha256": {
+        "camera.json": "5a9b505e20f8fe7fbd447134c8834d6db00cb5263d4c942515d39f366e2c6f8f",
+        "labels.json": "a87e2a4a52bb82e482a6f6bde9b029a5b5634c5f86af57fe678947663400cebd",
+        "labels.npz": "a8384f1de6dff1e07381cab0798504720f96e41d0e57d241789efd15bb4d7f8b"
+      },
+      "baseline_pack_sha256": "75f873e54644388429e9f3b0077c8ff65789771e20b650080a62be1ee66fbabb",
+      "candidate_pack_sha256": "30c6ae4dccdec4fec33f0c32d83508ec7f9c9ffaaed63743a8173738a313dcc7",
+      "baseline_field_sha256": {
+        "normal": "a3a0e77e7a1070e9dbffd5985db3aa26ca7e2c8db86302802d97560cab5cad76",
+        "depth": "e33bd55630b03cdf39c9648cc948518068cb7f5d48a2c5b1454a1114a79e54c6"
+      },
+      "candidate_field_sha256": {
+        "normal": "a3a0e77e7a1070e9dbffd5985db3aa26ca7e2c8db86302802d97560cab5cad76",
+        "depth": "e33bd55630b03cdf39c9648cc948518068cb7f5d48a2c5b1454a1114a79e54c6"
+      },
+      "identical_assembly": false,
+      "identical_local_ids": false,
+      "identical_world_ids": false,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        5390,
+        158,
+        1
+      ],
+      "candidate_translation": [
+        5390,
+        159,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": -4,
+            "missed": 4,
+            "extras": -23,
+            "f1": -0.005175136513251771
+          },
+          "facade": {
+            "correct": -4,
+            "missed": 4,
+            "extras": -23,
+            "f1": -0.004946122593181418
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": -27,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": -27,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 4,
+        "extras_added": 0,
+        "extras_removed": 23,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-034-bell-tower-full-noon",
+      "split": "train",
+      "family": "bell-tower",
+      "source_sha256": "d8d4d1400bb938f1cd5b1bf9c43ce08d0cb982d30a40b80fa663d141cb639ef4",
+      "reference_sha256": {
+        "camera.json": "dc67d2a1f381f8bd8c96055ceccc81b3254b4dfd919e5edb2cce938adcb8ba2c",
+        "labels.json": "1c715d9d6de0169ea3dbd9ee47d96eb70441bbb83d683ce3ef45edaa6064c2ab",
+        "labels.npz": "16909db6d9ff3509187e205868ebb0675acbf6c8f7ddedbb0e1d2bf288d7e7f6"
+      },
+      "baseline_pack_sha256": "3bc627e0f7380638efb0b1438149bf142198cd380f2e6a07539e5e6fbaf524e2",
+      "candidate_pack_sha256": "cb6047b206586bc47008eeaab5e8180c9637448951d45fb321b8e90ff45b822f",
+      "baseline_field_sha256": {
+        "normal": "3de8a4abedd54b4324d31fcd4217bce520ce635a25dd6d46fd828c5000d1a3ad",
+        "depth": "f9610798cba6ba227ae67b7cdda06c1f9add05c2687339e39328c04879021aa4"
+      },
+      "candidate_field_sha256": {
+        "normal": "3de8a4abedd54b4324d31fcd4217bce520ce635a25dd6d46fd828c5000d1a3ad",
+        "depth": "f9610798cba6ba227ae67b7cdda06c1f9add05c2687339e39328c04879021aa4"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        13059,
+        140,
+        1
+      ],
+      "candidate_translation": [
+        13059,
+        140,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-040-water-tower-full-noon",
+      "split": "validation",
+      "family": "water-tower",
+      "source_sha256": "d82ea1722959345ff1a2da557ceeb8958dcaa6780894ec3a23143bc678ca42fb",
+      "reference_sha256": {
+        "camera.json": "f91709b35836a03c054686da87b20133c940341b73ebcb1afe55c818de9c85d1",
+        "labels.json": "f106d0190345891844c8b493c57a1acb0119245efaa0956073228032f4ac851b",
+        "labels.npz": "d2ccdb8a8832b1c721d05389b9d49fa829b1faed29b3c5bd7336a315a5b16ffc"
+      },
+      "baseline_pack_sha256": "e5864f31466fb184bb732d336560c1de7b4cd7b79e703756bb69f361f7cce9b3",
+      "candidate_pack_sha256": "d531c88aa8ef023a08b28c11c41bd24f170e9bd0251aea111494c8fab379ff00",
+      "baseline_field_sha256": {
+        "normal": "9dff1416accdca8ccca15c371b4a0464cceb1a3c77e62a32c24fee34d8b6d930",
+        "depth": "e38cec8353537dd8061f4334718ad5bf5e96d96aabeb0b3a41847091430acf02"
+      },
+      "candidate_field_sha256": {
+        "normal": "9dff1416accdca8ccca15c371b4a0464cceb1a3c77e62a32c24fee34d8b6d930",
+        "depth": "e38cec8353537dd8061f4334718ad5bf5e96d96aabeb0b3a41847091430acf02"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        15366,
+        153,
+        1
+      ],
+      "candidate_translation": [
+        15366,
+        153,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-049-viaduct-full-noon",
+      "split": "train",
+      "family": "viaduct",
+      "source_sha256": "4172125a61787060f5a2d44525efb0b1313fce0e0084e36742b6de26e1801e79",
+      "reference_sha256": {
+        "camera.json": "ab9cf39937c2f4e580850b250fc258450fe5567e900a72f5c481f5ac13f52f8c",
+        "labels.json": "2e65c572e8d8bb0948ae8f0f722cd0f3c8eee6d97edf82d47e17319460cfca2b",
+        "labels.npz": "374091dd03cf679b2cf0cbd23ffe0c9e2999588b71b9c5a2e8be30af6cef9283"
+      },
+      "baseline_pack_sha256": "d333af8ba30a95ef6a9b205d3fd65b35f0e22158dcdb51aa66fc3e331bdc206e",
+      "candidate_pack_sha256": "bdaf9b1c3376496d002fc9ae4f4a60cdae285ae51245e04f460a879c8d7c3bf5",
+      "baseline_field_sha256": {
+        "normal": "303795597f11b328252a3998f9a9e165fd2e206e167686a0d2b684fe242e0981",
+        "depth": "74bfcdc41bf0816e1789d22307d90aa21b3fcfecf313451fb37131a8f0e80d3f"
+      },
+      "candidate_field_sha256": {
+        "normal": "303795597f11b328252a3998f9a9e165fd2e206e167686a0d2b684fe242e0981",
+        "depth": "74bfcdc41bf0816e1789d22307d90aa21b3fcfecf313451fb37131a8f0e80d3f"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        18825,
+        129,
+        1
+      ],
+      "candidate_translation": [
+        18825,
+        129,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-054-water-tower-full-noon",
+      "split": "validation",
+      "family": "water-tower",
+      "source_sha256": "d89ce453a35a3ebfbeb9e86fe56d5ad13a68596da0602126fa64e0788f56db28",
+      "reference_sha256": {
+        "camera.json": "53a6d8448ccca7a9a8c8995b52b4bd8deae47ce3047b57bd4653ac1257238cfb",
+        "labels.json": "2bec21d89d4f6f3edca403ffdbf23389df09a4be5904f783cb33d577ce4b3ac8",
+        "labels.npz": "84b40484953bf1e6bce7fb48257c16b06c7222aa566e57c085216a6fab8383af"
+      },
+      "baseline_pack_sha256": "2ae091f680968e1f2324e85a140a585c4d0f416cdaf2efd427eb1e7628280870",
+      "candidate_pack_sha256": "4f226efc8387eadf73683b9965a9732665293b18ea9303bf019f7720ea84d0c0",
+      "baseline_field_sha256": {
+        "normal": "d61c60342ba1fab5ae61f88796af6268e1eedd75b02139e399b87d61628a37a2",
+        "depth": "f2c1fbe7ee525248c6436eb4a6e3dd5b61f633f0c5571d79ec5ea2b1890b1db7"
+      },
+      "candidate_field_sha256": {
+        "normal": "d61c60342ba1fab5ae61f88796af6268e1eedd75b02139e399b87d61628a37a2",
+        "depth": "f2c1fbe7ee525248c6436eb4a6e3dd5b61f633f0c5571d79ec5ea2b1890b1db7"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        20786,
+        181,
+        1
+      ],
+      "candidate_translation": [
+        20786,
+        181,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-055-windmill-full-noon",
+      "split": "test",
+      "family": "windmill",
+      "source_sha256": "33dee02b46571f0e5e1822b90c3ae1d2fa956c8040af5e4a6b0e0a7cb0f56343",
+      "reference_sha256": {
+        "camera.json": "5b62ee6d82b92f6f55719d6cbc172acf8d35d400077716f0256aba112489a3e5",
+        "labels.json": "2ad40b6cae98e3917d8e242a32b21812fe1a3a0fcc22b2d11b03fc0065759f8b",
+        "labels.npz": "866f268c556ab424f26280cd96eb84ed07876750f1afd0c8241dc880394554ee"
+      },
+      "baseline_pack_sha256": "c44731425a7270a90bfac5d8ed579e929648fe05acdd2f1f789abb102b0a4bf0",
+      "candidate_pack_sha256": "2dd401e7f4f8c86b6ace4489471fb531bb1ac3c1d31f376398272c0eb5e4c28f",
+      "baseline_field_sha256": {
+        "normal": "be409a5db4338341157d44b08996c6c3efeab86d8e11cc8c8ba3685e7a94c214",
+        "depth": "636bc2958a5f9019103f3f5a47598fb221ca8daf492ee819ebb02b97d761a669"
+      },
+      "candidate_field_sha256": {
+        "normal": "be409a5db4338341157d44b08996c6c3efeab86d8e11cc8c8ba3685e7a94c214",
+        "depth": "636bc2958a5f9019103f3f5a47598fb221ca8daf492ee819ebb02b97d761a669"
+      },
+      "identical_assembly": false,
+      "identical_local_ids": false,
+      "identical_world_ids": false,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        21131,
+        150,
+        3
+      ],
+      "candidate_translation": [
+        21130,
+        150,
+        3
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": -8,
+            "missed": 8,
+            "extras": -9,
+            "f1": -0.055298764602067396
+          },
+          "facade": {
+            "correct": -8,
+            "missed": 8,
+            "extras": -9,
+            "f1": -0.055298764602067396
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": -5,
+            "missed": 5,
+            "extras": -12,
+            "f1": -0.06134969325153374
+          },
+          "facade": {
+            "correct": -5,
+            "missed": 5,
+            "extras": -12,
+            "f1": -0.06134969325153374
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 1,
+        "correct_lost": 9,
+        "extras_added": 2,
+        "extras_removed": 11,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 5
+      }
+    },
+    {
+      "id": "front-066-gabled-hall-full-noon",
+      "split": "train",
+      "family": "gabled-hall",
+      "source_sha256": "918e8e76ad73e3e87d91b8a3fc5305c46da7dc3f1dcb8a112dfa3b1cf87c3d1f",
+      "reference_sha256": {
+        "camera.json": "f3142119e6e5171e108f177bde1d97b7be7930078d37578d9fac07ab60f42f32",
+        "labels.json": "2bfb74d4d0c56702b30d2828f31415c3a2b028b151f786bf0a2ec29e99e46bb2",
+        "labels.npz": "9f9975dbb2fadf8d48d1332d0589dcee94de713853c53733d815f5d7ed92e8d3"
+      },
+      "baseline_pack_sha256": "29e35cae91ece3d097f059838c238c339d55878530e3603d5659288f5b8e0476",
+      "candidate_pack_sha256": "4ad35c90e4f6c5619b59ba00ccc85105b3a11ca86920131c40e19b17cc5ddd51",
+      "baseline_field_sha256": {
+        "normal": "c8635b269507b4946fb11710f5ce58fc182115e8b45d02e1d47cef0f3326c323",
+        "depth": "cf8337675662e4ec934e91a2c7398d6cbded94fff818ebc98e1aa074415ec4b2"
+      },
+      "candidate_field_sha256": {
+        "normal": "c8635b269507b4946fb11710f5ce58fc182115e8b45d02e1d47cef0f3326c323",
+        "depth": "cf8337675662e4ec934e91a2c7398d6cbded94fff818ebc98e1aa074415ec4b2"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        25349,
+        147,
+        1
+      ],
+      "candidate_translation": [
+        25349,
+        147,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-070-vault-full-noon",
+      "split": "test",
+      "family": "vault",
+      "source_sha256": "a7156f789658eea94747ab7e6b232b634cff43607997127cef78aee1f25942ec",
+      "reference_sha256": {
+        "camera.json": "fd66a2553324863344db2155506fc0a398810b8dbdc6e61f06ac278a696f77cc",
+        "labels.json": "62d5f68250b084b71a9f9f27a49d4d941956dd73d1e5babf7d24a21b784a6ddc",
+        "labels.npz": "67e60cb400cd67753a26c9470ba1f93abbcedc3c38392aeeb76c86b2ce9bded8"
+      },
+      "baseline_pack_sha256": "7809f522ede4280391d3d0ba4d419bb708b5b626655c75135146135e878b94d7",
+      "candidate_pack_sha256": "f1298bf43227a698480451839cb67d064580b6b732d8e3b47f003a63a2706590",
+      "baseline_field_sha256": {
+        "normal": "ef0c955ccbecd7b4db0a643698f917b0e5642b9ad304aaae23e159b3542f5d58",
+        "depth": "578390e6a5a57100d3598f732f877b65305b96afbb14ba9f5aaed01be6267ae1"
+      },
+      "candidate_field_sha256": {
+        "normal": "ef0c955ccbecd7b4db0a643698f917b0e5642b9ad304aaae23e159b3542f5d58",
+        "depth": "578390e6a5a57100d3598f732f877b65305b96afbb14ba9f5aaed01be6267ae1"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        26880,
+        110,
+        1
+      ],
+      "candidate_translation": [
+        26880,
+        110,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-081-crane-full-noon",
+      "split": "validation",
+      "family": "crane",
+      "source_sha256": "bb9d39332c5f808e8f8ee04427ecc61731e5f9330912981e397f5885c1eb469a",
+      "reference_sha256": {
+        "camera.json": "03126d0b5f528e7898614c7d24ff2fcd4456877a860ad8068398942fd8fa3c3e",
+        "labels.json": "e34c32db343627a169789dd1f7da16be4c26da07cd54552feb73a97b1b40e90f",
+        "labels.npz": "dd29a0d919adc446be62b8aa59d62688c060ffef2aba4b6275066d43316e8516"
+      },
+      "baseline_pack_sha256": "d17d210ab5a81503725c7921872c3202a1d357f6e6ef0494a013480dc9594f65",
+      "candidate_pack_sha256": "5ea04635aba724611ae8c620673317ede1d8be275a6f5ec4aa96f22c045e5b04",
+      "baseline_field_sha256": {
+        "normal": "5193520202a8ee2c240aecf1fb6ac45bb421663316a97623fdcd163ab71a4af5",
+        "depth": "b5a285a5c7ebc0e294443a59a4f712dafbe64a441a5dc929162e2652e472d96d"
+      },
+      "candidate_field_sha256": {
+        "normal": "5193520202a8ee2c240aecf1fb6ac45bb421663316a97623fdcd163ab71a4af5",
+        "depth": "b5a285a5c7ebc0e294443a59a4f712dafbe64a441a5dc929162e2652e472d96d"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        31159,
+        179,
+        1
+      ],
+      "candidate_translation": [
+        31159,
+        179,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    },
+    {
+      "id": "front-100-sawtooth-full-noon",
+      "split": "train",
+      "family": "sawtooth",
+      "source_sha256": "f56efd4ff481a4761d331f762aab93314939e79aadd91ba3c40c8beb1e88772c",
+      "reference_sha256": {
+        "camera.json": "1996cf1d8a10e3c78a21bbba4eb816f4f211e57b9986b00d3f1098f1926d156f",
+        "labels.json": "b079a667aa228b4255d33c0cd33fc8ca260e584cf8e08fe8224990ce57a1476b",
+        "labels.npz": "b61f2b609b9c8810b52905b68b176eaa22df7ec35e5e344aa6a7c3327bbebb7e"
+      },
+      "baseline_pack_sha256": "a893dde0e8b4315ec12ae2a597364f3ec6e2e2e8ff17337bdb9d57b41ada327c",
+      "candidate_pack_sha256": "d1fad2bb7094ca24d05cb4587754ab4663ba21ef3ad6f6bc2b389a205622c5c1",
+      "baseline_field_sha256": {
+        "normal": "54447100efaa482ab9b9c122ad61ffeed6b7eccbccc3d64529d505c2d70c25b3",
+        "depth": "4cb47e9c06facd969b080882dc06fe6341fe132d49dc08e5b5a8cd01bc225e76"
+      },
+      "candidate_field_sha256": {
+        "normal": "54447100efaa482ab9b9c122ad61ffeed6b7eccbccc3d64529d505c2d70c25b3",
+        "depth": "4cb47e9c06facd969b080882dc06fe6341fe132d49dc08e5b5a8cd01bc225e76"
+      },
+      "identical_assembly": true,
+      "identical_local_ids": true,
+      "identical_world_ids": true,
+      "embedded_noop_verified": true,
+      "baseline_orientation": "resolved",
+      "candidate_orientation": "resolved",
+      "baseline_yaw": 0,
+      "candidate_yaw": 0,
+      "baseline_translation": [
+        38385,
+        119,
+        1
+      ],
+      "candidate_translation": [
+        38385,
+        119,
+        1
+      ],
+      "deltas": {
+        "geometry": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          },
+          "facade": {
+            "correct": 0,
+            "missed": 0,
+            "extras": 0,
+            "f1": 0.0
+          }
+        }
+      },
+      "changed_cells": {
+        "correct_gained": 0,
+        "correct_lost": 0,
+        "extras_added": 0,
+        "extras_removed": 0,
+        "exact_ids_gained": 0,
+        "exact_ids_lost": 0
+      }
+    }
+  ]
+}
