@@ -16,6 +16,8 @@ Keep a results link for every experiment as it finishes. In the closing report, 
 
 Before selecting the next experiment, check [the reconstruction adjustment log](../MODEL_CHANGELOG.md) and the [current Floating baseline](FLOATING_BRANCH.md). Look for prior tests of the same handoff and evidence that would justify reopening a retired approach. Read the linked receipts only as needed. At the end of the round, record material gains, regressions and informative nulls in a dated log entry with the baseline and candidate, cohort, changed handoff, measured effect, disposition, and next discriminating test. Link the detailed report or code revision. Keep reference-assisted effects distinct from measured source-only improvements.
 
+When a pipeline change adds a consumer or improves a handoff, check the [pretrained model inventory](FLOATING_PRETRAINED_MODELS.md) for a cue worth retesting. Reuse verified model fields on matching images and rerun the changed consumer against the current baseline.
+
 At round boundaries, lift repeatable checks and decision rules into the relevant skill. Leave case-specific measurements and unresolved hypotheses in the log and report. Update an agent's instructions when its responsibilities or handoffs change. A new agent is useful when it has a distinct assignment that the existing roles cannot cover.
 
 ## When a perfect-answer test earns its cost
