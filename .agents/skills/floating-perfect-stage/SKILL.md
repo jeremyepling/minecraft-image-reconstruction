@@ -11,4 +11,6 @@ Compare saved Surface Finder masks against the perfect visible surface map from 
 
 Whole-image coverage can stay high when a mask merges two planes or divides one wall. Inspect per-surface ownership before concluding that the Finder is accurate. When exact wall grids help more than exact masks, separate the wall-grid intervention into block size, grid origin and visible cell coverage on the same views. Keep the remaining inputs fixed and rerun the ordinary downstream path. If a correct grid still loses blocks, trace the owning chart through joins, component selection and the decoded export.
 
+For an exact-grid material gain, first intersect the decoded correct positions. Test the same matcher on the corresponding native crops. A source-only material donor comparison holds the receiver coordinates and whole-build translation fixed. Use first-hit owners to count corrected IDs whose source crop depicts the credited block and report this count beside the ordinary score gain.
+
 Sol high owns replay and scoring. Astra high interprets unexplained differences. Return one proposed test, its target handoff, affected families, measurable outcome, and the cheapest reason to abandon it.

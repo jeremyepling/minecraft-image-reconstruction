@@ -139,6 +139,19 @@ def attribution(positions, registered, audit, faces, blocks):
     return dict(count=len(positions), categories=dict(counts), samples=dict(samples))
 
 
+def supported_faces(audit, faces, blocks):
+    """Measure photographed face support without using the world alignment of an export."""
+    geometry, typed = set(), set()
+    for cell in audit.values():
+        face = cell['dominant_face']
+        if not face or 2 * cell['dominant_pixels'] < cell['pixels'] or cell['face_iou'] < .50:
+            continue
+        geometry.add(face)
+        if cell['block'] == blocks[faces[face]['block']]['block_id']:
+            typed.add(face)
+    return geometry, typed
+
+
 def audit(entry, base, candidate):
     source = Path(entry['variants']['original']['image'])
     if digest(source) != entry['rgb_sha256']:
@@ -162,12 +175,17 @@ def audit(entry, base, candidate):
     new_correct = after_world.keys() & truth.keys()
     assert len(old_correct) == before_score['geometry']['strict']['correct']
     assert len(new_correct) == after_score['geometry']['strict']['correct']
+    before_faces, before_material = supported_faces(before, faces, blocks)
+    after_faces, after_material = supported_faces(after, faces, blocks)
+    face_changes = {}
+    for tag, prior, current in (('geometry', before_faces, after_faces), ('material', before_material, after_material)):
+        face_changes[tag] = dict(before=len(prior), after=len(current), gained=len(current - prior), lost=len(prior - current))
     source_h = {c['id']: c.get('H') for c in read(base / 'charts.json')['charts']}
     refitted = [c['id'] for c in read(candidate / 'charts.json')['charts'] if c.get('H') != source_h.get(c['id'])]
     return dict(id=entry['id'], source_sha256=entry['rgb_sha256'], reference_sha256=entry['reference_sha256'],
                 baseline_pack=before_score['pack_sha256'], candidate_pack=after_score['pack_sha256'],
                 before_registration=before_score['registration_status'], after_registration=after_score['registration_status'],
-                refitted_charts=refitted,
+                refitted_charts=refitted, source_face_changes=face_changes,
                 charts=dict(before={cid: chart_stats(rows) for cid, rows in old_charts.items()},
                             after={cid: chart_stats(rows) for cid, rows in new_charts.items()}),
                 lost=attribution(old_correct - new_correct, before_world, before, faces, blocks),
