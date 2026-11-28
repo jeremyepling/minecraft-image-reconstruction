@@ -43,7 +43,7 @@ def line_distance(h, xy, uv, axis, phase):
     return dist
 
 
-def score_region(mask, hypotheses, fields, line_angles):
+def score_region(mask, hypotheses, fields, line_angles=None):
     # Applying identical erosion to the entire domain/signed plane eliminates
     # the silhouette and uncertain trim; every hypothesis sees the same pixels.
     native = cv2.erode(mask.astype(np.uint8),np.ones((5,5),np.uint8)).astype(bool)
@@ -51,8 +51,9 @@ def score_region(mask, hypotheses, fields, line_angles):
     xy = np.column_stack((x,y))+.5
     radius = 1.25
     values={name: np.minimum(data[y,x],5.) for name,data in fields.items()}
-    angle = line_angles[y,x]
-    direction = np.column_stack((np.cos(angle),np.sin(angle)))
+    if line_angles is not None:
+        angle = line_angles[y,x]
+        direction = np.column_stack((np.cos(angle),np.sin(angle)))
     records={}
     for name, h in hypotheses.items():
         uv = project(np.linalg.inv(h),xy)
@@ -83,22 +84,24 @@ def score_region(mask, hypotheses, fields, line_angles):
                             overlapping_line_pixels=common)
         # Independent check using the second cached field. In DeepLSD's native
         # x-right/y-down convention line_level is tangent angle modulo pi.
-        by_axis = []
-        strength = 5. - values["deeplsd"]
-        for axis in range(2):
-            step = np.eye(2)[1-axis]
-            tangent = project(h, uv+step)-xy
-            tangent /= np.linalg.norm(tangent,axis=1)[:,None]
-            response = strength * np.sum(tangent * direction,axis=1)**2
-            eligible = ~seam[1-axis]
-            boundary = float(response[eligible & seam[axis]].mean())
-            mid = float(response[eligible & center[axis]].mean())
-            by_axis.append(dict(axis=axis,seam_strength=boundary,halfway_strength=mid,contrast_px=boundary-mid))
-        arm["oriented_deeplsd"] = dict(axes=by_axis,mean_contrast_px=float(np.mean([a["contrast_px"] for a in by_axis])))
+        if line_angles is not None:
+            by_axis = []
+            strength = 5. - values["deeplsd"]
+            for axis in range(2):
+                step = np.eye(2)[1-axis]
+                tangent = project(h, uv+step)-xy
+                tangent /= np.linalg.norm(tangent,axis=1)[:,None]
+                response = strength * np.sum(tangent * direction,axis=1)**2
+                eligible = ~seam[1-axis]
+                boundary = float(response[eligible & seam[axis]].mean())
+                mid = float(response[eligible & center[axis]].mean())
+                by_axis.append(dict(axis=axis,seam_strength=boundary,halfway_strength=mid,contrast_px=boundary-mid))
+            arm["oriented_deeplsd"] = dict(axes=by_axis,mean_contrast_px=float(np.mean([a["contrast_px"] for a in by_axis])))
         records[name]=arm
     rankings={field:{metric:sorted(records,key=lambda name:-records[name][field][metric])
                      for metric in ("mean_contrast_px","line_f1")} for field in fields}
-    rankings["oriented_deeplsd"]={"mean_contrast_px":sorted(records,key=lambda n:-records[n]["oriented_deeplsd"]["mean_contrast_px"])}
+    if line_angles is not None:
+        rankings["oriented_deeplsd"]={"mean_contrast_px":sorted(records,key=lambda n:-records[n]["oriented_deeplsd"]["mean_contrast_px"])}
     return dict(pixels_before_erosion=int(mask.sum()),pixels=int(native.sum()),hypotheses=records,rankings=rankings)
 
 
