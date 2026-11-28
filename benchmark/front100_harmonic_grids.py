@@ -1,5 +1,6 @@
 """Test independent full-tile hypotheses before a densely sampled chart reaches assembly."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
@@ -81,12 +82,14 @@ def candidate(chart, all_charts, plane, rgb, sky):
 
 def freeze(entry, baseline, alternate, out):
     cid = entry['id']
-    folder, da3 = (d/'original'/cid for d in (baseline, alternate))
+    folder = baseline/'original'/cid
+    da3 = alternate/'original'/cid if alternate else None
     path = Path(entry['variants']['original']['image'])
     if digest(path)!=entry['rgb_sha256']:
         raise ValueError('Source fingerprint differs')
-    packet, second = (read(d/'charts.json') for d in (folder,da3))
-    for d,p in ((folder,packet),(da3,second)):
+    packet = read(folder/'charts.json')
+    second = read(da3/'charts.json') if da3 else {'charts':[]}
+    for d,p in ([(folder,packet),(da3,second)] if da3 else [(folder,packet)]):
         check_handoff(p, d/'source-handoff', entry['rgb_sha256'])
         if digest(d/'charts.json')!=read(d/'case.json')['charts_sha256']:
             raise ValueError('Source chart fingerprint differs')
@@ -107,22 +110,31 @@ def freeze(entry, baseline, alternate, out):
         new.append(updated)
         strict.append(checked)
     save(out/'predictions'/f'{cid}.json',dict(source_sha256=entry['rgb_sha256'], charts=logs,
-         v2_charts_sha256=digest(folder/'charts.json'), da3_charts_sha256=digest(da3/'charts.json'),
+         v2_charts_sha256=digest(folder/'charts.json'), da3_charts_sha256=digest(da3/'charts.json') if da3 else None,
          v2_surfaces_sha256=digest(folder/'source-handoff/surfaces.json')))
     return (packet, dict(packet,charts=new), dict(packet,charts=strict)), planes, rgb
 
 
 def run(entry, args):
     cid = entry['id']
+    cv2.setNumThreads(1)
     with image_only():
         packets, planes, rgb = freeze(entry,args.baseline,args.da3,args.out)
     src = args.baseline/'original'/cid
     row = read(src/'case.json')
     for arm,packet in zip(ARMS, packets,strict=True):
+        if args.single and arm != 'harmonic':
+            continue
         dst = args.out/arm/'original'/cid
         dst.parent.mkdir(parents=True,exist_ok=True)
         if not (args.out/arm/'fixtures.json').exists():
             copyfile(args.fixtures,args.out/arm/'fixtures.json')
+        if args.single and packet == packets[0]:
+            dst.mkdir(exist_ok=True)
+            for name in ('charts.json','assembly.json','oriented-charts.json','reconstruction.zip','aligned-placements.json.gz'):
+                copyfile(src/name, dst/name)
+            save(dst/'case.json',dict(row, arm=arm, carried_forward=True))
+            continue
         with TemporaryDirectory(dir=dst.parent) as scratch, image_only():
             temp = Path(scratch)/'export'
             assembly = assemble_arm(packet,planes,rgb,{},2.5,temp,save_trace=True)
@@ -140,14 +152,33 @@ def run(entry, args):
         print(cid, arm,score['geometry']['strict'],score['scores']['material']['correct'],flush=True)
 
 
+def worker(params):
+    run(*params)
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--fixtures',type=Path,default=SOURCE/'front100-perfect-handoffs/baseline/fixtures.json')
     p.add_argument('--baseline',type=Path,default=SOURCE/'front100-expanded-split-border-20261128')
     p.add_argument('--da3',type=Path,default=SOURCE/'front100-pretrained-pilot/depth/candidate')
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--frame',required=True)
+    p.add_argument('--frame',nargs='+',required=True,help='Identifiers in evaluation order, or all')
+    p.add_argument('--v2-only',action='store_true')
+    p.add_argument('--single',action='store_true',help='Emit only the production-shaped candidate and carry identical packets forward')
+    p.add_argument('--workers',type=int,default=1)
     args=p.parse_args()
     cv2.setNumThreads(1)
-    entry=next(e for e in read(args.fixtures)['cases'] if e['id']==args.frame)
-    run(entry,args)
+    if args.v2_only:
+        args.da3=None
+    entries={e['id']:e for e in read(args.fixtures)['cases']}
+    order=list(entries) if args.frame==['all'] else args.frame
+    for arm in (('harmonic',) if args.single else ARMS):
+        (args.out/arm).mkdir(parents=True,exist_ok=True)
+        copyfile(args.fixtures,args.out/arm/'fixtures.json')
+    jobs=[(entries[name],args) for name in order]
+    if args.workers==1:
+        for job in jobs:
+            worker(job)
+    else:
+        with ProcessPoolExecutor(args.workers) as pool:
+            list(pool.map(worker,jobs))
