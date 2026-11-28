@@ -20,6 +20,7 @@ from runtime.mode import image_only
 
 
 ARMS = ('keep-compass', 'keep-owner', 'keep-both', 'area-owner', 'compass-area-owner')
+SIZE_ARM = 'compass-area-owner-size'
 ARTIFACTS = ('charts.json','assembly.json','oriented-charts.json','reconstruction.zip','aligned-placements.json.gz')
 
 
@@ -41,7 +42,7 @@ def measured_area(group, charts, shape, *, only_verified):
     return int(mask.sum())
 
 
-def anchored_group(original_factory, original_ids, changed, visible_charts=None, shape=None):
+def anchored_group(original_factory, original_ids, changed, visible_charts=None, shape=None, size_check=None):
     def factory(base):
         ordinary = original_factory(base)
         def assemble(charts, **kwargs):
@@ -58,6 +59,8 @@ def anchored_group(original_factory, original_ids, changed, visible_charts=None,
                     return result
                 if visible_charts is not None and measured_area(target,visible_charts,shape,only_verified=True) < measured_area(
                         groups[0],visible_charts,shape,only_verified=False):
+                    return result
+                if size_check is not None and not size_check(set(target['origins']) & original_ids & changed):
                     return result
                 result['groups'] = [target]+[g for g in groups if g is not target]
             return result
@@ -91,16 +94,26 @@ def run(job):
             save(dst/'case.json',dict(row,arm=arm,carried_forward=True))
             continue
         with image_only(), ExitStack() as stack, TemporaryDirectory(dir=dst.parent) as tmp:
-            if arm in ('keep-compass','keep-both','compass-area-owner'):
+            if arm in ('keep-compass','keep-both','compass-area-owner',SIZE_ARM):
                 stack.enter_context(patch.object(solver,'oriented',lambda charts:solver._walls(charts,anchor_id=anchor)))
-            if arm in ('keep-owner','keep-both','area-owner','compass-area-owner'):
+            size_log = {}
+            if arm in ('keep-owner','keep-both','area-owner','compass-area-owner',SIZE_ARM):
                 by_id = {c['id']:c for c in packet['charts']} if 'area-owner' in arm else None
+                def check_sizes(ids):
+                    from benchmark.floating_owner_size_guard import scale_evidence
+                    for key in sorted(ids):
+                        if key not in size_log:
+                            size_log[key] = scale_evidence(by_id[key], rgb)
+                    return all(size_log[key]['accepted'] for key in ids)
                 stack.enter_context(patch.object(expanded,'with_visible_export',
-                    anchored_group(expanded.with_visible_export, original_ids, affected, by_id, rgb.shape[:2])))
+                    anchored_group(expanded.with_visible_export, original_ids, affected, by_id, rgb.shape[:2],
+                                   check_sizes if arm == SIZE_ARM else None)))
             temp=Path(tmp)/'export'
             assembly=assemble_arm(packet,planes,rgb,{},2.5,temp,save_trace=True)
             copyfile(base/'charts.json',temp/'charts.json')
             copytree(temp,dst,dirs_exist_ok=True)
+            if arm == SIZE_ARM:
+                save(dst/'size-evidence.json',size_log)
         score,aligned=score_export(entry,dst/'reconstruction.zip',assembly)
         save(dst/'aligned-placements.json.gz',[[*k,b] for k,b in sorted(aligned.items())])
         stages=dict(row['stages'],selected_charts=len(assembly['selected']),recorded_joins=len(assembly['joins']),
@@ -116,7 +129,7 @@ if __name__=='__main__':
     p.add_argument('--baseline',type=Path,default=SOURCE/'front100-expanded-split-border-20261128')
     p.add_argument('--fitted',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--arms',nargs='+',choices=ARMS,default=ARMS)
+    p.add_argument('--arms',nargs='+',choices=(*ARMS,SIZE_ARM),default=ARMS)
     p.add_argument('--workers',type=int,default=4)
     p.add_argument('--frame',nargs='+')
     args=p.parse_args()
