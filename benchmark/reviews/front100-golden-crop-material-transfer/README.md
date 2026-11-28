@@ -75,6 +75,19 @@ Ordinary fixed 298 IDs and lost 0. Among the fixes, 5 donor crops had majority o
 
 The 53 buildings had completed in both lighting conditions when this native audit was frozen. The set includes the 14 priority buildings. The 17 harmonic fixes in each condition occurred on training buildings. The validation and test buildings in this subset tied the original harmonic exact-ID count.
 
+### Completed 100 paired lighting views
+
+| Lighting and receiver | Placement F1, strict / facade | Correct / missed / extra positions | Exact ID F1 before → after, strict / facade | Exact IDs before → after | Fixed / lost | Full-face / zero-pixel donors among fixes |
+|---|---:|---:|---:|---:|---:|---:|
+| Morning ordinary | 23.36% / 24.35% | 27,941 / 113,631 / 69,680 | 4.54% / 4.74% → 4.90% / 5.11% | 5,432 → 5,861 | 432 / 3 | 10 / 418 |
+| Morning harmonic | 27.37% / 28.77% | 27,579 / 113,993 / 32,349 | 5.97% / 6.28% → 5.99% / 6.30% | 6,013 → 6,031 | 18 / 0 | 13 / 5 |
+| Afternoon ordinary | 24.78% / 25.84% | 29,200 / 112,372 / 64,942 | 4.82% / 5.03% → 4.98% / 5.20% | 5,680 → 5,867 | 333 / 146 | 6 / 323 |
+| Afternoon harmonic | 28.52% / 30.00% | 28,336 / 113,236 / 28,793 | 6.40% / 6.73% → 6.41% / 6.75% | 6,356 → 6,373 | 17 / 0 | 13 / 4 |
+
+The full set added one held-out harmonic fix on morning Vault 098. Both the donor and receiver overlapped the credited face with majority pixel ownership and at least 0.5 IoU. Re-reading the receiver's own ruler recovered the same ID. The alternate source rulers added zero further held-out fixes beyond that control. All 17 afternoon harmonic fixes occurred on training layouts.
+
+On afternoon Portico 075, the ordinary receiver lost 146 exact IDs. Its original stone bricks matched the dominant visible material in all 146 donor crops. The alternate ruler read pale oak planks. Of those 146 donor quadrilaterals, 136 contained zero pixels of the credited physical block and the other ten had minority ownership. Keep the ordinary readout unchanged. The [100-pair pooled and split receipts](material-native-100-paired.json) and [per-frame pack and owner evidence](per-frame.json.gz) include both conditions.
+
 ## Local crop search
 
 The separate trial tries eight phase shifts of 1/8 block near the owning grid and centered 0.9× and 1.1× scales. A crop needs at least eight pixels on its shortest edge. Two probes must verify the same ID at correlation ≥0.75, the best must reach 0.82, and the margin over a conflicting candidate must reach 0.08. Only cells without a confident source-rulers decision are searched.
