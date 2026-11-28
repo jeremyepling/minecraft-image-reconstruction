@@ -1,0 +1,173 @@
+{
+  "protocol": "8px horizontal and vertical pairs sampled every 2px; same vertical face direction, distinct visible surface IDs, absolute camera Z difference >= 0.5 blocks; strictly correct sign; per-pair majority > 50%",
+  "cases": [
+    {
+      "id": "front-008-observatory-full-noon",
+      "split": "train",
+      "samples": 5168,
+      "surface_pairs": 23,
+      "v2": {
+        "correct": 5015,
+        "majority_correct_pairs": 22
+      },
+      "da3": {
+        "correct": 5147,
+        "majority_correct_pairs": 23
+      }
+    },
+    {
+      "id": "front-013-windmill-full-noon",
+      "split": "test",
+      "samples": 1428,
+      "surface_pairs": 2,
+      "v2": {
+        "correct": 1410,
+        "majority_correct_pairs": 2
+      },
+      "da3": {
+        "correct": 1424,
+        "majority_correct_pairs": 2
+      }
+    },
+    {
+      "id": "front-014-vault-full-noon",
+      "split": "test",
+      "samples": 1805,
+      "surface_pairs": 15,
+      "v2": {
+        "correct": 1537,
+        "majority_correct_pairs": 13
+      },
+      "da3": {
+        "correct": 1786,
+        "majority_correct_pairs": 15
+      }
+    },
+    {
+      "id": "front-034-bell-tower-full-noon",
+      "split": "train",
+      "samples": 542,
+      "surface_pairs": 2,
+      "v2": {
+        "correct": 535,
+        "majority_correct_pairs": 2
+      },
+      "da3": {
+        "correct": 542,
+        "majority_correct_pairs": 2
+      }
+    },
+    {
+      "id": "front-040-water-tower-full-noon",
+      "split": "validation",
+      "samples": 1528,
+      "surface_pairs": 6,
+      "v2": {
+        "correct": 1522,
+        "majority_correct_pairs": 6
+      },
+      "da3": {
+        "correct": 1527,
+        "majority_correct_pairs": 6
+      }
+    },
+    {
+      "id": "front-049-viaduct-full-noon",
+      "split": "train",
+      "samples": 276,
+      "surface_pairs": 3,
+      "v2": {
+        "correct": 276,
+        "majority_correct_pairs": 3
+      },
+      "da3": {
+        "correct": 276,
+        "majority_correct_pairs": 3
+      }
+    },
+    {
+      "id": "front-054-water-tower-full-noon",
+      "split": "validation",
+      "samples": 13957,
+      "surface_pairs": 69,
+      "v2": {
+        "correct": 12798,
+        "majority_correct_pairs": 63
+      },
+      "da3": {
+        "correct": 13565,
+        "majority_correct_pairs": 68
+      }
+    },
+    {
+      "id": "front-055-windmill-full-noon",
+      "split": "test",
+      "samples": 2230,
+      "surface_pairs": 4,
+      "v2": {
+        "correct": 2099,
+        "majority_correct_pairs": 4
+      },
+      "da3": {
+        "correct": 2212,
+        "majority_correct_pairs": 4
+      }
+    },
+    {
+      "id": "front-066-gabled-hall-full-noon",
+      "split": "train",
+      "samples": 11135,
+      "surface_pairs": 95,
+      "v2": {
+        "correct": 9076,
+        "majority_correct_pairs": 79
+      },
+      "da3": {
+        "correct": 10646,
+        "majority_correct_pairs": 88
+      }
+    },
+    {
+      "id": "front-070-vault-full-noon",
+      "split": "test",
+      "samples": 1417,
+      "surface_pairs": 7,
+      "v2": {
+        "correct": 1411,
+        "majority_correct_pairs": 7
+      },
+      "da3": {
+        "correct": 1416,
+        "majority_correct_pairs": 7
+      }
+    },
+    {
+      "id": "front-081-crane-full-noon",
+      "split": "validation",
+      "samples": 1776,
+      "surface_pairs": 11,
+      "v2": {
+        "correct": 1733,
+        "majority_correct_pairs": 11
+      },
+      "da3": {
+        "correct": 1767,
+        "majority_correct_pairs": 11
+      }
+    },
+    {
+      "id": "front-100-sawtooth-full-noon",
+      "split": "train",
+      "samples": 764,
+      "surface_pairs": 2,
+      "v2": {
+        "correct": 756,
+        "majority_correct_pairs": 2
+      },
+      "da3": {
+        "correct": 764,
+        "majority_correct_pairs": 2
+      }
+    }
+  ]
+}
