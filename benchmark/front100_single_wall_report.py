@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 from benchmark.expanded_baseline import SOURCE, read, save, digest
-from benchmark.front100_single_wall_replay import FRAMES
+from benchmark.front100_single_wall_replay import FRAMES, CONTROLS
 from engine.geometry import UNIT, project
 
 
@@ -29,7 +29,7 @@ def report(out, arms):
     result = {}
     for entry in read(out/'selected/fixtures.json')['cases']:
         cid = entry['id']
-        if cid not in FRAMES:
+        if cid not in FRAMES+CONTROLS or not (out/'predictions'/(cid+'.json')).exists():
             continue
         frame = Path(entry['frame'])
         with np.load(frame/'labels.npz') as data:
