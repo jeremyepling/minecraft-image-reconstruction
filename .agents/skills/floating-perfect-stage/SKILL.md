@@ -11,4 +11,8 @@ Compare saved Surface Finder masks against the perfect visible surface map from 
 
 Whole-image coverage can stay high when a mask merges two planes or divides one wall. Inspect per-surface ownership before concluding that the Finder is accurate. When exact wall grids help more than exact masks, separate the wall-grid intervention into block size, grid origin and visible cell coverage on the same views. Keep the remaining inputs fixed and rerun the ordinary downstream path. If a correct grid still loses blocks, trace the owning chart through joins, component selection and the decoded export.
 
+Before calling an origin exact, check that projected reference seams agree with the fixed pitch on one visible plane over the chart's support. Record a best-fit origin when spacing or mixed ownership makes an exact phase impossible. When a reference cell fails to reach assembly, trace the resampler's center, minimum size and coverage tests, then compare eligible first-hit cells inside and outside the inherited footprint.
+
+For an ordinal depth test, first count sign-bearing calls at the actual consumer and the subset with a verified visible reference order. Record splits that lack an eligible call. A deliberate reversal on a verified edge can establish that a tied exact-sign replay exercised a live decision. Label that reversal a sensitivity test and grade physical order independently from downstream F1.
+
 Sol high owns replay and scoring. Astra high interprets unexplained differences. Return one proposed test, its target handoff, affected families, measurable outcome, and the cheapest reason to abandon it.
