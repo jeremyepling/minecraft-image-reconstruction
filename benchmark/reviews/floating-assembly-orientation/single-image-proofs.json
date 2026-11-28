@@ -1,0 +1,196 @@
+{
+  "entry_point": "engine.floating.build",
+  "change": "The existing source compass normal is paired with local +Z when the anchor UV is rejected and another wall is oriented.",
+  "cases": [
+    {
+      "id": "test-twinspire1-earth-high-right",
+      "source_sha256": "45c87bd2a1d91d4f1d7bedbbf238cef410c3f762a55a453fd18959b8bff68a55",
+      "cached_fields": "12b2f16fa75a97d8e7351e7fe603b2bb38c6293fefa181a3844dcf08e218f70a",
+      "input_chart_sha256": "67041024068b9748e5b467429b2ec6e7350f4c48c762a36378c3ab2b4e76eabe",
+      "oriented_chart_sha256": "3956360e8efa64ff6dbda1823bd156bff09be6d6faebee64fce4bb4bdc1eea4a",
+      "score": {
+        "yaw_quarters": 3,
+        "translation": [
+          10764,
+          67,
+          0
+        ],
+        "geometry": {
+          "strict": {
+            "correct": 63,
+            "missed": 163,
+            "extras": 0,
+            "f1": 0.4359861591695502
+          },
+          "facade": {
+            "correct": 63,
+            "missed": 151,
+            "extras": 0,
+            "f1": 0.4548736462093863
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 60,
+            "missed": 166,
+            "extras": 3,
+            "f1": 0.41522491349480967
+          },
+          "facade": {
+            "correct": 60,
+            "missed": 154,
+            "extras": 3,
+            "f1": 0.4332129963898917
+          },
+          "material": {
+            "correct": 60,
+            "positions": 63,
+            "accuracy": 0.9523809523809523
+          },
+          "assigned": 63,
+          "fallback": 0,
+          "assigned_correct": 60,
+          "assigned_positions": 63
+        },
+        "targets": {
+          "full_cube": {
+            "target": 226,
+            "correct": 63,
+            "missed": 163,
+            "exact_id": 60,
+            "facade_target": 214,
+            "facade_correct": 63,
+            "facade_exact_id": 60
+          }
+        },
+        "registration_status": "resolved",
+        "orientation": {
+          "yaw_quarters": 3,
+          "cosine": 0.9996673447357083,
+          "cosine_margin": 0.9738806936046625,
+          "local_normal": [
+            0,
+            0,
+            1
+          ],
+          "normal_camera": [
+            0.8239048641558252,
+            0.10298967517672032,
+            -0.5572915768494665
+          ],
+          "best_world_normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        "pack_sha256": "8cc2f31cc2f73d9b17d4066e2e4ba1e07695f5ce2644e8ccad04f89e7e89cee6",
+        "source_sha256": "45c87bd2a1d91d4f1d7bedbbf238cef410c3f762a55a453fd18959b8bff68a55",
+        "reference_sha256": {
+          "camera.json": "d8e314af8c62e63ef1e44fee11cca5c155c613d0896446a3a71650d421aa8da0",
+          "labels.json": "256f2f05812e526215ac1da718571b84f9dfcef2d32601da194bb01810f23db3",
+          "labels.npz": "3ec8b751c2778e2ffa4766ba59bbde8c430bdebbd2929c8d34dc942d4fbde5f5"
+        },
+        "exported": 63,
+        "visible_truth": 226,
+        "required_truth": 214
+      },
+      "matching_archived_handoff": true
+    },
+    {
+      "id": "validation-cloister2-cool-low-left",
+      "source_sha256": "7827d94b5b49939a79c0beff66e6fa9350f1e5369c3604a31ad71d3724bd7da7",
+      "cached_fields": "46c363ab96bcee2e232962f33003749cdc465f9658db66b19ea11ccf628a76e3",
+      "input_chart_sha256": "c3554db551a819bfdafa6445ac8fd67b0ce80517f703014e9b52a8dfb01fd1db",
+      "oriented_chart_sha256": "9ac164469b072f0b79743154c9beb1959cbd4150ad106e49c08a684bc06910ba",
+      "score": {
+        "yaw_quarters": 1,
+        "translation": [
+          9986,
+          67,
+          1
+        ],
+        "geometry": {
+          "strict": {
+            "correct": 78,
+            "missed": 96,
+            "extras": 0,
+            "f1": 0.6190476190476191
+          },
+          "facade": {
+            "correct": 78,
+            "missed": 95,
+            "extras": 0,
+            "f1": 0.6215139442231076
+          }
+        },
+        "scores": {
+          "strict": {
+            "correct": 41,
+            "missed": 133,
+            "extras": 37,
+            "f1": 0.3253968253968254
+          },
+          "facade": {
+            "correct": 41,
+            "missed": 132,
+            "extras": 37,
+            "f1": 0.32669322709163345
+          },
+          "material": {
+            "correct": 41,
+            "positions": 78,
+            "accuracy": 0.5256410256410257
+          },
+          "assigned": 78,
+          "fallback": 0,
+          "assigned_correct": 41,
+          "assigned_positions": 78
+        },
+        "targets": {
+          "full_cube": {
+            "target": 174,
+            "correct": 78,
+            "missed": 96,
+            "exact_id": 41,
+            "facade_target": 173,
+            "facade_correct": 78,
+            "facade_exact_id": 41
+          }
+        },
+        "registration_status": "resolved",
+        "orientation": {
+          "yaw_quarters": 1,
+          "cosine": 0.9977109574597776,
+          "cosine_margin": 0.9301226503935172,
+          "local_normal": [
+            0,
+            0,
+            1
+          ],
+          "normal_camera": [
+            -0.8819231933744409,
+            -0.020294877202307663,
+            -0.4709560477874467
+          ],
+          "best_world_normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "pack_sha256": "774347e360641041f605f481e1d8355ca1be41e9b214881b682449c00e608efc",
+        "source_sha256": "7827d94b5b49939a79c0beff66e6fa9350f1e5369c3604a31ad71d3724bd7da7",
+        "reference_sha256": {
+          "camera.json": "5558f68de198e32b0298cacd9e81cf16d6fe4639d228bf1b65b8a6e350689b3e",
+          "labels.json": "498c6983375f3317e9c1c184f7442f2ca19eddcea4c32246a127a993dca7496f",
+          "labels.npz": "622dc863fb24473357b9a1619232a277a42edc3797d7ea115b29496bb706c02f"
+        },
+        "exported": 78,
+        "visible_truth": 174,
+        "required_truth": 173
+      },
+      "matching_archived_handoff": true
+    }
+  ]
+}
