@@ -1,0 +1,11 @@
+# Place detached components from already joined projected rulers
+
+This screenshot-only test estimates one perspective camera matrix from source-grid samples on two or more noncoplanar charts in the existing winning component. A second subset of chart points checks the fit. For each detached component the method uses that same projection to estimate one integer translation. A distinct set of the detached component's own grid points checks its projected position and tests competing integer offsets. The strict arm requires held-out image error within 2.5 pixels and a fractional offset error within 0.28 blocks. The wider arm uses 5 pixels and 0.48 blocks. An attachment must preserve the existing decoded coordinates and IDs. The scorer sees the reference after the source offsets and accepted components are frozen.
+
+The strict test adds 26 correct with zero extras on 23 appearance-grid captures and 118 correct with eight extras on their 69 other views. The wider rule adds 73 with zero extras on 23 and 299 with 101 extras on 69. The strict rule ties appearance on fixed noon. Keep both experimental. The largest opportunity is components next to a well-joined anchor. Views with only one stable wall often cannot estimate a shared projection. [Stage and lighting results](https://github.com/jeremyepling/minecraft-image-reconstruction/tree/experiment/floating-depth-first-scale-recovery/benchmark/reviews/floating-assembly-next-round) · [Replay runner](../../floating_ruler_component_offset.py)
+
+A synthetic projection test recovered a known shift of `(3, -2, 6)` with held-out error below 0.000001 pixels. The matched benchmark verifies the ordinary exported Java pack before measuring new attachments and checks the relative changes after writing each variant.
+
+## Floating branch scorecard
+
+On the 23 layouts, the integration at `e5d37d6` scores 1,491 correct, 3,905 missed and 1,156 extra. The inherited appearance grid scores 1,547 / 3,849 / 1,056, and the strict source projection on that grid reaches 1,573 / 3,823 / 1,056. Visible wall faces increase from 1,176 to 1,201 on the same appearance grid. This branch contains experimental code and receipts. The default remains Expanded Split-Border.
