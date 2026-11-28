@@ -80,7 +80,7 @@ def local_rulers(chart, reference):
         snapped_pixel=snapped.tolist(), axis_cosines=cosine[np.arange(2),order].tolist())
 
 
-def resample(chart, H, mask, rgb, points):
+def resample(chart, H, mask, rgb, points, *, min_coverage=.78):
     """Apply shared_corner_rows.chart_cells' occupancy and texture rules on the native mask.
 
     Enumerating observed pixels avoids walking a bounding rectangle across a vanishing line.
@@ -97,7 +97,7 @@ def resample(chart, H, mask, rgb, points):
         length = np.linalg.norm(quads-np.roll(quads,1,axis=1),axis=-1).min(1)
         support = sample(mask,project(H,chunk[:,None,None,:]+SAMPLES),1)
         coverage = support.mean((1,2))
-        for i in np.flatnonzero((length>=3.5) & support[:,3,3] & (coverage>=.78)):
+        for i in np.flatnonzero((length>=3.5) & support[:,3,3] & (coverage>=min_coverage)):
             quad = quads[i]
             hit = verify_sprite(rgb,quad[[3,2,1,0]])
             cells.append(dict(u=int(chunk[i,0]),v=int(chunk[i,1]),block_id=hit[0] if hit else 'smooth_stone',
