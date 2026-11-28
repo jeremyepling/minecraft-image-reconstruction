@@ -24,6 +24,8 @@ Neither case loses a join or switches selected neighboring chart during the phas
 
 Supplying exact visible owner cells inside the inherited footprint places 64 correct blocks with zero extras. Expanding to all first-hit cells on the same observed walls places 99 correct blocks with zero extras. The ordinary atlas matches all 99 material IDs. Windmill 055 recovers 30 additional visible owners once the inherited footprint is lifted. On the active pair the whole-wall replay gains 27 correct positions, loses six and removes all 102 baseline extras. The remaining 10 pilot views carry forward their verified ordinary packs.
 
+Matching the independently decoded source-only exports to the exact observed wall identifies what one model already achieves. On Windmill 055, full DA3 recovers all 63 of that wall's exact positions, with 62 exact IDs and 10 extras. V2 and DA3 only at the wall partitioner both recover 38 of those same positions and five IDs. The full DA3 gain on this image reaches the target wall in export.
+
 | Grid intervention on Vault 014 and Windmill 055 | Strict / facade placement F1 | Strict / facade position + material F1 | Strict correct / missed / extra |
 | --- | ---: | ---: | ---: |
 | Ordinary baseline | 31.14% / 31.45% | 2.00% / 2.02% | 78 / 243 / 102 |
