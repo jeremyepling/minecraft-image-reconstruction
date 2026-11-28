@@ -173,7 +173,7 @@ def template_proposals(rgb, mask, scale=.38, *, repeat=False):
     return proposals, dict(rectifier=h.tolist(), groups=len(colors), native_proposals=len(proposals))
 
 
-def supported_cells(h, points, mask):
+def supported_cells(h, points, mask, *, max_cells=1800):
     from benchmark.shared_corner_rows import sample
     from benchmark.expanded_wall_rulers import SAMPLES
     uv = project(np.linalg.inv(h), points)
@@ -182,14 +182,14 @@ def supported_cells(h, points, mask):
     bins = np.unique(np.floor(uv).astype(int), axis=0)
     centers = project(h, bins + .5)
     bins = bins[sample(mask, centers, 1)]
-    if len(bins) > 1800:
+    if len(bins) > max_cells:
         return np.empty((0, 2), int)
     support = sample(mask, project(h, bins[:, None, None, :]+SAMPLES), 1).mean((1, 2))
     return bins[support >= .78]
 
 
-def judge(h, points, mask, rgb):
-    bins = supported_cells(h, points, mask)
+def judge(h, points, mask, rgb, *, max_cells=1800):
+    bins = supported_cells(h, points, mask, max_cells=max_cells)
     if not len(bins):
         return 0., {}
     # Same native atlas validator as the downstream matcher, including checks on each texture half.
@@ -208,9 +208,9 @@ def judge(h, points, mask, rgb):
                               verified_span_fraction=float(np.linalg.norm(span)/max(1., np.linalg.norm(extent))))
 
 
-def refine(h, mask, rgb, points):
+def refine(h, mask, rgb, points, *, max_cells=1800):
     """Refit a shared H to native template centers independently recovered at many observed cells."""
-    bins = supported_cells(h, points, mask)
+    bins = supported_cells(h, points, mask, max_cells=max_cells)
     if len(bins) < 4:
         return
     bins = bins[np.linspace(0, len(bins)-1, min(110, len(bins))).astype(int)]
