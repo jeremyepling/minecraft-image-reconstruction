@@ -7,7 +7,7 @@ from time import sleep
 
 from benchmark import front100_harmonic_assembly as assembly
 from benchmark import front100_harmonic_grids as grids
-from benchmark.expanded_baseline import read
+from benchmark.expanded_baseline import digest, read
 
 
 LIGHTS = ('morning', 'afternoon')
@@ -23,7 +23,12 @@ def prepare(root, light):
     folders.extend(destination / 'repeated100' / 'assembly' / arm for arm in ARMS)
     for folder in folders:
         folder.mkdir(parents=True, exist_ok=True)
-        copyfile(manifest, folder / 'fixtures.json')
+        copy = folder / 'fixtures.json'
+        if copy.exists():
+            if digest(copy) != digest(manifest):
+                raise ValueError(f'Existing output uses another fixture manifest: {copy}')
+        else:
+            copyfile(manifest, copy)
     return read(manifest)['cases']
 
 
@@ -55,19 +60,29 @@ def run(root, workers, frame_ids):
                         if frame_ids is None or e['id'] in frame_ids:
                             entries[e['id']] = e
                     prepared.add(light)
+            if len(prepared) == len(LIGHTS) and frame_ids and frame_ids.difference(entries):
+                raise ValueError(f'Unknown frame IDs: {sorted(frame_ids.difference(entries))}')
             for cid, entry in entries.items():
                 if cid in submitted:
                     continue
                 light = entry['lighting']
-                final = root / 'grid' / light / 'repeated100' / 'assembly'
-                if all((final / arm / 'original' / cid / 'case.json').is_file() for arm in ARMS):
+                base = root / f'{light}-baseline' / 'original' / cid / 'case.json'
+                if not base.is_file():
+                    continue
+                fitted = root / 'grid' / light / 'repeated100'
+                ends = [fitted / 'assembly' / arm / 'original' / cid / 'case.json' for arm in ARMS]
+                if all(end.is_file() for end in ends):
+                    prediction = read(fitted / 'predictions' / f'{cid}.json')
+                    if (prediction['source_sha256'] != entry['rgb_sha256'] or
+                            prediction['v2_charts_sha256'] != read(base)['charts_sha256'] or
+                            any(read(end)['score']['reference_sha256'] != entry['reference_sha256'] for end in ends)):
+                        raise ValueError(f'Existing outputs use different inputs: {cid}')
                     submitted.add(cid)
                     continue
                 if len(jobs) >= workers:
                     break
-                if (root / f'{light}-baseline' / 'original' / cid / 'case.json').is_file():
-                    jobs[pool.submit(replay, root, entry)] = cid
-                    submitted.add(cid)
+                jobs[pool.submit(replay, root, entry)] = cid
+                submitted.add(cid)
             if jobs:
                 done, _ = wait(jobs, timeout=2, return_when=FIRST_COMPLETED)
                 for job in done:

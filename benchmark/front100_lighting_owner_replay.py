@@ -10,7 +10,7 @@ from benchmark.front100_lighting_grid_transfer import ARMS, LIGHTS
 from benchmark.mask_blocks import decoded_pack
 
 
-def run(root):
+def run(root, also_frames=()):
     results = {}
     for light in LIGHTS:
         base = root / f'{light}-baseline'
@@ -21,7 +21,8 @@ def run(root):
             if not all((p / 'case.json').is_file() for p in holders):
                 continue
             groups = [read(p / 'assembly.json')['selected'] for p in holders]
-            if groups[0] == groups[1]:
+            switched = groups[0] != groups[1]
+            if not switched and cid not in also_frames:
                 continue
             values = []
             original = assembly.measured_area
@@ -40,7 +41,7 @@ def run(root):
                         raise ValueError(f'Changed {name} in ownership replay of {cid}')
                 if decoded_pack(produced / 'reconstruction.zip') != decoded_pack(holders[1] / 'reconstruction.zip'):
                     raise ValueError(f'Changed decoded pack in ownership replay of {cid}')
-            if not values:
+            if switched and not values:
                 raise ValueError(f'Expected an ownership decision for {cid}')
             results[cid] = dict(selected_by_arm=dict(zip(ARMS, groups)), area_checks=values)
     return results
@@ -50,5 +51,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--also-frame', nargs='*', default=(),
+                        help='Trace the actual area check even when both arms kept the same owner')
     args = parser.parse_args()
-    save(args.out, run(args.root))
+    save(args.out, run(args.root, args.also_frame))
