@@ -13,8 +13,9 @@ import time
 from urllib.request import Request, urlopen
 
 from benchmark.build_floating_mobile_review import manifest, surface_examples
-from benchmark.floating_stage_report import read
+from benchmark.floating_stage_report import read, scorecard_label
 from benchmark.floating_review_app import RUN_MANIFESTS, app_checkout, stage_scored_review
+from benchmark.label_floating_evidence import label_review_images
 
 ROOT = Path(__file__).resolve().parents[1]
 REMOTE = "https://github.com/jeremyepling/minecraft-image-reconstruction"
@@ -143,7 +144,7 @@ def main():
     cli.add_argument("--title",required=True)
     cli.add_argument("--candidate",default="current")
     cli.add_argument("--baseline",default="split-border")
-    cli.add_argument("--candidate-name")
+    cli.add_argument("--candidate-name", help="Challenger or Experiment label for the alternative")
     cli.add_argument("--baseline-name")
     cli.add_argument("--cohort-label")
     cli.add_argument("--visible-available",type=int)
@@ -151,7 +152,7 @@ def main():
     cli.add_argument("--perfect-inputs",type=Path)
     cli.add_argument("--labels",type=Path)
     cli.add_argument("--questions",type=Path,help="JSON array of unresolved decisions with visible cues and distinct next tests")
-    cli.add_argument("--carry-forward",help="Next baseline, each candidate disposition, and what landed")
+    cli.add_argument("--carry-forward", help="Stop reason, user action, next test, and promotion and challenger changes")
     cli.add_argument("--out",type=Path,required=True,help="Local output directory for this run")
     cli.add_argument("--publish",action="store_true")
     cli.add_argument("--app-root", type=Path, help="Review app checkout for publishing")
@@ -185,8 +186,8 @@ def main():
         from benchmark.floating_local_review import prepare
         data, queue, frames = prepare(args.fixture, args.baseline_evidence_root, args.evidence_root,
             args.variant, out, args.cohort_label,
-            args.visible_available, {"baseline":"Baseline — " + args.baseline_name,
-            "current":"Candidate 1 — " + args.candidate_name},case_ids=requested)
+            args.visible_available, {"baseline": scorecard_label(args.baseline_name, "Baseline"),
+            "current": scorecard_label(args.candidate_name, "Experiment 1")}, case_ids=requested)
         report = out / "stage/report.json"
         save(report, data)
     if args.conditions:
@@ -212,6 +213,10 @@ def main():
                     carry_forward=args.carry_forward)
     save(out / "manifest.json", data)
     print(f"Prepared {len(data['cases'])} cases in {out}")
+    labeled = out / "labeled"
+    count = label_review_images(data, assets, labeled)
+    if count:
+        print(f"Labeled {count} images in {labeled}")
     if args.publish:
         with tempfile.TemporaryDirectory(prefix="floating-review-") as temp:
             deploy(data, assets, Path(temp), args.vercel, args.app_root)

@@ -4,7 +4,7 @@ Use the existing Floating Review Vercel project. The [review app repository](htt
 
 | Link | Contents |
 | --- | --- |
-| `/runs/<id>/scores` | Baseline and Candidate scores, unresolved orientations, measured pipeline handoffs and matched Perfect Stage diagnostics. |
+| `/runs/<id>/scores` | Round handoff, Baseline, Challenger and Experiment scores, unresolved orientations, measured pipeline handoffs and matched Perfect Stage diagnostics. |
 | `/runs/<id>/review` | Selected source images with aligned placement changes, gold visible boundaries and surface outlines where available. Use a case hash to link directly to a question. |
 
 The sample uses the archived 144-view Visible Builds V1 comparison. The mobile manifest contains aggregate results and four reviewed case IDs. Annotating changes only the browser's local drafts. Copy puts case IDs and comments into plain text for chat. Share provides JSON with the comparison digest, image mode, note topics and any marked source coordinate. The app uses the phone keyboard for dictation.
@@ -30,7 +30,7 @@ The completion check for a requested Vercel review is a verified **Image review*
 
 ### Coordinate a round
 
-Start from main. Run the stage report and publisher on the measured Baseline and Candidate. The output manifest contains `analysis.actions`, the matched Perfect groups, and the chooser pilot. With an active round the coordinator assigns the first discriminating machine test, checks its result, records the outcome, and repeats while the requested round has scope. The publisher itself runs deterministically and starts no background agent. One paired publication per Candidate preserves its own changes and question history. Ordinary rounds use the 100 Floating Front full-block noon views. Run lighting checks on matched selections and score decorative noon separately.
+Start from main. Run the stage report and publisher on the measured Baseline and each Challenger or Experiment. Pass the [round handoff](ROUND_REVIEW.md#round-handoff) through `--carry-forward`. The output manifest contains `analysis.actions`, the matched Perfect groups, and the chooser pilot. With an active round the coordinator assigns the first discriminating machine test, checks its result, records the outcome, and repeats while the requested round has scope. The publisher itself runs deterministically and starts no background agent. One paired publication per alternative preserves its own changes and question history. Ordinary rounds use the 100 Floating Front full-block noon views. Run lighting checks on matched selections and score decorative noon separately.
 
 | Assignment | Skill and worker | Deliverable |
 | --- | --- | --- |
@@ -49,10 +49,19 @@ On branches that lack the named roles, use the standard worker with that model, 
 Run the command from the repository root. Supply the existing authenticated CLI with `--vercel` if it is outside PATH. Without `--publish` the command prepares a local manifest and assets under `--out`. With it, generated public imagery, surface evidence and the run manifest are committed on the current Floating branch. The command pins the GitHub asset revision and checks remote file hashes. It stages the frontend from the review app checkout and the tracked manifests from `benchmark/reviews/mobile-review-runs`, then deploys the bundle and checks both routes.
 
 ```powershell
-python -m benchmark.publish_floating_review --fixture $fixture --variant original --baseline-evidence-root $baselineOriginal --evidence-root $candidateOriginal --baseline-name 'Current method' --candidate-name 'Proposed method' --carry-forward $decision --run $runId --title $title --out "runs/mobile/$runId" --app-root $reviewApp --publish
+python -m benchmark.publish_floating_review --fixture $fixture --variant original --baseline-evidence-root $baselineOriginal --evidence-root $candidateOriginal --baseline-name 'Baseline — Current method' --candidate-name 'Experiment 1 — Proposed method' --carry-forward $handoff --run $runId --title $title --out "runs/mobile/$runId" --app-root $reviewApp --publish
 ```
 
 Each evidence directory contains one subdirectory per fixture view. Pass the `original` directory from each Expanded Split-Border replay. The publisher verifies the saved scores against the decoded packs and reads the saved source handoff, input charts, assembly charts and selection for surface evidence. The fixture bridge also reads prior local-grid replay receipts and resolves the pinned Front 100 full-block or active historical Combined Visible selection. It uses the fixture's source variant and visible labels for the overlays. A single selected frame verifies that frame. Use `--case <id>` for an additional image. Unsupported views and unavailable grid decisions should remain visible as evidence gaps.
+
+### Share labeled images
+
+The publisher writes ready-to-share PNGs to `<out>/labeled/<case-id>/`. Each has a banner with the build name, case number, evidence layer and stable ID. Use these copies for direct image links and keep the native imagery for scoring and interactive overlays. Name the case in the link text too. In an existing local review, the label command reads the case and layer names from its manifest. Add `--case <id>` to generate one case.
+
+```powershell
+python -m benchmark.label_floating_evidence runs/mobile/front100-example
+python -m benchmark.label_floating_evidence path/to/crane-overlay.png --case front-081-crane-full-noon --layer 'DA3 contraction trace'
+```
 
 For a saved V1 or stage comparison, supply `--report <report.json> --queue <queue-dir> --frames <data> --evidence-root <paired-evidence>` in place of the fixture and two variant directories. When starting with raw conditions, supply `--conditions`, `--run-root`, `--frames`, `--cohort-label`, and `--visible-available`. Supply matched `--perfect` and `--perfect-inputs` archives when generating that stage report. Review the reported scope before interpreting a gain.
 

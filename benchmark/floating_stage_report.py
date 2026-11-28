@@ -188,6 +188,17 @@ def group(rows, modes, available):
                 component_changes=swaps)
 
 
+def scorecard_label(name, default_role):
+    match = re.fullmatch(r'(Baseline|Challenger|Experiment|Candidate)(?: \d+)? [—–-] (.+)', name)
+    if match:
+        role, name_only = match.groups()
+        allowed = ('Baseline',) if default_role == 'Baseline' else ('Challenger', 'Experiment')
+        if role in allowed:
+            return name
+        name = name_only
+    return f'{default_role} — {name}'
+
+
 def markdown(groups, names, cohort=None, perfect=None, carry_forward=None):
     report = ['# Floating evaluation from saved receipts', '',
               'Stage rows measure different opportunities. Assembly cells can overlap across components.',
@@ -195,8 +206,8 @@ def markdown(groups, names, cohort=None, perfect=None, carry_forward=None):
               'Unresolved nonempty exports receive no correct placements. Paired counts omit unresolved views.', '']
     if cohort:
         report[2:2] = [f'**Cohort** {cohort}', '']
-    report[2:2] = ['## Decision for the next round', '',
-                   carry_forward or 'Decision for this comparison is pending.', '']
+    report[2:2] = ['## Round handoff', '',
+                   carry_forward or 'Round status pending.', '']
     for name, totals in groups.items():
         report.extend([f'## {name}', ''])
         n = totals['views']
@@ -266,10 +277,11 @@ def main():
     parser.add_argument('--baseline', default='split-border')
     parser.add_argument('--baseline-name', help='Human-readable description of the baseline')
     parser.add_argument('--candidate', action='append', help='Candidate arm key. Repeat to compare several.')
-    parser.add_argument('--candidate-name', action='append', help='Description of each candidate, in arm order')
+    parser.add_argument('--candidate-name', action='append',
+                        help='Challenger or Experiment label for each alternative, in arm order')
     parser.add_argument('--run-root', type=Path, help='Optional V1 run root with source handoffs and depth audit rows')
     parser.add_argument('--cohort-label', help='Name of the actual saved comparison cohort')
-    parser.add_argument('--carry-forward', help='Next baseline, each candidate disposition, and what landed')
+    parser.add_argument('--carry-forward', help='Stop reason, user action, next test, and promotion and challenger changes')
     parser.add_argument('--visible-available', type=int, help='Size of the named Visible Builds cohort')
     parser.add_argument('--decorative-available', type=int, default=40)
     parser.add_argument('--perfect', type=Path, help='Optional saved Perfect Stage controls for this exact comparison')
@@ -283,8 +295,9 @@ def main():
     labels = args.candidate_name or candidates
     if len(labels) != len(candidates):
         parser.error('Supply one --candidate-name per candidate, or omit the labels.')
-    names = dict(zip(modes, [f'Baseline — {args.baseline_name or args.baseline}', *[f'Candidate {i} — {label}'
-                 for i, label in enumerate(labels, 1)]], strict=True))
+    names = {args.baseline: scorecard_label(args.baseline_name or args.baseline, 'Baseline')}
+    names.update({arm: scorecard_label(label, f'Experiment {i}')
+                  for i, (arm, label) in enumerate(zip(candidates, labels, strict=True), 1)})
     frames = [capture(row, args.baseline, candidates, args.run_root) for row in read(args.conditions)]
     keys = {(r['dataset'], r['panel'], r['id']) for r in frames}
     if not frames or len(keys) != len(frames):

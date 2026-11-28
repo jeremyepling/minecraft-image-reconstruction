@@ -8,6 +8,8 @@ import re
 import numpy as np
 from PIL import Image
 
+from benchmark.label_floating_evidence import build_title
+
 from benchmark.floating_stage_report import MEASURES, read
 from benchmark.mobile_surface_maps import maps, visible_edges
 
@@ -71,7 +73,7 @@ def make_case(case, queue, frames, assets, asset_base, labels, run_root=None, ev
         layers.append(('outline', 'Dropped', 'Amber outlines the dropped surface support.',
                        Image.open(queue / case['folder'] / 'dropped.png').convert('RGB')))
     modes = []
-    readable = DEFAULT_LABELS[marker][0] if marker in DEFAULT_LABELS else marker
+    readable = DEFAULT_LABELS[marker][0] if marker in DEFAULT_LABELS else build_title(marker)
     title, stage, prompt, first_pass = labels.get(marker, (readable, 'Placement',
         'Where would you adjust placement?', 'Compare changes with the source and recorded visible grid.'))
     result = dict(id=marker, title=title, stage=stage, prompt=prompt, firstPass=first_pass,

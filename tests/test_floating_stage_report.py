@@ -1,7 +1,7 @@
 import unittest
 
 from benchmark.floating_perfect_report import METRICS, from_archive, viewer
-from benchmark.floating_stage_report import capture, group, markdown
+from benchmark.floating_stage_report import capture, group, markdown, scorecard_label
 
 
 def scored_arm(selected, correct, misses, extras, *, unresolved=False):
@@ -31,6 +31,16 @@ class FloatingStageReportTest(unittest.TestCase):
         report = markdown({'Visible Builds': stats}, {'split-border': 'Baseline', 'current': 'Candidate 1'})
         self.assertIn('Unmeasured', report)
         self.assertIn('1/144', report)
+
+    def test_handoff_and_scorecard_roles(self):
+        handoff = 'Round ended at the 30-minute limit.\nYour action is none.'
+        report = markdown({}, {}, carry_forward=handoff)
+        self.assertIn('## Round handoff\n\n' + handoff, report)
+        self.assertEqual(scorecard_label('Split-Border', 'Baseline'), 'Baseline — Split-Border')
+        self.assertEqual(scorecard_label('Challenger 1 — Guarded refit', 'Experiment 1'),
+                         'Challenger 1 — Guarded refit')
+        self.assertEqual(scorecard_label('Candidate 1 — Guarded refit', 'Experiment 1'),
+                         'Experiment 1 — Guarded refit')
 
     def test_split_surfaces_share_parent_and_unresolved_exports_get_no_credit(self):
         raw = comparison(scored_arm(['mask-1'], 28, 203, 4),

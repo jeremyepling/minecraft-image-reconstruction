@@ -9,4 +9,6 @@ Use scripts for generation, ingestion and verification. Sol high handles a chang
 
 Use authenticated MCP/API or the existing Vercel CLI, preferring CLI-initiated device approval if needed. Deploy to the existing floating-review project. For supplied imagery without public release approval, use a Vercel-authenticated preview when upload is authorized. Verify both routes and the intended access mode. A local HTML file is a local fallback, and the delivery status must say whether the hosted links were verified.
 
+Use the coordinator's round handoff and explicit Baseline, Challenger or Experiment labels for scored runs. Share standalone images from the generated `labeled` folder. For older local reviews or standalone screenshots, run `python -m benchmark.label_floating_evidence` as documented in benchmark/MOBILE_REVIEW.md. Verify the visible build name, case number and layer match the feedback link.
+
 Put the Perfect masks and mask-plus-plane replay effects on Scores when measured, with direct links to the corresponding mask maps. For a surface question Jeremy needs to answer, open the affected source image and include the saved mask, the perfect surface map, their aligned comparison, and the proposed interpretation. Distinguish recorded surface boundaries from the gold block grid. Say when the first pass leaves no screenshots needing his input.
