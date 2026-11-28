@@ -46,7 +46,7 @@ def child_support(chart, mask):
     return result
 
 
-def candidate(chart, all_charts, plane, rgb, sky, *, child=False):
+def candidate(chart, all_charts, plane, rgb, sky, *, child=False, repeat=False):
     mask = native_mask(plane, rgb.shape[1::-1])
     if child:
         mask = child_support(chart, mask)
@@ -60,7 +60,7 @@ def candidate(chart, all_charts, plane, rgb, sky, *, child=False):
     # Use finer rectification for smaller photographed units and coarser rectification
     # for very large individual blocks. Neither uses the incumbent pitch.
     for scale in (.38, .25):
-        offers, detail = template_proposals(rgb, mask, scale)
+        offers, detail = template_proposals(rgb, mask, scale,repeat=repeat)
         meta[str(scale)] = detail
         bank.update({f'{scale}-{name}':h for name,h in offers})
     for prefix, peer in all_charts:
@@ -100,7 +100,7 @@ def candidate(chart, all_charts, plane, rgb, sky, *, child=False):
     return ordinary, verified, log
 
 
-def freeze(entry, baseline, alternate, out, split_from=None):
+def freeze(entry, baseline, alternate, out, split_from=None, repeat=False):
     cid = entry['id']
     folder = baseline/'original'/cid
     da3 = alternate/'original'/cid if alternate else None
@@ -130,12 +130,13 @@ def freeze(entry, baseline, alternate, out, split_from=None):
     for c in packet['charts']:
         root = c['id'].partition('~p')[0]
         is_child = split_from is not None and root != c['id'] and root in by_id
-        if c['id'] in logs and c['id'] in prior:
+        if c['id'] in logs and c['id'] in prior and (not repeat or logs[c['id']]['selected'] is not None):
             updated = checked = prior[c['id']]
         elif ((c['id'] in by_id or is_child) and len(c['cells'])>=192 and c['confidence']<.15
                 and abs(c['normal_camera'][1])<.67):
-            updated, checked, detail = candidate(c, all_charts, by_id[root if is_child else c['id']], rgb, sky, child=is_child)
+            updated, checked, detail = candidate(c, all_charts, by_id[root if is_child else c['id']], rgb, sky, child=is_child,repeat=repeat)
             detail['split_child'] = is_child
+            detail['repeat_fit'] = repeat
             logs[c['id']] = detail
             print(cid, c['id'], detail['selected'], detail.get('ordinary_cells'), flush=True)
         else:
@@ -152,7 +153,7 @@ def run(entry, args):
     cid = entry['id']
     cv2.setNumThreads(1)
     with image_only():
-        packets, planes, rgb = freeze(entry,args.baseline,args.da3,args.out,args.split_from)
+        packets, planes, rgb = freeze(entry,args.baseline,args.da3,args.out,args.split_from,args.repeat)
     src = args.baseline/'original'/cid
     row = read(src/'case.json')
     for arm,packet in zip(ARMS, packets,strict=True):
@@ -199,6 +200,7 @@ if __name__=='__main__':
     p.add_argument('--v2-only',action='store_true')
     p.add_argument('--single',action='store_true',help='Emit only the production-shaped candidate and carry identical packets forward')
     p.add_argument('--split-from',type=Path,help='Reuse parent proposals and also fit supported split-child footprints')
+    p.add_argument('--repeat',action='store_true',help='Try shared whole-sprite center fits only where the previous bank abstained')
     p.add_argument('--workers',type=int,default=1)
     args=p.parse_args()
     cv2.setNumThreads(1)
@@ -206,6 +208,8 @@ if __name__=='__main__':
         args.da3=None
     if args.split_from and not (args.v2_only and args.single):
         p.error('--split-from requires --v2-only and --single')
+    if args.repeat and not args.split_from:
+        p.error('--repeat requires an existing source-only proposal bank')
     entries={e['id']:e for e in read(args.fixtures)['cases']}
     order=list(entries) if args.frame==['all'] else args.frame
     for arm in (('harmonic',) if args.single else ARMS):

@@ -73,7 +73,51 @@ def source_rectification(rgb, mask, scale=.38):
             cv2.remap(mask.astype('B'), *maps, cv2.INTER_NEAREST).astype(bool))
 
 
-def template_proposals(rgb, mask, scale=.38):
+def repeated_centers(gray, support, key, rotation, size, h):
+    """Estimate native whole-block periods and projective drift from separated sprite detections."""
+    cat=atlas()
+    tile=cv2.resize(cat.patterns[key,rotation],(size,size),interpolation=cv2.INTER_LINEAR)
+    response=cv2.matchTemplate(gray,tile,cv2.TM_CCOEFF_NORMED)
+    integ=cv2.integral(support.astype('B'))
+    counts=integ[size:,size:]-integ[:-size,size:]-integ[size:,:-size]+integ[:-size,:-size]
+    response[counts<.83*size**2]=-1
+    local=cv2.dilate(response,np.ones((max(3,int(.7*size)),)*2,'B'))
+    y,x=np.where((response>=local-1e-5)&(response>=max(.57,.78*float(response.max()))))
+    if len(x)<8:
+        return
+    ranked=np.argsort(-response[y,x],kind='stable')[:280]
+    points=np.c_[x[ranked],y[ranked]]+size/2
+    pairs=points[:,None]-points[None,:]
+    axes=[]
+    for axis in (0,1):
+        gap=pairs[:,:,axis]/size
+        n=np.rint(gap)
+        aligned=(n>=1)&(n<=4)&(abs(gap-n)<.22)&(abs(pairs[:,:,1-axis])<.19*size)
+        if aligned.sum()<3:
+            return
+        axes.append(np.median(pairs[aligned]/n[aligned,None],axis=0))
+    # The coarse peak spacing can be a few percent wrong, enough to lose alignment across a long wall.
+    directions=np.column_stack(axes)
+    if np.linalg.det(directions)<.3*size*size:
+        return
+    best=None
+    for center in points[:8]:
+        coords=np.linalg.solve(directions,(points-center).T).T
+        lattice=np.rint(coords)
+        valid=(abs(lattice-coords).max(1)<.31)
+        lattice=lattice[valid]*[1,-1]+.5
+        if len(lattice)<8 or np.linalg.matrix_rank(lattice-lattice.mean(0))<2:
+            continue
+        matrix, inlier=cv2.findHomography(lattice,points[valid],cv2.RANSAC,max(.65,.075*size))
+        if matrix is None or inlier.sum()<7:
+            continue
+        quality=int(inlier.sum())
+        if best is None or quality>best[0]:
+            best=quality,matrix
+    return h@best[1] if best else None
+
+
+def template_proposals(rgb, mask, scale=.38, *, repeat=False):
     rectified = source_rectification(rgb, mask, scale)
     if rectified is None:
         return [], {}
@@ -118,7 +162,12 @@ def template_proposals(rgb, mask, scale=.38):
                 continue
             kept.append((size, xy))
             warp = h @ np.array([[size, 0, xy[0]], [0, -size, xy[1]+size], [0, 0, 1]])
-            proposals.append((f'native-{group}-{len(kept)}', warp))
+            if repeat:
+                fitted=repeated_centers(gray,support,key,rot,size,h)
+                if fitted is not None:
+                    proposals.append((f'repeated-{group}-{len(kept)}',fitted))
+            else:
+                proposals.append((f'native-{group}-{len(kept)}', warp))
             if len(kept) >= 4:
                 break
     return proposals, dict(rectifier=h.tolist(), groups=len(colors), native_proposals=len(proposals))
