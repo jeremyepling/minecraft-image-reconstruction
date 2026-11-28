@@ -110,11 +110,25 @@ def field(path, expected, size):
         return cv2.resize(stored['value'], size, interpolation=cv2.INTER_LINEAR)
 
 
+def inherited_footprint(chart, mask):
+    # A split child may use only the photographed part of its parent previously assigned to it.
+    y, x = np.nonzero(mask)
+    uv = np.floor(project(np.linalg.inv(chart['H']), np.column_stack((x, y)) + .5)).astype(np.int64)
+    cells = [(p['u'], p['v']) for p in chart['cells']]
+    allowed = np.asarray(chart.get('export_uv', cells), dtype=np.int64)
+    dtype = np.dtype((np.void, 2 * uv.dtype.itemsize))
+    keep = np.isin(np.ascontiguousarray(uv).view(dtype), np.ascontiguousarray(allowed).view(dtype)).ravel()
+    support = np.zeros_like(mask)
+    support[y[keep], x[keep]] = True
+    return support
+
+
 def trial(job):
-    entry, baseline, donor, out = job
+    entry, baseline, donor, out, candidate = job
     cv2.setNumThreads(1)
     name = entry['id']
-    saved = baseline / 'original' / name
+    ordinary = baseline / 'original' / name
+    saved = candidate / 'original' / name if candidate else ordinary
     receipt = read(saved / 'case.json')
     source = Path(entry['variants']['original']['image'])
     if digest(source) != entry['rgb_sha256'] or receipt['source_sha256'] != entry['rgb_sha256']:
@@ -126,8 +140,11 @@ def trial(job):
     if digest(pack) != receipt['score']['pack_sha256']:
         raise ValueError(f'Ordinary pack differs for {name}')
     assembly = read(saved / 'assembly.json')
-    handoff = saved / 'source-handoff'
-    check_handoff(read(saved / 'charts.json'), handoff, entry['rgb_sha256'])
+    handoff = ordinary / 'source-handoff'
+    packet = read(saved / 'charts.json')
+    check_handoff(packet, handoff, entry['rgb_sha256'])
+    original = {c['id']: c for c in read(ordinary / 'charts.json')['charts']} if candidate else {}
+    scoped = {c['id'] for c in packet['charts'] if not candidate or c.get('H') != original[c['id']].get('H')}
     charts = read(saved / 'oriented-charts.json')['charts']
     originals = decoded_pack(pack)
     owners = owner_cells(charts, assembly, saved)
@@ -137,15 +154,21 @@ def trial(job):
     with Image.open(source) as image:
         sky = sky_support(image)
         planes = {c['id']: c for c in read(handoff / 'surfaces.json')['planes']}
-        if any(c['id'] in owners and c['id'] in planes for c in charts):
+        if any(c['id'] in owners and c['id'] in scoped and (c['id'] in planes or (candidate and parent(c['id']) in planes))
+               for c in charts):
             nmap = field(fields / 'normal.npz', receipt['field_sha256']['normal'], image.size)
             nmap /= np.maximum(np.linalg.norm(nmap, axis=-1, keepdims=True), 1e-6)
             depth = field(fields / 'depth.npz', receipt['field_sha256']['depth'], image.size)
             for chart in charts:
                 cid = chart['id']
-                if cid not in owners or cid not in planes:
+                if cid not in owners or cid not in scoped:
                     continue
-                mask = native_mask(planes[cid], image.size)
+                plane_id = cid if cid in planes else parent(cid) if candidate else None
+                if plane_id not in planes:
+                    continue
+                mask = native_mask(planes[plane_id], image.size)
+                if plane_id != cid:
+                    mask = inherited_footprint(original[cid], mask)
                 masks, evidence['chart_evidence'][cid] = evaluate_chart(chart, owners[cid], mask, sky, nmap, depth)
                 for arm, rejected in masks.items():
                     vetoed[arm].update(cell['xyz'] for cell, drop in zip(owners[cid], rejected, strict=True) if drop)
@@ -181,17 +204,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('fixtures', 'baseline', 'fields', 'out'):
         parser.add_argument('--' + arg, required=True, type=Path)
+    parser.add_argument('--candidate', type=Path, help='Apply vetoes only to changed fitted grids in this saved export root')
     parser.add_argument('--workers', type=int, default=3)
     args = parser.parse_args()
     cases = read(args.fixtures)['cases']
     args.out.mkdir(parents=True)
-    jobs = [(entry, args.baseline, args.fields, args.out) for entry in cases]
+    jobs = [(entry, args.baseline, args.fields, args.out, args.candidate) for entry in cases]
     with ProcessPoolExecutor(args.workers) as pool:
         for c in pool.map(trial, jobs):
             print(c['id'], {a: r['removed'] for a, r in c['arms'].items()}, flush=True)
             save(args.out / 'audit' / (c['id'] + '.json'), c)
     save(args.out / 'inputs.json', dict(fixtures_sha256=digest(args.fixtures), cases=[c['id'] for c in cases],
-                                       arms=list(ARM_NAMES), integration_revision='e5d37d6'))
+                                       arms=list(ARM_NAMES), integration_revision='e5d37d6',
+                                       changed_grids_only=args.candidate is not None))
 
 
 if __name__ == '__main__':
