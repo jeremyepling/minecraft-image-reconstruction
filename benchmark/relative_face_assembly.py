@@ -27,13 +27,15 @@ def project(h, uv):
     return q[:2] / q[2]
 
 
-def _walls(charts):
+def _walls(charts, *, anchor_id=None):
     """Choose a shared compass from a wall normal and vertical image lines."""
     walls = [c for c in charts if c.get('cells') and c.get('normal_camera') is not None
              and abs(c['normal_camera'][1]) < .67]
     if not walls:
         return [], None
-    anchor = max(walls, key=lambda c: (len(c['cells']), c.get('confidence', 0), c['id']))
+    anchor = next((c for c in walls if c['id']==anchor_id), None)
+    if anchor is None:
+        anchor = max(walls, key=lambda c: (len(c['cells']), c.get('confidence', 0), c['id']))
     norm = np.asarray(anchor['normal_camera'])
     forward = norm.copy()
     forward[1] = 0
