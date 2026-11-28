@@ -132,6 +132,8 @@ def main():
             if path.exists():
                 row = read(path)
                 assert row['source_sha256'] == e['rgb_sha256'] and row['reference_sha256']==e['reference_sha256']
+                assert digest(args.harmonic/'original'/e['id']/'reconstruction.zip') == row['results']['harmonic']['pack_sha256']
+                assert digest(args.out/'pack'/e['id']/'reconstruction.zip') == row['results']['harmonic-with-local-search']['pack_sha256']
                 previous.append(row)
                 entries.remove(e)
     with ProcessPoolExecutor(max_workers=args.workers) as executor:
@@ -144,4 +146,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

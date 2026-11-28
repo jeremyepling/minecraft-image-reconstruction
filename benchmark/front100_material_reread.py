@@ -168,6 +168,12 @@ def main():
             if path.exists():
                 old = read(path)
                 assert old['source_sha256'] == entry['rgb_sha256'] and old['reference_sha256'] == entry['reference_sha256']
+                assert digest(args.proposals / (entry['id'] + '.json')) == old['proposals_sha256']
+                for name, root in [('base', args.base), ('harmonic', args.harmonic)]:
+                    assert digest(root/'original'/entry['id']/'reconstruction.zip') == old['results'][name]['pack_sha256']
+                    for option in ('own-ruler', 'source-rulers'):
+                        arm = name + '-' + option
+                        assert digest(args.out/arm/entry['id']/'reconstruction.zip') == old['results'][arm]['pack_sha256']
                 previous.append(old)
                 entries.remove(entry)
     with ProcessPoolExecutor(max_workers=args.workers) as executor:
@@ -180,4 +186,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
