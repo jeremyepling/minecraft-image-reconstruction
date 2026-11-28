@@ -150,6 +150,36 @@ python -m benchmark.independent_grid_fusion --baseline $base --banks "$out/fold"
 python -m benchmark.independent_grid_headroom --baseline $base --banks "$out/fold" "$out/local" --fused "$out/guard/all" --out "$out/native-headroom" --cases all
 ```
 
+## Matched full lighting cohorts
+
+These 200 changed-lighting captures share the 100 noon layouts. Morning and afternoon each replay the full source pipeline from its own saved pixels and native source masks. The final 14-family afternoon transfer panel and named failure controls above are subsets of these cohorts.
+
+### Morning · 100 captures
+
+| Method | Strict / facade placement F1 | Strict / facade position-plus-ID F1 | Correct / missed / extras | Δ correct / extras / exact IDs |
+|---|---:|---:|---:|---:|
+| Baseline | 0.2336 / 0.2435 | 0.0454 / 0.0474 | 27,941 / 113,631 / 69,680 | +0 / +0 / +0 |
+| Texture folds | 0.2687 / 0.2820 | 0.1024 / 0.1076 | 27,891 / 113,681 / 38,150 | -50 / -31,530 / +5,196 |
+| Local anchors | 0.2943 / 0.3069 | 0.1229 / 0.1282 | 35,334 / 106,238 / 63,199 | +7,393 / -6,481 / +9,318 |
+| Guarded, unrestricted footprint | 0.3364 / 0.3525 | 0.1573 / 0.1650 | 36,354 / 105,218 / 38,210 | +8,413 / -31,470 / +11,572 |
+| Challenger, photographed appearance | 0.3393 / 0.3566 | 0.1779 / 0.1870 | 34,614 / 106,958 / 27,845 | +6,673 / -41,835 / +12,714 |
+| Reference-only best frozen pack | 0.3508 / 0.3682 | 0.1716 / 0.1802 | 36,687 / 104,885 / 30,922 | +8,746 / -38,758 / +12,514 |
+
+The earlier empty-export fallback supplied 1 of the 100 cases. Those cases contributed 1,345 net correct positions. [Per-case sources, results and hashes](morning-full.json.gz).
+
+### Afternoon · 100 captures
+
+| Method | Strict / facade placement F1 | Strict / facade position-plus-ID F1 | Correct / missed / extras | Δ correct / extras / exact IDs |
+|---|---:|---:|---:|---:|
+| Baseline | 0.2478 / 0.2584 | 0.0482 / 0.0503 | 29,200 / 112,372 / 64,942 | +0 / +0 / +0 |
+| Texture folds | 0.3033 / 0.3183 | 0.1382 / 0.1452 | 31,546 / 110,026 / 34,914 | +2,346 / -30,028 / +8,697 |
+| Local anchors | 0.3463 / 0.3611 | 0.1892 / 0.1973 | 41,717 / 99,855 / 57,609 | +12,517 / -7,333 / +17,104 |
+| Guarded, unrestricted footprint | 0.3551 / 0.3723 | 0.2178 / 0.2285 | 37,937 / 103,635 / 34,162 | +8,737 / -30,780 / +17,591 |
+| Challenger, photographed appearance | 0.3596 / 0.3785 | 0.2366 / 0.2491 | 35,719 / 105,853 / 21,375 | +6,519 / -43,567 / +17,823 |
+| Reference-only best frozen pack | 0.4021 / 0.4221 | 0.2431 / 0.2552 | 42,126 / 99,446 / 25,808 | +12,926 / -39,134 / +19,784 |
+
+The earlier empty-export fallback supplied 0 of the 100 cases. [Per-case sources, results and hashes](afternoon-full.json.gz).
+
 ## Floating branch scorecard
 
 The measured integration comparator is Expanded Split-Border, `main` at `e5d37d6`, on 100 Front 100 full-block noon captures. Strict/facade placement F1 is **0.2357 / 0.2466** and exact position-plus-ID F1 is **0.0467 / 0.0489**, with **25,960 correct / 115,612 missed / 52,734 extras**.
