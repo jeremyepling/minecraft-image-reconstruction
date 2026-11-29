@@ -4,6 +4,8 @@ These entries cover model inputs, rules around model outputs, and evaluation cha
 
 ### November 28, 2026
 
+- **Experiment · guarded independent placement for coplanar appearance grids.** The full 392-view replay exposed one-block depth errors on Gatehouse and Sawtooth. Requiring the final normal offset to be zero and limiting cumulative donated blocks to the incumbent component's size held the original registration on every view. It added 4,718 correct blocks, 111 extras and 4,039 exact IDs, with no correct blocks lost. The limits were chosen after reviewing losses. Carry the cumulative rule into ordinary assembly verification. [Full guard and native owner traces](benchmark/reviews/floating-independent-depth-full-guard/README.md)
+
 - **Shipped anchored placement for isolated coplanar appearance grids.** The selected component stays fixed while the assembler tests an isolated grid against both photographed rulers, measured depth agreement and occupied coordinates. Across 392 paired views it gained 2,008 correct placements with 32 new extras and zero correct placements lost. [Paired replay](benchmark/reviews/floating-appearance-join/README.md)
 
 - **Shipped Appearance Grid as the default Floating grid method.** Independent texture repeats and corroborated sprite anchors refit eligible walls, then the appearance check limits the retained footprint. On the same 100 noon captures the new default gained 11,838 correct positions, removed 37,074 extras and gained 26,224 exact block IDs. Terrace 060 afternoon remains a known case of an oversized grid. Cloister 3 cool high-right remains a known case of a good grid lost at the assembly handoff. [Promotion evidence and failure trace](benchmark/reviews/floating-appearance-grid-promotion/README.md)

@@ -2,6 +2,8 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+import json
 from pathlib import Path
 
 import numpy as np
@@ -174,6 +176,12 @@ def paired_evidence(score, baseline, before, aligned, reference, registered, aud
                 registration_changed=any(score[field] != baseline[field] for field in ('yaw_quarters', 'translation')))
 
 
+def decoded_fingerprint(blocks):
+    """Hash the local XYZ and material of every decoded block, independent of ZIP metadata."""
+    payload = [[*position, block] for position, block in sorted(blocks.items())]
+    return sha256(json.dumps(payload, separators=(',', ':')).encode()).hexdigest()
+
+
 def run(case, src, integrated, row, out, arms=ARMS, guard=False, sample=False):
     name = case['id']
     root = src/'original'/name
@@ -203,12 +211,15 @@ def run(case, src, integrated, row, out, arms=ARMS, guard=False, sample=False):
         assert digest(root/'charts.json') == row['charts_sha256'] == record['charts_sha256']
         assert row['source_sha256'] == case['rgb_sha256'] == row['candidate']['source_sha256']
         assert row['candidate']['reference_sha256'] == case['reference_sha256']
+        assert all(digest(Path(case['frame']) / file) == expected
+                   for file, expected in case['reference_sha256'].items()), name
+        assert case['dataset_manifest_sha256'] == record['dataset_manifest_sha256'], name
         assert checks == row['checks']
         assert len(baseline) == row['candidate']['exported']
         result.update(dataset=record['dataset'], split=record['split'], family=record['family'],
                       lighting=record['lighting'], manifest=case['dataset_manifest_sha256'],
                       reference_sha256=case['reference_sha256'], current_origins=main['origins'],
-                      current_attach=bool(row['accepted']))
+                      current_attach=bool(row['accepted']), baseline_decoded_sha256=decoded_fingerprint(baseline))
     packs = []
     for arm in arms:
         origins, blocks, assigned = dict(main['origins']),dict(baseline),set(main['assigned'])
@@ -257,6 +268,8 @@ def run(case, src, integrated, row, out, arms=ARMS, guard=False, sample=False):
                              for cid, count in accepted.items()})
             accepted = {}
         result['arms'][arm] = dict(score=row['candidate'], accepted=[])
+        if guard:
+            result['arms'][arm]['decoded_sha256'] = result['baseline_decoded_sha256']
         if rejected:
             result['arms'][arm]['guard_rejections'] = rejected
         if not accepted:
@@ -283,6 +296,7 @@ def run(case, src, integrated, row, out, arms=ARMS, guard=False, sample=False):
                                        origins=origins, native_offset_votes=offsets, **details)
             if guard:
                 result['arms'][arm]['donated_blocks'] = accepted
+                result['arms'][arm]['decoded_sha256'] = decoded_fingerprint(decoded_pack(pack))
     save(out/name/'receipt.json',result)
     if packs or not guard:
         print(name,[(a,v.get('paired')) for a,v in result['arms'].items()],flush=True)
