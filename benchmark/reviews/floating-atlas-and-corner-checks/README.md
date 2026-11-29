@@ -40,6 +40,10 @@ Scores use the same geometry-chosen translation, actual decoded packs and visibl
 
 Transporting an old corner can recover the intended component on one view and align the wrong grid on another. A source-only gate fit the same camera from independently measured unit tangents on both charts. It required at least 12 confident measurements on each wall, then compared rotation and cross-wall residuals across visible cells. It declined both Cloister 3's correct offer and Cloister 2's unsupported offer because the chart pairs could not supply that witness count. Geometry and IDs tied on all five development and 66 camera/palette cases. Keep the camera check and the original corner offers experimental.
 
+## Terrace 060 scale diagnostic
+
+On the same afternoon mask, the projected scores agreed with a sufficient margin on 66 of 615 eligible crops at the oversized pitch and 942 of 1,981 at the half pitch. Same-ID adjacent pairs rose from 39 to 1,232. The leading coherent label at half pitch was mud bricks. The third option used the previously reference-selected translation to show headroom. It produced 1,028 agreed crops of 1,985 and 1,383 same-ID pairs. This one-view diagnostic suggests projected agreement can help select a better ruler. The phase donor is reference-assisted, and the measured half-pitch grid still spans three depths. [Saved diagnostic](terrace-projected-pitch-check.json)
+
 ## Replay
 
 Use the pinned reconstruction Python environment and Java 26.3 atlas. The first command compares retrieval on exact face crops. The second tests output IDs on the archived predicted crops. Use the same command with the morning, afternoon, new-layouts and additional-views cohort names as supported. For combination cases use `--guard` with the full guarded-placement replay directory.
@@ -49,6 +53,7 @@ python -m benchmark.floating_atlas_projection_replay $bank $retrievalOut transfe
 python -m benchmark.floating_atlas_fixed_placement $runs $fixedOut noon
 python -m benchmark.floating_atlas_fixed_placement $runs $combinedOut noon --guard $placementGuard
 python -m benchmark.floating_corner_trace_transfer $runs $cornerOut repeated-views --minimum 5 --max-overlap .10 --validate-camera
+python -m benchmark.floating_terrace_projected_pitch $runs $axisExperimentRuns $terraceCheckOut
 ```
 
 [Exact-crop and paired field receipts](atlas-and-corner.json.gz) · [Combined material summary](combined-summary.json)
