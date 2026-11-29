@@ -84,7 +84,8 @@ def build(source: Path, out: Path, *, field_cache: Path | None = None):
         record = None
         if not proposals:
             record = assemble_arm(packet, planes, rgb, {}, 2.5, destination, save_trace=True,
-                                  appearance_join=True, coplanar_placement=True, projected_material=True)
+                                  appearance_join=True, coplanar_placement=True, projected_material=True,
+                                  selected_orientation=True)
             if not record['size']:
                 proposals, evidence = appearance.recover_empty_grid(planes, rgb, sky)
                 if proposals:
@@ -93,7 +94,8 @@ def build(source: Path, out: Path, *, field_cache: Path | None = None):
         fitted, grid_decisions = appearance.apply_appearance(packet, proposals, evidence, rgb)
         if record is None:
             record = assemble_arm(fitted, planes, rgb, {}, 2.5, destination, save_trace=True,
-                                  appearance_join=True, coplanar_placement=True, projected_material=True)
+                                  appearance_join=True, coplanar_placement=True, projected_material=True,
+                                  selected_orientation=True)
         save(scratch / 'charts.json', fitted)
         save(scratch / 'decisions.json', dict(method=METHOD, source_sha256=source_sha,
                                              appearance_grids=grid_decisions, **decisions))

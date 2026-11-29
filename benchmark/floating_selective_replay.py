@@ -119,7 +119,7 @@ def refit(case,out,roots,opt):
 
 
 def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=False,appearance_join=False,
-                 coplanar_placement=False,projected_material=False):
+                 coplanar_placement=False,projected_material=False,selected_orientation=False):
     solver=v1.horizontal.solver
     original_orient=solver.oriented
     original_join=solver.coplanar_joins
@@ -127,7 +127,7 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     def horizontal(charts):
         walls,hint=original_orient(charts)
         all_charts=walls+v1.horizontal.horizontal_charts(walls,planes,rgb.shape[1::-1],rgb)
-        if save_trace or appearance_join or coplanar_placement or projected_material:
+        if save_trace or appearance_join or coplanar_placement or projected_material or selected_orientation:
             oriented.extend(all_charts)
         return all_charts,hint
     def coplanar(charts,tolerance):
@@ -153,10 +153,16 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     expected={p:"minecraft:"+b.removeprefix("minecraft:") for p,b in main["blocks"].items()}
     if decoded_pack(pack)!=expected:
         raise ValueError("Java pack changed local coordinates or IDs")
+    orientation = result["orientation_hint"]
+    orientation_anchor = None
+    if selected_orientation and orientation is None:
+        orientation, orientation_anchor = solver.selected_wall_orientation(oriented, main["origins"])
     record=dict(selected=sorted(main["origins"]),assigned=sorted(main["assigned"]),joins=result["joins"],
-                orientation=result["orientation_hint"],size=len(expected))
+                orientation=orientation,size=len(expected))
     if save_trace:
         record.update(selected_origins=main["origins"],conflicts=result["conflicts"])
+        if orientation_anchor is not None:
+            record["orientation_anchor"] = orientation_anchor
         if appearance_join:
             record["appearance_checks"] = appearance_checks
         if coplanar_placement:
