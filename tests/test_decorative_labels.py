@@ -5,7 +5,7 @@ import numpy as np
 
 from calibration.world import GROUND
 from engine.atlas import discover
-from training.decorative_labels import VanillaModels, externally_facing, visible_labels
+from training.decorative_labels import VanillaModels, externally_facing, face_uv, visible_labels
 
 
 def row(block_id, properties=""):
@@ -68,6 +68,43 @@ class DecorativeLabelsTest(unittest.TestCase):
         self.assertEqual((0, 3 / 16), self.extents(south, 2))
         self.assertEqual((0, 3 / 16), self.extents(south_bottom, 2))
         self.assertEqual((0.5, 1), self.extents(wall, 0))
+
+    def test_cutout_texture_holes_show_the_far_surface(self):
+        y = GROUND + 1
+        pose = dict(id="windowed-hatch", eye_world=[0.5, y + .5, 5.0], image_size=[128, 128],
+                    view_rotation_projection=[2, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0])
+        foreground = row("oak_trapdoor", "[facing=north,half=bottom,open=true]")
+        backing = {(0, y, 0): row("stone_bricks")}
+        metadata, ids, depth = visible_labels(pose, {**backing, (0, y, 1): foreground},
+                                              (0, y, 0), jar=self.jar, cutouts=True)
+        self.assertEqual({"full_cube": 1, "trapdoor": 1}, metadata["block_kinds"])
+        self.assertIn("cutout_sampling", metadata)
+        kinds = np.asarray(["background"] + [metadata["blocks"][face["block"] - 1]["geometry_kind"]
+                                            for face in metadata["faces"]])[ids]
+        self.assertTrue(np.any(kinds[50:78, 50:78] == "trapdoor"))
+        holes = kinds[50:78, 50:78] == "full_cube"
+        self.assertTrue(np.any(holes))
+        self.assertTrue(np.allclose(depth[50:78, 50:78][holes], 4))
+
+    def test_vanilla_face_uv_rotation_and_mirroring(self):
+        low, high = np.zeros(3), np.ones(3)
+        # The SOUTH face vertex order in Minecraft, independent of the label polygon's winding.
+        corners = np.array([[0, 1, 1], [0, 0, 1], [1, 0, 1], [1, 1, 1]])
+        np.testing.assert_array_equal(face_uv(corners, low, high, "south", {"uv": [16, 0, 0, 16]}),
+                                      [[1, 0], [1, 1], [0, 1], [0, 0]])
+        np.testing.assert_array_equal(face_uv(corners, low, high, "south", {"rotation": 90}),
+                                      [[0, 1], [1, 1], [1, 0], [0, 0]])
+
+    def test_lightning_rod_labels_the_model_footprint(self):
+        with ZipFile(self.jar) as archive:
+            models = VanillaModels(archive, cutouts=True)
+            upward = models.resolve(row("lightning_rod", "[facing=up,powered=false,waterlogged=false]"))
+            sideways = models.resolve(row("lightning_rod", "[facing=east,powered=false,waterlogged=false]"))
+        self.assertEqual("lightning_rod", upward.kind)
+        self.assertEqual((6 / 16, 10 / 16), self.extents(upward, 0))
+        self.assertEqual((0, 1), self.extents(upward, 1))
+        self.assertEqual((0, 1), self.extents(sideways, 0))
+        self.assertEqual((6 / 16, 10 / 16), self.extents(sideways, 1))
 
     @staticmethod
     def extents(model, axis):

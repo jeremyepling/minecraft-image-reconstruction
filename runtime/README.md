@@ -24,6 +24,8 @@ The last command starts a private, windowed local client with a separate game di
 
 The driver compiles against the exact JAR being tested. For new client releases, try the compile check followed by the complete registry, world and image checks. A new release that changes client APIs may require an adapter. The 26.1 adapter handles older HUD, camera and render-target accessors. Newer releases use the current adapter. The fixture generator independently selects the world's data and pack versions. Obfuscated older distributions need additional mapped client support for this Java driver. Public scripts consume local game assets and generate calibration data on demand.
 
+The Java 26.3 visible-block training runner uses the same native client. Its private vanilla profile verifies base texture filtering with mipmaps disabled so binary cutout texels can be labeled at native resolution. The driver stabilizes neighbor-dependent shapes in the live world, records the effective states, and retains the originally authored state for each changed cell. The camera JSON is committed after the screenshot and state readback. A `stop-capture` file in the attempt directory asks the client to save and exit after the in-progress frame. Place it in the corpus root to stop all active attempts. The training runner can resume from its hash-verified admitted frames with a different number of private clients using `--workers`.
+
 ## Matched live conditions for the shape benchmark
 
 After generating a shape fixture in `RUN`, capture its full-resolution views. Stage and run two additional private clients for the adjacency panels. All three use the same block coordinates and camera poses.

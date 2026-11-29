@@ -2,6 +2,10 @@
 
 These entries cover model inputs, rules around model outputs, and evaluation changes. **Shipped** means ordinary builds use the adjustment. **Experiment** means it was tested and left out of the default. **Diagnostic** means we learned something about errors without changing predictions.
 
+### November 29, 2026
+
+- **Experiment · visible-block training v1.** A native Java 26.3 smoke verified cutout ownership, live neighbor-dependent states, framing, and hash-preserving capture resume. A whole-wall bootstrap read both dimensions exactly on 3 of 110 validation walls. The frozen guard kept the incumbent on the three-view Front 100 regression. A source-only ruler added four correct Arcade positions and four exact IDs with zero new extras. Keep the model experimental and measure the frozen new-corpus model on whole held-out families before evaluating promotion. [Runbook and measured results](training/VISIBLE_BLOCK_V1.md)
+
 ### November 28, 2026
 
 - **Shipped a selected-wall orientation fallback.** When the largest measured chart cannot supply a compass reference, an already oriented wall in the exported component supplies it. Three previously unregistered Cloister views gained 339 visibly supported registered positions on the 392-view guard. The world-facing hint is the only change. Block coordinates and IDs remain identical. [Matched unchanged-pack control](benchmark/reviews/floating-selected-wall-orientation/README.md)

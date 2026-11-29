@@ -51,3 +51,5 @@ When testing a learned decision for a recessed wall, score its outline, visible 
 ### Active floating optimization cohort
 
 Use the pinned [Front 100 release manifests](FLOATING_DATASETS.md) for new comparisons on `main`. For historical Combined V1 replays, the [combined manifest](floating-combined-v1.json.gz) retains 240 views and their original splits. The [material eligibility manifest](floating-active-cohort-v1.json) records the historical 80% concrete and unglazed terracotta audit and the retired Orchid palette.
+
+For the local Java 26.3 visible-block training v1 experiment, see the [runbook](VISIBLE_BLOCK_V1.md).

@@ -1,0 +1,7 @@
+name = "visible_block_training"
+description = "Run or extend local visible-block capture, training, and evaluation."
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Read AGENTS.md, training/AGENTS.md and .agents/skills/visible-block-training/SKILL.md in the assigned checkout. Use the coordinator's branch and frozen split, keep large outputs in the fixture library, and use local scripts for bulk work. Preserve the incumbent and keep reference truth out of inference. Return exact commands, scope, manifests and checkpoint hashes, and measured stage and decoded outcomes to the coordinator. The coordinator owns publication.
+"""

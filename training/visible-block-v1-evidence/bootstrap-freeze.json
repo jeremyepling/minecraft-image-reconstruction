@@ -1,0 +1,19 @@
+{
+  "configuration": {
+    "reader_sha256": "6cab23a68308dfffdd76761e9b6eac0119c908aaa452c1de5ff1dcbdb6650c05",
+    "preprocessing_sha256": "386340d5f6aa267909b82417e1ac74121d279cc6dc8ce4341c9e7c25a474e263",
+    "game_version": "26.3",
+    "seed": 734091,
+    "image_inputs": "whole RGB and mask 64px, wall RGB and mask 64px, four spatially distributed 32px native RGB crops",
+    "native_mask_coverage": 0.78,
+    "supported_cell_probability": 0.55,
+    "max_dimension": 48
+  },
+  "threshold": 1.01,
+  "threshold_selection": "maximize validation count within one block both axes and mean corner error <= 0.15 bbox minus other offers; ties keep incumbent",
+  "checkpoint_sha256": "d3f53671abebcff2aece5056a2e80a0a0abfab6d2c8c9ca7a8de0bf276906830",
+  "inputs_sha256": "1fee0277c10171340d3eee87c840cede1ae3cbe00972491c97e61f2f3c959a84",
+  "validation_sha256": "8d1ae8364af5be4f252ba6535951071f810c2d616e0684acf8b7d5a71a6043fa",
+  "torch": "2.11.0+cu128",
+  "epochs": 18
+}

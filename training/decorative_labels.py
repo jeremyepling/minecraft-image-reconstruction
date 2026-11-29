@@ -18,12 +18,16 @@ from engine.visible_raster import rasterize
 from training.visible_labels import _camera, _number_surfaces
 
 
-MODEL_KINDS = ("fence_gate", "trapdoor", "fence", "wall", "slab", "stairs")
+MODEL_KINDS = ("fence_gate", "trapdoor", "fence", "wall", "slab", "stairs", "door", "lightning_rod")
 NORMALS = {name: np.eye(3, dtype=int)[axis] * sign
            for axis, pair in enumerate(DIRECTIONS)
            for name, sign in zip(pair, (-1, 1))}
 STATE = re.compile(r"(?:Block\{([^}]+)\}|([^\[]+))(?:\[([^\]]+)\])?")
 TILE_SIZE = 32
+# FaceBakery orders the corners as (minU,minV), (minU,maxV),
+# (maxU,maxV), (maxU,minV) before applying the JSON face rotation.
+UV_AXES = {"down": (1, -3), "up": (1, 3), "north": (-1, -2),
+           "south": (1, -2), "west": (3, -2), "east": (-3, -2)}
 
 
 class Quad(NamedTuple):
@@ -31,6 +35,8 @@ class Quad(NamedTuple):
     normal: np.ndarray
     direction: str
     cull: tuple[int, int, int] | None
+    alpha: np.ndarray | None = None
+    uv: np.ndarray | None = None
 
 
 class Geometry(NamedTuple):
@@ -76,16 +82,38 @@ def model_face(low, high, normal):
 
 
 def quad_signature(quads):
-    return sorted((q.direction, tuple(q.cull or (0, 0, 0)), sorted(map(tuple, q.corners)))
+    return sorted((q.direction, tuple(q.cull or (0, 0, 0)), sorted(map(tuple, q.corners)),
+                   q.alpha.tobytes() if q.alpha is not None else b"",
+                   q.uv.tobytes() if q.uv is not None else b"")
                   for q in quads)
 
 
+def face_uv(corners, low, high, direction, face):
+    lookup = []
+    defaults = []
+    for axis in UV_AXES[direction]:
+        index = abs(axis) - 1
+        if axis > 0:
+            lookup.append(corners[:, index] > low[index])
+            defaults.append((low[index], high[index]))
+        else:
+            lookup.append(corners[:, index] < high[index])
+            defaults.append((1 - high[index], 1 - low[index]))
+    (u0, u1), (v0, v1) = defaults
+    if "uv" in face:
+        u0, v0, u1, v1 = np.asarray(face["uv"], dtype=float) / 16
+    uv = np.array(((u0, v0), (u0, v1), (u1, v1), (u1, v0)))
+    vertex = np.array(((0, 1), (3, 2)))[tuple(np.asarray(lookup, dtype=int))]
+    return uv[(vertex + face.get("rotation", 0) // 90) % 4]
+
+
 class VanillaModels:
-    def __init__(self, archive):
+    def __init__(self, archive, *, cutouts=False):
         self.archive = archive
+        self.cutouts = cutouts
         self.documents = {}
         self.inherited = {}
-        self.opaque = {}
+        self.alpha_masks = {}
         self.geometry = {}
 
     @staticmethod
@@ -107,7 +135,7 @@ class VanillaModels:
                                           data.get("elements", elements))
         return self.inherited[identifier]
 
-    def verify_opaque(self, texture, variables):
+    def texture_alpha(self, texture, variables):
         seen = set()
         while isinstance(texture, str) and texture.startswith("#") and texture not in seen:
             seen.add(texture)
@@ -116,12 +144,18 @@ class VanillaModels:
                 texture = texture.get("sprite")
         if not isinstance(texture, str) or texture.startswith("#"):
             raise ValueError(f"Unresolved texture: {texture}")
-        if texture not in self.opaque:
+        if texture not in self.alpha_masks:
             content = self.archive.read(self.path("textures", texture, "png"))
             with Image.open(io.BytesIO(content)) as image:
-                self.opaque[texture] = image.convert("RGBA").getchannel("A").getextrema() == (255, 255)
-        if not self.opaque[texture]:
-            raise ValueError(f"Unsupported non-opaque texture: {texture}")
+                alpha = np.asarray(image.convert("RGBA").getchannel("A"))
+            if np.all(alpha == 255):
+                self.alpha_masks[texture] = None
+            elif (self.cutouts and alpha.shape[0] == alpha.shape[1]
+                  and np.all((alpha == 0) | (alpha == 255))):
+                self.alpha_masks[texture] = alpha != 0
+            else:
+                raise ValueError(f"Unsupported non-opaque texture: {texture}")
+        return self.alpha_masks[texture]
 
     def quads(self, spec):
         textures, elements = self.model(spec["model"])
@@ -133,14 +167,18 @@ class VanillaModels:
             if np.any(low < 0) or np.any(high > 1) or np.any(high <= low):
                 raise ValueError(f"Unsupported model bounds in {spec}")
             for direction, face in element["faces"].items():
-                self.verify_opaque(face["texture"], textures)
+                alpha = self.texture_alpha(face["texture"], textures)
                 local_normal = NORMALS[direction]
-                corners = (model_face(low, high, local_normal) - 0.5) @ rotation.T + 0.5
+                corners = model_face(low, high, local_normal)
+                if alpha is not None and spec.get("uvlock"):
+                    raise ValueError(f"Unsupported cutout UV lock: {spec}")
+                uv = face_uv(corners, low, high, direction, face) if alpha is not None else None
+                corners = (corners - 0.5) @ rotation.T + 0.5
                 normal = rotation @ local_normal
                 axis = np.flatnonzero(normal)[0]
                 direction = DIRECTIONS[axis][int(normal[axis] > 0)]
                 cull = tuple(rotation @ NORMALS[face["cullface"]]) if "cullface" in face else None
-                yield Quad(corners, normal, direction, cull)
+                yield Quad(corners, normal, direction, cull, alpha, uv)
 
     def resolve(self, row):
         key = (row["block_id"], row["state"])
@@ -173,10 +211,10 @@ class VanillaModels:
             quads.extend(first)
 
         if (len(quads) == 6 and len({q.direction for q in quads}) == 6
-                and all(np.isin(q.corners, (0, 1)).all() for q in quads)):
+                and all(q.alpha is None and np.isin(q.corners, (0, 1)).all() for q in quads)):
             kind = "full_cube"
         else:
-            kind = next((suffix for suffix in MODEL_KINDS if block.endswith("_" + suffix)), None)
+            kind = next((suffix for suffix in MODEL_KINDS if block.endswith((":" + suffix, "_" + suffix))), None)
             if not kind or not quads:
                 raise ValueError(f"Unsupported partial model: {row['state']}")
         self.geometry[key] = Geometry(kind, tuple(quads))
@@ -207,6 +245,24 @@ def screen_tiles(low, high, width, height):
                      for a, b in zip(low, high)))
 
 
+def texels(alpha, uv):
+    size = np.array(alpha.shape[::-1])
+    x, y = np.clip(np.floor(uv * size).astype(int), 0, size - 1).T
+    return alpha[y, x]
+
+
+def alpha_coefficients(projected, quad):
+    if quad.alpha is None:
+        return None
+    # u/depth and v/depth are affine in screen coordinates.
+    return np.linalg.solve(projected[:3], quad.uv[:3])
+
+
+def opacity_at(alpha, coefficients, xy, inv_z):
+    uv_over_z = xy @ coefficients[:2] + coefficients[2]
+    return texels(alpha, uv_over_z / inv_z[:, None])
+
+
 def corner_visibility(probes, scene, width, height):
     """Test subpixel face-corner probes against the same projected mesh as the dense map."""
     project = probes.reshape(-1, 3)
@@ -216,7 +272,7 @@ def corner_visibility(probes, scene, width, height):
     for index in np.flatnonzero(visible):
         by_tile[tuple((xy[index] // TILE_SIZE).astype(int))].append(index)
     by_tile = {tile: np.asarray(indices) for tile, indices in by_tile.items()}
-    for quad in scene:
+    for quad, shape, coefficients in scene:
         if np.any(quad[:, 2] <= 0):
             continue
         q = quad[:, :2] / quad[:, 2:]
@@ -238,11 +294,16 @@ def corner_visibility(probes, scene, width, height):
             if len(indices):
                 offsets = xy[indices, None, :] - q
                 cross = edges[:, 0] * offsets[..., 1] - edges[:, 1] * offsets[..., 0]
-                visible[indices[(winding * cross >= 0).all(axis=1)]] = False
+                hit = indices[(winding * cross >= 0).all(axis=1)]
+                if coefficients is not None:
+                    points = xy[hit]
+                    inv_z = points @ depth_coefficients[:2] + depth_coefficients[2]
+                    hit = hit[opacity_at(shape.alpha, coefficients, points, inv_z)]
+                visible[hit] = False
     return visible.reshape(-1, 4)
 
 
-def visible_labels(pose, states, origin, *, jar=None):
+def visible_labels(pose, states, origin, *, jar=None, cutouts=False):
     origin = tuple(map(int, origin))
     eye, projection, camera = _camera(pose)
     width, height = pose["image_size"]
@@ -251,7 +312,7 @@ def visible_labels(pose, states, origin, *, jar=None):
     with ZipFile(jar or discover("26.3")) as archive:
         if json.loads(archive.read("version.json"))["id"] != "26.3":
             raise ValueError("Decorative model assets require the Java 26.3 client JAR")
-        models = VanillaModels(archive)
+        models = VanillaModels(archive, cutouts=cutouts)
         geometry = {point: models.resolve(row) for point, row in states.items()
                     if row["block_id"].removeprefix("minecraft:") != "air"}
 
@@ -263,10 +324,17 @@ def visible_labels(pose, states, origin, *, jar=None):
     for point, quad, corners in externally_facing(geometry, eye):
         screen = (corners - eye) @ projection[:, :3].T + projection[:, 3]
         raster = rasterize(screen, width, height)
-        scene.append(screen)
         if raster is None:
+            # A subpixel opaque face can still cover a subpixel corner probe.
+            scene.append((screen, quad, alpha_coefficients(screen, quad)))
             continue
         bounds, inside, inv_z, _, xy = raster
+        coefficients = alpha_coefficients(screen, quad)
+        scene.append((screen, quad, coefficients))
+        if coefficients is not None:
+            yy, xx = np.nonzero(inside)
+            centers = np.column_stack((xx + bounds[1].start + .5, yy + bounds[0].start + .5))
+            inside[yy, xx] = opacity_at(quad.alpha, coefficients, centers, inv_z[yy, xx])
         candidates.append((point, quad, corners, xy))
         nearer = inside & (inv_z > inverse_depth[bounds])
         inverse_depth[bounds][nearer] = inv_z[nearer]
@@ -285,6 +353,10 @@ def visible_labels(pose, states, origin, *, jar=None):
                              for _, quad, corners, _ in selected])
     probes = (probes_world - eye) @ projection[:, :3].T + projection[:, 3]
     clear = corner_visibility(probes, scene, width, height)
+    for index, (_, quad, _, _) in enumerate(selected):
+        if quad.alpha is not None:
+            inset_uv = quad.uv + (quad.uv.mean(0) - quad.uv) * 1e-6
+            clear[index] &= texels(quad.alpha, inset_uv)
 
     blocks, faces, block_indices = [], [], {}
     cube_faces, decorative_faces = [], []
@@ -336,13 +408,15 @@ def visible_labels(pose, states, origin, *, jar=None):
                     surface_definition="Edge-connected visible unit cube faces, plus each visible decorative model quad",
                     background="face_id 0 and depth_z NaN = no labeled building surface at pixel center",
                     visibility="Only the nearest visible opaque modeled surface at each native pixel center is labeled.")
+    if cutouts:
+        metadata["cutout_sampling"] = "Perspective-correct UVs, level-zero nearest binary sprite alpha"
     return metadata, remap[face_ids], depth
 
 
-def write_labels(pose, states, origin, output_dir, *, jar=None):
+def write_labels(pose, states, origin, output_dir, *, jar=None, cutouts=False):
     folder = Path(output_dir)
     folder.mkdir(parents=True, exist_ok=True)
-    metadata, face_ids, depth = visible_labels(pose, states, origin, jar=jar)
+    metadata, face_ids, depth = visible_labels(pose, states, origin, jar=jar, cutouts=cutouts)
     (folder / "labels.json").write_text(json.dumps(metadata, separators=(",", ":"), allow_nan=False)
                                         + "\n", encoding="utf-8")
     np.savez_compressed(folder / "labels.npz", face_id=face_ids, depth_z=depth)

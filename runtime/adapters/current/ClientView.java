@@ -17,6 +17,9 @@ final class ClientView {
     }
 
     static boolean hidden(Minecraft mc) { return mc.gui.hud.isHidden(); }
+    static boolean baseTexelFiltering(Minecraft mc) {
+        return mc.options.mipmapLevels().get() == 0 && mc.options.textureFiltering().get().name().equals("NONE");
+    }
     static boolean obstructed(Minecraft mc) { return mc.gui.screen()!=null || mc.gui.overlay()!=null; }
     static Camera camera(Minecraft mc) { return mc.gameRenderer.mainCamera(); }
     static RenderTarget renderTarget(Minecraft mc) { return mc.gameRenderer.mainRenderTarget(); }

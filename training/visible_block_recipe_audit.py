@@ -7,7 +7,43 @@ from itertools import permutations, product
 import json
 from pathlib import Path
 
-from training.visible_block_recipes import EXPECTED_FRAMES, SHAPE_TYPES, iter_layouts
+from training.visible_block_recipes import EXPECTED_FRAMES, PALETTES, SHAPE_TYPES, iter_layouts
+
+
+def appearance_ties(atlas, jar=None):
+    """Find same-sprite face ambiguity among the chosen palette and decoration IDs."""
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    from PIL import Image
+
+    from engine.atlas import digest, discover
+
+    chosen = {f"minecraft:{row[role]}" for row in PALETTES for role in ("wall", "trim", "accent")}
+    chosen.update(f"minecraft:{row['wood']}_{shape}" for row in PALETTES
+                  for shape in ("log", "door", "trapdoor", "fence_gate", "fence", "stairs", "slab"))
+    manifest = json.loads(atlas.read_bytes())
+    jar = jar or discover("26.3")
+    client_hash = digest(jar)
+    if manifest["version"] != "26.3" or manifest["recipe"]["client_sha256"] != client_hash:
+        raise ValueError("Appearance atlas and capture client use different Java 26.3 assets")
+    identities = defaultdict(list)
+    with ZipFile(jar) as assets:
+        for tile in manifest["textures"]:
+            matches = sorted(chosen.intersection(tile["face_blocks"]))
+            if matches:
+                with Image.open(BytesIO(assets.read(tile["source"]))) as tile_image:
+                    sprite = tile_image.convert("RGBA")
+                    key = sprite.size, sha256(sprite.tobytes()).hexdigest()
+                identities[key].append(dict(sprite=tile["id"], face_blocks=matches))
+    ties = []
+    for (size, texture_digest), tiles in identities.items():
+        blocks = sorted({block for tile in tiles for block in tile["face_blocks"]})
+        if len(blocks) > 1:
+            ties.append(dict(texture_rgba_sha256=texture_digest, size=size, blocks=blocks, sprites=tiles))
+    return dict(client="Java 26.3", client_sha256=client_hash, atlas_sha256=digest(atlas),
+                compared_palette_block_ids=len(chosen), ties=sorted(ties, key=lambda tie: tie["blocks"]),
+                evidence="Identical base sprite RGBA bytes on individual faces, before shading and context.")
 
 
 def geometry_signature(points):
@@ -143,8 +179,12 @@ def audit_recipes(layouts=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--atlas", type=Path, help="Optional prepared atlas.json for exact face sprite tie audit")
+    parser.add_argument("--jar", type=Path, help="Minecraft Java 26.3 client JAR for the optional atlas audit")
     args = parser.parse_args(argv)
     report = audit_recipes()
+    if args.atlas:
+        report["appearance"] = appearance_ties(args.atlas, args.jar)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"{report['frames']} planned frames, {report['layouts']} layouts, "

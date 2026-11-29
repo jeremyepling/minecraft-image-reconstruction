@@ -111,6 +111,8 @@ def classpath(args):
 def run_client(cmd, game, log_file, timeout, predict_frames=None):
     with log_file.open("w", encoding="utf8") as log:
         with subprocess.Popen(cmd, cwd=game, stdout=log, stderr=subprocess.STDOUT) as client:
+            log.write(f"Native client PID {client.pid}\n")
+            log.flush()
             deadline = time.monotonic() + timeout
 
             def capture_active():
@@ -152,6 +154,9 @@ def main():
             mode.add_argument("--run",type=Path,required=True)
             mode.add_argument("--resolution",nargs=2,type=int,metavar=("WIDTH","HEIGHT"),default=(1440,900))
             mode.add_argument("--resource-pack",type=Path,help="Local resource pack to enable in this private client")
+            mode.add_argument("--base-texel-cutouts",action="store_true",help="Use base atlas texels with terrain filtering disabled")
+            mode.add_argument("--reconcile-neighbor-shapes",action="store_true",help="Apply vanilla neighbor shape updates before readback")
+            mode.add_argument("--ready-settle",action="store_true",help="Settle by verifying pose, clock and meshes before a short render delay")
             mode.add_argument("--predict-split",choices=("train","dev","test"),
                               help="Predict geometry for this shape-fixture split as captures arrive")
             mode.add_argument("--methods",nargs="+",help="Plane prediction methods (default: all)")
@@ -223,12 +228,24 @@ def main():
             shutil.copyfile(args.resource_pack,private)
             packs=["file/"+private.name]
             cmd.insert(1,"-Dpalette.capture.pack="+packs[0])
+        cutouts = "graphicsPreset:\"custom\"\nmipmapLevels:0\ntextureFiltering:0\n" if args.base_texel_cutouts else ""
+        if args.base_texel_cutouts:
+            cmd.insert(1, "-Dpalette.capture.baseTexelCutouts=true")
+        if args.reconcile_neighbor_shapes:
+            cmd.insert(1, "-Dpalette.capture.reconcileNeighborShapes=true")
+        if args.ready_settle:
+            cmd.insert(1, "-Dpalette.capture.readinessSettle=true")
         (game/"options.txt").write_text(f"version:{meta['world_version']}\nonboardAccessibility:false\ntutorialStep:none\n"
             f"resourcePacks:{json.dumps(packs)}\n"
             "pauseOnLostFocus:false\nrenderDistance:8\nsimulationDistance:5\nmaxFps:60\n"
-            "fullscreen:false\nenableVsync:false\nbobView:false\nfovEffectScale:0.0\n")
+            "fullscreen:false\nenableVsync:false\nbobView:false\nfovEffectScale:0.0\n" + cutouts)
         # Dialogs must be handled in this private client; capture the game's own framebuffer.
-        cmd[1:1]=["-Xms256m","-Xmx2200m","-XX:StackShadowPages=32",f"-Dpalette.capture.dir={root/'captures'}"]
+        # LWJGL extracts SDL and its renderer natives into a temp path. A shared
+        # extraction path can race before GLFW/SDL begins opening the game window.
+        natives = Path(tmp) / "natives"
+        natives.mkdir()
+        cmd[1:1]=["-Xms256m","-Xmx2200m","-XX:StackShadowPages=32",f"-Dpalette.capture.dir={root/'captures'}",
+                  f"-Djava.io.tmpdir={tmp}", f"-Dorg.lwjgl.system.SharedLibraryExtractPath={natives}"]
         if sys.platform=="darwin":
             cmd.insert(1,"-XstartOnFirstThread")
         cmd.extend([source,"--version",args.version,"--username","PaletteCamera","--uuid",
@@ -237,6 +254,8 @@ def main():
                     "--assetIndex",index,"--width",str(width),"--height",str(height),"--quickPlaySingleplayer",save.name])
         log_file=root/"client-run.log"
         run_client(cmd, game, log_file, max(420,len(views)*20+120), predict_frames)
+        if (root / "stop-capture").is_file():
+            return
         for v in views:
             stem=root/"captures"/v["id"]
             if not stem.with_suffix(".png").is_file() or json.loads(stem.with_suffix(".json").read_text())["minecraft_version"]!=args.version:

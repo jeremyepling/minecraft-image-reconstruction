@@ -9,3 +9,5 @@ Keep source worlds and camera metadata available for labeling and scoring, witho
 Use the shared `minecraft-algorithm-benchmark` skill for controlled comparisons. Preserve historical results and mark proposed work, diagnostics and implemented behavior accurately.
 
 Before training a placement chooser, measure its headroom on proposed alternatives and join improved 2D matches to currently missed visible block positions. Keep the candidate inputs available at inference time and freeze building-level splits before fitting. Report the change against the ordinary pipeline on the same source images. [Round review guide](../benchmark/ROUND_REVIEW.md)
+
+For visible-block training v1, use the repo-scoped [visible-block training skill](../.agents/skills/visible-block-training/SKILL.md) and the [local runbook](VISIBLE_BLOCK_V1.md).

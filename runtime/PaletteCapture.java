@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.network.protocol.game.ClientboundLightUpdatePacket;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.Camera;
@@ -18,6 +19,7 @@ import org.joml.Matrix4f;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import java.util.Map;
@@ -59,6 +61,59 @@ public final class PaletteCapture {
         for (var side : Direction.values())
             value = (value << 4) | level.getBrightness(LightLayer.SKY, pos.relative(side));
         return value;
+    }
+
+    private static Map<BlockPos, BlockState> reconcileShapes(MinecraftServer server, ArrayList<Cell> cells) {
+        var level = server.overworld();
+        var authored = new HashMap<BlockPos, BlockState>();
+        for (Cell cell : cells) {
+            var pos = new BlockPos(cell.x(), cell.y(), cell.z());
+            authored.put(pos, level.getBlockState(pos));
+        }
+        for (int pass = 0; pass < 8; pass++) {
+            var changes = new LinkedHashMap<BlockPos, BlockState>();
+            for (var entry : authored.entrySet()) {
+                var pos = entry.getKey();
+                var state = level.getBlockState(pos);
+                var actual = Block.updateFromNeighbourShapes(state, level, pos);
+                if (state != actual) changes.put(pos, actual);
+            }
+            if (changes.isEmpty()) return authored;
+            // Apply each vanilla result to the live world, then check convergence against
+            // those neighbors. Known-shape writes avoid an unordered recursive cascade.
+            int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+            changes.forEach((pos, state) -> level.setBlock(pos, state, flags));
+        }
+        throw new IllegalStateException("Fixture neighbor shapes did not settle");
+    }
+
+    private static void waitReady(Minecraft mc, View view, ArrayList<Cell> cells, double yaw, double pitch,
+                                  int clock, long stableMs) throws Exception {
+        var sections = new HashSet<SectionPos>();
+        for (Cell cell : cells) sections.add(SectionPos.of(cell.x() >> 4, cell.y() >> 4, cell.z() >> 4));
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(35);
+        long readySince = 0;
+        while (System.nanoTime() < deadline) {
+            boolean ready = mc.submit(() -> {
+                Camera c = ClientView.camera(mc);
+                return !ClientView.obstructed(mc) && mc.level.getOverworldClockTime() % 24000 == clock
+                    && Math.abs(c.position().x() - view.x()) < .01
+                    && Math.abs(c.position().y() - (view.feetY() + 1.62)) < .01
+                    && Math.abs(c.position().z() - view.z()) < .01
+                    && Math.abs(Math.IEEEremainder(c.yRot() - yaw, 360)) < .02
+                    && Math.abs(c.xRot() - pitch) < .02
+                    && sections.stream().allMatch(section -> ClientView.meshReady(mc, section.center()));
+            }).get(10, TimeUnit.SECONDS);
+            long now = System.nanoTime();
+            if (ready) {
+                if (readySince == 0) readySince = now;
+                if (now - readySince >= TimeUnit.MILLISECONDS.toNanos(stableMs)) return;
+            } else {
+                readySince = 0;
+            }
+            Thread.sleep(50);
+        }
+        throw new IllegalStateException("Native camera, clock or visible section meshes did not settle for " + view.id());
     }
 
     private static void reloadLitScene(Minecraft mc, MinecraftServer server, ArrayList<Cell> cells,
@@ -170,6 +225,9 @@ public final class PaletteCapture {
         Path viewsPath = out.getParent().resolve("views.json");
         if (!Files.isRegularFile(viewsPath)) throw new IllegalStateException("Missing views.json");
         Gson gson = new Gson();
+        boolean baseTexelCutouts = Boolean.getBoolean("palette.capture.baseTexelCutouts");
+        boolean reconcileNeighborShapes = Boolean.getBoolean("palette.capture.reconcileNeighborShapes");
+        boolean readinessSettle = Boolean.getBoolean("palette.capture.readinessSettle");
         View[] selected = gson.fromJson(Files.readString(viewsPath), View[].class);
         var pages = new HashMap<Integer, ArrayList<Cell>>();
         try (var reader = Files.newBufferedReader(out.getParent().resolve("layout.json"))) {
@@ -179,7 +237,9 @@ public final class PaletteCapture {
         var ids = BuiltInRegistries.BLOCK.keySet().stream().map(Object::toString).sorted().toList();
         Files.writeString(out.getParent().resolve("runtime-block-registry.json"),gson.toJson(ids));
         var built = new java.util.HashSet<Integer>();
+        var authoredPages = new HashMap<Integer, Map<BlockPos, BlockState>>();
         for (View v : selected) {
+            if (Files.exists(out.getParent().resolve("stop-capture"))) break;
             double eyeY = v.feetY() + 1.62;
             double dx = v.target()[0] - v.x(), dz = v.target()[2] - v.z();
             double yaw = Math.toDegrees(Math.atan2(-dx,dz));
@@ -193,7 +253,8 @@ public final class PaletteCapture {
                 command(server,tp);
                 if (v.clock_ticks() != null) command(server, "time set " + expectedTicks);
             }).get(30, TimeUnit.SECONDS);
-            if (built.add(v.page())) {
+            boolean newPage = built.add(v.page());
+            if (newPage) {
                 Thread.sleep(1000);
                 server.submit(() -> {
                     var loaded = new HashSet<Long>();
@@ -203,22 +264,37 @@ public final class PaletteCapture {
                             server.overworld().getChunk(x, z);
                     }
                     command(server,"function palette_lab:page_"+v.page());
+                    if (reconcileNeighborShapes)
+                        authoredPages.put(v.page(), reconcileShapes(server, pages.get(v.page())));
                 }).get(60,TimeUnit.SECONDS);
                 if ("reload".equals(v.capture_lighting_mode()) || "resync".equals(v.capture_lighting_mode()))
                     reloadLitScene(mc, server, pages.get(v.page()), tp, "resync".equals(v.capture_lighting_mode()));
             }
             // Wait for chunk meshes, the initial loading fade and camera interpolation.
-            Thread.sleep(v==selected[0] ? 6500 : 2300);
+            if (readinessSettle)
+                waitReady(mc, v, pages.get(v.page()), yaw, pitch, expectedTicks, v == selected[0] ? 3000 : newPage ? 1000 : 650);
+            else
+                Thread.sleep(v==selected[0] ? 6500 : 2300);
             {
                 var rows = server.submit(() -> {
                     var actual = new ArrayList<Map<String,Object>>();
                     for (var cell : pages.get(v.page())) {
                         int x=cell.x(), y=cell.y(), z=cell.z();
                         var pos=new BlockPos(x,y,z);
-                        var state=server.overworld().getBlockState(pos);
-                        actual.add(Map.of("x",x,"y",y,"z",z,"block_id",BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath(),"state",state.toString(),
-                            "south_sky_light",server.overworld().getBrightness(LightLayer.SKY,pos.south()),
-                            "south_block_light",server.overworld().getBrightness(LightLayer.BLOCK,pos.south())));
+                        var level = server.overworld();
+                        var state = level.getBlockState(pos);
+                        var readback = new LinkedHashMap<String,Object>(Map.of("x",x,"y",y,"z",z,
+                            "block_id",BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath(),"state",state.toString(),
+                            "south_sky_light",level.getBrightness(LightLayer.SKY,pos.south()),
+                            "south_block_light",level.getBrightness(LightLayer.BLOCK,pos.south())));
+                        if (reconcileNeighborShapes) {
+                            var authored = authoredPages.get(v.page()).get(pos);
+                            var verified = Block.updateFromNeighbourShapes(state, level, pos);
+                            if (verified != state)
+                                throw new IllegalStateException("Native fixture shape no longer reconciles at " + pos);
+                            if (state != authored) readback.put("authored_state", authored.toString());
+                        }
+                        actual.add(readback);
                     }
                     return actual;
                 }).get(30,TimeUnit.SECONDS);
@@ -251,6 +327,14 @@ public final class PaletteCapture {
                 info.put("thundering",mc.level.isThundering());
                 info.put("hud_hidden",ClientView.hidden(mc));
                 info.put("minecraft_version",net.minecraft.SharedConstants.getCurrentVersion().id());
+                if (baseTexelCutouts) {
+                    if (!ClientView.baseTexelFiltering(mc))
+                        throw new IllegalStateException("Base texel profile requires mipmaps and terrain filtering disabled");
+                    info.put("terrain_filtering", "none");
+                    info.put("mipmap_levels", 0);
+                }
+                if (reconcileNeighborShapes) info.put("neighbor_shapes_reconciled",true);
+                if (readinessSettle) info.put("settle_policy", "ready");
                 var packs=mc.getResourcePackRepository().getSelectedIds();
                 info.put("resource_packs",packs);
                 String expectedPack=System.getProperty("palette.capture.pack");
@@ -263,7 +347,10 @@ public final class PaletteCapture {
                     try (frame) {
                         frame.writeToFile(out.resolve(v.id()+".png"));
                         info.put("image_size",new int[]{frame.getWidth(),frame.getHeight()});
-                        Files.writeString(out.resolve(v.id()+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(info));
+                        Path receipt = out.resolve(v.id()+".json");
+                        Path provisional = out.resolve(v.id()+".json.tmp");
+                        Files.writeString(provisional,new GsonBuilder().setPrettyPrinting().create().toJson(info));
+                        Files.move(provisional, receipt, StandardCopyOption.ATOMIC_MOVE);
                         System.out.println("[PALETTE] saved "+v.id()+" "+info.get("clock_ticks"));
                         saved.complete(null);
                     } catch (Throwable err) {

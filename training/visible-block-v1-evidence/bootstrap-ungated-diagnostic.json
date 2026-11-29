@@ -1,0 +1,226 @@
+{
+  "baseline_revision": "58bab0de15501dca5bf8eec0593650d401143590",
+  "fixtures_sha256": "74988bf8404595b2da1e31747f637ec8336ac6e1a946f4833827e12c49337c4d",
+  "predictions_sha256": "dbab11ac885e22341cce86acd690c73337017964c9920e3e4522e2a61e90407a",
+  "scorer_sha256": "380d8eeaaba9567ea7b846e5fe9f947f4fd793597c0cf7b638041b919176d66e",
+  "face_iou": 0.8,
+  "learned": {
+    "unmeasured_walls": {
+      "walls": 49,
+      "proposed": 13,
+      "targets": {
+        "full_cube": 3277,
+        "decorative": 0
+      },
+      "predicted_dimensions": [
+        {
+          "targets": 49,
+          "measured": 13,
+          "exact": 1,
+          "absolute_error": 40,
+          "mean_absolute_error": 3.076923076923077
+        },
+        {
+          "targets": 49,
+          "measured": 13,
+          "exact": 4,
+          "absolute_error": 26,
+          "mean_absolute_error": 2.0
+        }
+      ],
+      "sampled_dimensions": [
+        {
+          "targets": 49,
+          "measured": 0,
+          "exact": 0,
+          "absolute_error": 0,
+          "mean_absolute_error": null
+        },
+        {
+          "targets": 49,
+          "measured": 0,
+          "exact": 0,
+          "absolute_error": 0,
+          "mean_absolute_error": null
+        }
+      ],
+      "predicted_dimension_pairs": {
+        "targets": 49,
+        "measured": 13,
+        "exact": 0
+      },
+      "sampled_dimension_pairs": {
+        "targets": 49,
+        "measured": 0,
+        "exact": 0
+      },
+      "sampled": {
+        "cells": 18,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "offered": {
+        "cells": 18,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "retained": {
+        "cells": 0,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "exported": {
+        "cells": 1319,
+        "matched": {
+          "full_cube": 1311,
+          "decorative": 0
+        }
+      }
+    },
+    "eligible_uncharted_walls": {
+      "walls": 40,
+      "proposed": 13,
+      "targets": {
+        "full_cube": 982,
+        "decorative": 0
+      },
+      "predicted_dimensions": [
+        {
+          "targets": 40,
+          "measured": 13,
+          "exact": 1,
+          "absolute_error": 40,
+          "mean_absolute_error": 3.076923076923077
+        },
+        {
+          "targets": 40,
+          "measured": 13,
+          "exact": 4,
+          "absolute_error": 26,
+          "mean_absolute_error": 2.0
+        }
+      ],
+      "sampled_dimensions": [
+        {
+          "targets": 40,
+          "measured": 0,
+          "exact": 0,
+          "absolute_error": 0,
+          "mean_absolute_error": null
+        },
+        {
+          "targets": 40,
+          "measured": 0,
+          "exact": 0,
+          "absolute_error": 0,
+          "mean_absolute_error": null
+        }
+      ],
+      "predicted_dimension_pairs": {
+        "targets": 40,
+        "measured": 13,
+        "exact": 0
+      },
+      "sampled_dimension_pairs": {
+        "targets": 40,
+        "measured": 0,
+        "exact": 0
+      },
+      "sampled": {
+        "cells": 18,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "offered": {
+        "cells": 18,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "retained": {
+        "cells": 0,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "exported": {
+        "cells": 0,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      }
+    },
+    "geometry": {
+      "strict": {
+        "correct": 1310,
+        "missed": 1903,
+        "extras": 9,
+        "f1": 0.5781112091791704
+      },
+      "facade": {
+        "correct": 1310,
+        "missed": 1530,
+        "extras": 9,
+        "f1": 0.6299591247896129
+      }
+    },
+    "scores": {
+      "strict": {
+        "correct": 1258,
+        "missed": 1955,
+        "extras": 61,
+        "f1": 0.5551632833186231
+      },
+      "facade": {
+        "correct": 1258,
+        "missed": 1582,
+        "extras": 61,
+        "f1": 0.6049531137292619
+      },
+      "material": {
+        "correct": 1258,
+        "positions": 1310,
+        "accuracy": 0.9603053435114504
+      },
+      "assigned": 1201,
+      "fallback": 118,
+      "assigned_correct": 1170,
+      "assigned_positions": 1196
+    },
+    "registrations": {
+      "resolved": 3
+    },
+    "targets": {
+      "full_cube": {
+        "target": 3213,
+        "correct": 1310,
+        "missed": 1903,
+        "exact_id": 1258,
+        "facade_target": 2840,
+        "facade_correct": 1310,
+        "facade_exact_id": 1258
+      }
+    },
+    "paired": {
+      "gained": 0,
+      "lost": 0,
+      "gained_ids": 0,
+      "lost_ids": 0,
+      "added_extras": 0,
+      "removed_extras": 0,
+      "lost_neighbor_positions": 0
+    },
+    "changed_local_exports": 0
+  }
+}
