@@ -342,7 +342,19 @@ def footprint_chart(chart,h,mask,rgb,sky):
     if not result['cells']:
         return None
     result['confidence']=float(np.mean([c['confidence'] for c in result['cells']]))
-    return border_filter([result],sky)[0][0]
+    # The old uv whitelist is in the old coordinate system. Preserve its actual
+    # image footprint under the new grid and independently reapply sky voting.
+    old_export=chart.get('export_uv')
+    result.pop('export_uv',None)
+    assert 'export_cells' not in result
+    filtered=border_filter([result],sky)[0][0]
+    if old_export is not None:
+        allowed=set(map(tuple,old_export))
+        uv=np.asarray([(c['u'],c['v']) for c in filtered['cells']])
+        bins=np.floor(project(np.linalg.inv(original)@h,uv+.5)).astype(int)
+        sky_ok=set(map(tuple,filtered.get('export_uv',uv)))
+        filtered['export_uv']=[p.tolist() for p,b in zip(uv,bins) if tuple(b) in allowed and tuple(p) in sky_ok]
+    return filtered
 
 
 def propose(chart,mask,gray,rgb,dev):
