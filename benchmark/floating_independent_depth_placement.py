@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from benchmark.expanded_baseline import digest, read, save
 from benchmark.expanded_scores import load_reference
@@ -18,7 +18,6 @@ from benchmark.relative_face_assembly import axis_vector
 from benchmark.relative_face_scoring import _yaw
 from benchmark.typed_structures import pooled_scores
 from engine.export import JAVA_26_3_FORMAT, write_pack
-from engine.geometry import project
 from engine.surface_model import intrinsic, SETTINGS
 
 
@@ -28,7 +27,7 @@ TRANSFER_NOON = {5,16,31,33,47,51,75,81,91,96}
 TRANSFER_PM = {32,88,66,94}
 TRANSFER_LAYOUTS = {'validation-cloister1-earth-high-right','validation-cloister2-cool-low-left',
                     'test-twinspire1-earth-high-right','train-arcbridge3-earth-low-left'}
-ARMS = ('permissive','consistent','uncertain-depth-toward-anchor')
+ARMS = ('permissive','consistent','uncertain-depth-toward-anchor','combined')
 
 
 def lift(chart, k):
@@ -55,7 +54,7 @@ def lift(chart, k):
 def proposals(charts, main, joins, size):
     f = size[1] / (2 * np.tan(np.deg2rad(SETTINGS['assumed_vertical_fov_degrees']/2)))
     k = intrinsic(size, f)
-    lifts = {c['id']:lift(c,k) for c in charts if c['method'] in GRID_METHODS}
+    lifts = {c['id']:lift(c,k) for c in charts if c.get('method') in GRID_METHODS}
     anchors = [c for c in charts if c['id'] in main['origins'] and lifts.get(c['id'])]
     if not anchors:
         return [], []
@@ -165,9 +164,9 @@ def run(case, src, integrated, row, out):
         origins, blocks, assigned = dict(main['origins']),dict(baseline),set(main['assigned'])
         accepted = []
         for diag,target,cells in sorted(options,key=lambda x:-x[0]['witnesses']):
-            if arm=='consistent' and (diag['spread']>.75 or diag['angle']>6):
+            if arm in ('consistent','combined') and (diag['spread']>.75 or diag['angle']>6):
                 continue
-            if arm=='uncertain-depth-toward-anchor':
+            if arm in ('uncertain-depth-toward-anchor','combined'):
                 step = np.array(diag['ambiguous_adjustment'])
                 if np.any(step):
                     target = (np.array(target)+step).tolist()
