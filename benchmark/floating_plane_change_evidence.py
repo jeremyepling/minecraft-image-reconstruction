@@ -44,7 +44,7 @@ def map_exports(entry,reference,folder):
     assert {k:c['block'] for k,c in registered.items()}==aligned
     return registered,registered.keys()&reference.truth.keys()
 
-def compare(entry,options):
+def compare(entry,options,*,before_arm='baseline',filename='placement-provenance.json'):
     frame=Path(entry['frame'])
     out=OUT/entry['id']
     ref=load_reference(entry)
@@ -53,7 +53,7 @@ def compare(entry,options):
     labels=read(frame/'labels.json')
     faces={x['id']:x for x in labels['faces']}
     blocks={x['id']:x for x in labels['blocks']}
-    before,old=map_exports(entry,ref,out/'baseline')
+    before,old=map_exports(entry,ref,out/before_arm)
     rows={}
     for name in options:
         registered,correct=map_exports(entry,ref,out/name)
@@ -66,7 +66,7 @@ def compare(entry,options):
         trial['extra_added']=len((registered.keys()-before.keys())-ref.truth.keys())
         trial['extra_removed']=len((before.keys()-registered.keys())-ref.truth.keys())
         rows[name]=trial
-    save(out/'placement-provenance.json',rows)
+    save(out/filename,rows)
     print(entry['id'],rows,flush=True)
 
 if __name__=='__main__':
