@@ -1,0 +1,51 @@
+{
+  "frame_count": 4,
+  "manifest_sha256": "ea10902624fde62baa8f1bb09290edd9bea942efd0d0cfad0241d52f62927f86",
+  "verified": [
+    {
+      "frame": "display-rack-noon",
+      "split": "train",
+      "geometry": {
+        "full_cube": 28,
+        "stairs": 4,
+        "slab": 4
+      },
+      "observed_face_pixels": 385883
+    },
+    {
+      "frame": "display-rack-dusk",
+      "split": "train",
+      "geometry": {
+        "full_cube": 28,
+        "stairs": 4,
+        "slab": 4
+      },
+      "observed_face_pixels": 385883
+    },
+    {
+      "frame": "offset-steps-noon",
+      "split": "test",
+      "geometry": {
+        "full_cube": 23,
+        "stairs": 3,
+        "slab": 3
+      },
+      "observed_face_pixels": 484368
+    },
+    {
+      "frame": "offset-steps-dusk",
+      "split": "test",
+      "geometry": {
+        "full_cube": 23,
+        "stairs": 3,
+        "slab": 3
+      },
+      "observed_face_pixels": 484368
+    }
+  ],
+  "foreground_noon_dusk_rgb_delta": {
+    "display-rack": 41.24300198073855,
+    "offset-steps": 31.32351848181548
+  },
+  "cameras_and_first_hit_arrays_match": true
+}

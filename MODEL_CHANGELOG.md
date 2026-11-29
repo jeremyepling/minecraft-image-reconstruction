@@ -2,6 +2,10 @@
 
 These entries cover model inputs, rules around model outputs, and evaluation changes. **Shipped** means ordinary builds use the adjustment. **Experiment** means it was tested and left out of the default. **Diagnostic** means we learned something about errors without changing predictions.
 
+### November 29, 2026
+
+- **Experiment · state-aware canonical atlas.** Physical vanilla UVs added 20 correct states over free rotation at identical IDs on 370 known grid-curriculum positions. Across all 48 held-out RGB-only curriculum views the same sparse writer and placements gained 148 exact states (122 dark oak and 26 birch logs), with zero losses, each supported by native first-hit pixels and full-face overlap. The four new decorative pilot views tied end to end despite strong gains on known partial-face corners. The earlier abstention-only exposure fallback separately lost seven net IDs across 69 additional camera/palette views. Keep the state reader experimental and test an existing-ID axis-only rule on independent wood façades. [Source-only decoded builds, UV controls and targeted native fixture](benchmark/reviews/floating-state-aware-atlas/README.md)
+
 ### November 28, 2026
 
 - **Experiment · one atlas across lighting.** On 294 identical held-out faces per light, screenshot-estimated RGB normalization improved exact IDs from 185 to 219 in morning, 214 to 223 at noon and 209 to 223 in afternoon. It beat three clock-selected sprite color profiles on each light. Standalone normalization lost 331 net exact IDs across all 84 held-out Front views. Preserving accepted original substitutions gained 107 net IDs in a retrospective fallback replay, with 118 strongly face-backed gains and 26 losses. On 23 distinct layouts the frozen fallback gained 22 and lost two, all face-backed. Keep the canonical atlas and the fallback experimental. [Physical sides, crop trial and decoded packs](benchmark/reviews/floating-atlas-face-exposure/README.md)

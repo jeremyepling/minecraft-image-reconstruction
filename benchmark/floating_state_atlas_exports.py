@@ -90,7 +90,7 @@ def summarize(rows):
                 states[mode] = overlap(correct, g["missed"] + mismatch, g["extras"] + mismatch)
             arms[arm] = dict(geometry=geometry, typed=typed, states=states)
         changes = [c for r in cases for c in r["evidence"]["changed"]]
-        result[cohort] = dict(frames=len(cases), layouts=len({r["family"] for r in cases}),
+        result[cohort] = dict(frames=len(cases), structural_families=len({r["family"] for r in cases}),
                               exports=sum(r["source_build"]["exported"] for r in cases),
                               registration=Counter(r["scores"]["ordinary"]["registration_status"] for r in cases),
                               eligible=sum(r["evidence"]["eligible_positions"] for r in cases),
@@ -234,4 +234,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

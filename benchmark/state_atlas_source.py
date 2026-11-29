@@ -173,4 +173,3 @@ def read_states(path):
                     raise ValueError("Overlapping sparse tiles")
                 result[p] = state_name(state["id"], state.get("properties", {}))
     return result
-
