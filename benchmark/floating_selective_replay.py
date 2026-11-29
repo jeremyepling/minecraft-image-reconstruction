@@ -118,7 +118,7 @@ def refit(case,out,roots,opt):
     save(out/"evidence.json",evidence)
 
 
-def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=False):
+def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=False,appearance_join=False):
     solver=v1.horizontal.solver
     original_orient=solver.oriented
     original_join=solver.coplanar_joins
@@ -126,7 +126,7 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     def horizontal(charts):
         walls,hint=original_orient(charts)
         all_charts=walls+v1.horizontal.horizontal_charts(walls,planes,rgb.shape[1::-1],rgb)
-        if save_trace:
+        if save_trace or appearance_join:
             oriented.extend(all_charts)
         return all_charts,hint
     def coplanar(charts,tolerance):
@@ -136,6 +136,10 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     with patch.object(solver,"oriented",horizontal),patch.object(solver,"coplanar_joins",coplanar):
         result=expanded.with_visible_export(solver.assemble)(packet["charts"],min_edges=1,edge_pixels=edge_pixels,coplanar_pixels=.5)
     main=result["groups"][0] if result["groups"] else dict(blocks={},origins={},assigned=set())
+    appearance_checks = []
+    if appearance_join:
+        from benchmark.floating_appearance_join import attach
+        appearance_checks = attach(oriented, main, result["joins"], rgb.shape[1::-1], members)
     destination.mkdir()
     pack=destination/"reconstruction.zip"
     write_pack(pack,{p:b.removeprefix("minecraft:") for p,b in main["blocks"].items()},JAVA_26_3_FORMAT)
@@ -146,6 +150,8 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
                 orientation=result["orientation_hint"],size=len(expected))
     if save_trace:
         record.update(selected_origins=main["origins"],conflicts=result["conflicts"])
+        if appearance_join:
+            record["appearance_checks"] = appearance_checks
         save(destination/"oriented-charts.json",dict(charts=oriented))
     save(destination/"assembly.json",record)
     return record
