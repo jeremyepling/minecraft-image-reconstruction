@@ -22,6 +22,8 @@ $data = "$shared/training-datasets/visible-block-training-v1"
 
 ## Native capture and audit
 
+The first full dataset and its daytime replacements are recorded in the [completion report](visible-block-v1-evidence/FULL_DATASET.md).
+
 The smoke sample uses 32 frames from eight archetypes. It exercises paired lighting and both geometry members. The full plan schedules 1,152 seeded layouts across 48 families, with two geometry or state variants and two appearance palettes per pair, three poses and two real lighting conditions. Its expected split is 18,432 train, 4,608 validation and 4,608 test. Each frame retains measured clearances, actual clock and camera, server readback, world and image-space visible face corners, first-hit face ownership and depth, and file SHA-256s. Inspect a native cutout, stairs, a gate or fence opening, and both halves of a door before starting the full run. [Construction manifest](visible-block-family-construction-v1.json) · [Frozen family and palette schedule](visible-block-recipes-v1.json)
 
 ```powershell

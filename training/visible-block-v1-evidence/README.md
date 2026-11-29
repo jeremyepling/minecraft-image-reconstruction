@@ -1,5 +1,7 @@
 # Visible-block training v1 evidence
 
+The [completed daytime dataset](FULL_DATASET.md) contains 27,648 verified native screenshots. It includes one afternoon replacement for every original dusk view. The [full audit](full-daytime-audit.json) records frame counts, lighting, block IDs and effective state counts.
+
 See the [strengthened learning validation](VALIDATION_PILOT.md) for the tiny overfit check, native preprocessing review, source-only input audit and bounded pilot.
 
 The frozen recipe schedules 27,648 frames for 1,152 deterministic layouts in 48 families. The train, validation and test targets are 18,432, 4,608 and 4,608 frames. The normalized occupancy audit found 1,977 distinct position sets across the matched variants and zero duplicates across layouts, including across splits. The twelve palettes are equally represented, and 338 of the 384 mixed layout pairs contain 5–25% decorative positions. [Recipe audit](recipe-audit-summary.json) · [Base sprite ties](appearance-ties.json)

@@ -1,5 +1,6 @@
 """Exercise rekeying, interrupted activation, and verification-before-delete."""
 from collections import Counter
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -130,6 +131,35 @@ class DuskReplacementTest(unittest.TestCase):
             self.assertEqual(active["batches"][1],base["batches"][1])
             self.assertEqual(Counter(v["split"] for b in active["batches"] for v in b),
                              Counter(v["split"] for b in base["batches"] for v in b))
+
+    def test_post_cleanup_exact_readback_allows_pinned_historical_byte_differences(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent = root / "frames" / "one-noon"
+            parent.mkdir(parents=True)
+            archive = root / ARCHIVE
+            archive.mkdir()
+            pose = dict.fromkeys(CAMERA_FIELDS, 0)
+            origin = [1, 145, 16]
+            rows = [dict(x=1, y=145, z=16, block_id="stone", state="stone",
+                         south_sky_light=0, south_block_light=0)]
+            write(parent / "camera.json", pose)
+            write(parent / "frame.json", dict(origin_world=origin, lighting="noon"))
+            write(parent / "world-readback.json", rows)
+            historical = archive / "historical.json"
+            historical.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+            self.assertEqual(read(historical), read(parent / "world-readback.json"))
+            self.assertNotEqual(digest(historical), digest(parent / "world-readback.json"))
+            write(archive / "dusk-receipts.json",
+                  {"one-dusk": {"frame": {"files": {"world-readback.json": digest(historical)}}}})
+            write(archive / "id-mapping.json", {"one-dusk": "one-afternoon"})
+            proof = dict(new_id="one-afternoon", verified_open_sky_corrections=[])
+            write(archive / "verified-replacements.json", {"per_id": {"one-dusk": proof}})
+            view = dict(id="one-afternoon", lighting="afternoon", origin_world=origin)
+            _, corrections = verify_parent(view, pose, parent, rows, root)
+            self.assertEqual(corrections, [])
+            with self.assertRaisesRegex(ValueError, "Archived receipt does not prove"):
+                verify_parent(view, pose, parent, [dict(rows[0], south_sky_light=15)], root)
 
     def test_cleanup_waits_for_all_pair_comparisons_and_can_resume(self):
         with TemporaryDirectory() as temporary:

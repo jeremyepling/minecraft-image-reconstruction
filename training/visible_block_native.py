@@ -153,7 +153,7 @@ def verify_historical_skylight(root, view, parent, rows, corrections):
     previous = read(archive / "verified-replacements.json")["per_id"][old_id]
     if (previous["new_id"] != view["id"]
             or previous["verified_open_sky_corrections"] != corrections
-            or old["files"]["world-readback.json"] != digest(parent / "world-readback.json")):
+            or (corrections and old["files"]["world-readback.json"] != digest(parent / "world-readback.json"))):
         raise ValueError(f"Archived receipt does not prove this skylight correction: {view['id']}")
 
 

@@ -1,0 +1,97 @@
+{
+  "plan_sha256": "f0ca35963502b77c8777c6f2264c331d67ca89e70ee560bb2728fcee63d3fb36",
+  "valid_frames": 27648,
+  "layouts": 1152,
+  "families": 48,
+  "by_split": {
+    "train": 18432,
+    "validation": 4608,
+    "test": 4608
+  },
+  "decorated_frames_by_split": {
+    "train": 6144,
+    "validation": 1536,
+    "test": 1536
+  },
+  "smallest_edge_clearance_fraction": 0.059722222222222225,
+  "lighting_pairs": 13824,
+  "smallest_mean_visible_lighting_change": 1.0680344773018473,
+  "verified_bytes": 64759354086,
+  "geometry_pairs_by_shared_light_count": {
+    "2": 6906,
+    "1": 6
+  },
+  "visible_geometry_observations": {
+    "full_cube": 9556074,
+    "fence": 52792,
+    "stairs": 171580,
+    "slab": 501592,
+    "fence_gate": 3368,
+    "trapdoor": 58964,
+    "door": 5272,
+    "lightning_rod": 48
+  },
+  "neighbor_shape_change_observations": 155400,
+  "audit_wall_seconds": 2262.5100470999896,
+  "audit_worker_seconds": 3360.231377299642,
+  "conditions_by_split": {
+    "train": {
+      "noon": 9216,
+      "afternoon": 6144,
+      "morning": 3072
+    },
+    "validation": {
+      "noon": 2304,
+      "afternoon": 1536,
+      "morning": 768
+    },
+    "test": {
+      "noon": 254,
+      "afternoon": 2216,
+      "morning": 2138
+    }
+  },
+  "by_lighting": {
+    "noon": 11774,
+    "afternoon": 9896,
+    "morning": 5978
+  },
+  "full_cube_frames": 18432,
+  "retained_receipts_rehashed": 20640,
+  "original_daytime_pending": 3072,
+  "removed_dusk": 3936,
+  "verified_afternoon_replacements": 3936,
+  "replaced_by_split": {
+    "validation": 768,
+    "train": 3072,
+    "test": 96
+  },
+  "afternoon_verification_seconds": 136.73994550001225,
+  "remaining_dusk": 0,
+  "retired_raw_attempt_pngs": 165,
+  "native_capture_seconds": 15600.22,
+  "last_peak_capture_root_bytes": 77482859564,
+  "total_effective_frames_per_hour": 6380.2,
+  "server_state_types": 287,
+  "server_block_id_types": 85,
+  "lightning_rod_frames": {
+    "server_frames": 48,
+    "visible_frames": 48
+  },
+  "sealed_data_use": "capture integrity only",
+  "full_audit_sha256": "29048679ffbe0eaa841a789d098450a2a8a027134dc5499e43e21c685b13a4ca",
+  "replacement_receipt_sha256": "5784f07fcede1bd28dcdb283c5cd38409fcfdea331b28f2916697aa10ded0877",
+  "cleanup_receipt_sha256": "ee1c40c80309ca5374d91cf782c480665cd3fe45b689ca1e145c616eae614ad2",
+  "attempt_retirement_sha256": "3c89a2019921ec4bf0c6414d0b6a80ac1154eb59df11b6901e0a3b684fec6c3b",
+  "final_capture_root_bytes": 68149326050,
+  "free_disk_bytes": 504415113216,
+  "post_cleanup_check_seconds": 13.6,
+  "replacements_with_verified_skylight_corrections": {
+    "offset-piers-22-v0-p1-left-dusk": 26,
+    "offset-piers-22-v0-p1-near-frontal-dusk": 26,
+    "offset-piers-22-v0-p1-right-dusk": 26,
+    "zigzag-wall-02-v1-p0-left-dusk": 4,
+    "zigzag-wall-02-v1-p0-near-frontal-dusk": 4,
+    "zigzag-wall-02-v1-p0-right-dusk": 4
+  }
+}
