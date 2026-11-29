@@ -2,6 +2,10 @@
 
 These entries cover model inputs, rules around model outputs, and evaluation changes. **Shipped** means ordinary builds use the adjustment. **Experiment** means it was tested and left out of the default. **Diagnostic** means we learned something about errors without changing predictions.
 
+### November 29, 2026
+
+- **Experiment with learned visible-cell pruning.** A logistic filter reduced extras from 1,391 to 16 on 56 views of five other building families, but lost 1,369 correct placements. Native-supported input retention fell from 97% on calibration to 65% on transfer. Protecting strong atlas crops and retaining the selected component improved safety without recovering a dependable placement gain. [Training and decoded comparison](benchmark/reviews/floating-visible-cell-membership/README.md)
+
 ### November 28, 2026
 
 - **Experiment with targeted native grid training.** The 144-frame audited dataset improved held-out portal corner F1 from 9.89% to 26.98%. Using the trained fields to choose whole grids lost 110 correct placements and added 150 extras across 56 transfer views. Retain the checkpoint and the dataset for wider-context block-scale and grid fitting. [Experiment and replay](benchmark/reviews/floating-grid-curriculum-probe/README.md)
