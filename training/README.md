@@ -16,6 +16,8 @@ Do not train this project to complete backs, interiors, occluded continuations, 
 
 ## Training data
 
+When existing screenshots underrepresent a failure, [design and generate targeted vanilla captures](TARGETED_CAPTURES.md) with the scripted Minecraft client. Use this workflow for any learned reconstruction handoff.
+
 For surface supervision, retain the full visible footprint and signed face direction, including narrow rims. Report surface coverage separately from the final block score. A rim can be useful evidence in a mask even when the facade-priority placement metric makes its block optional.
 
 Use the whole-structure framing rule for every training task, including texture and block counting. A full screenshot must contain the entire build and the required margin on every edge. A local measurement may sample a surface within an admitted screenshot while retaining its parent view and spatial context.
