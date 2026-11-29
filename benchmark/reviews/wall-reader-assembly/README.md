@@ -57,3 +57,17 @@ Run inference with the training Python from the runbook and OpenCV on `PYTHONPAT
 ```powershell
 & $scorePython -B -m benchmark.wall_reader_origin_replay $data runs/wall-reader-atlas-bypass runs/wall-reader-origin
 ```
+
+## Screenshot-only shared-junction trial
+
+Run the depth-independent perpendicular edge matcher on the **48 frozen development-validation views** and ungated epoch-20 offers before empirical atlas admission. Use the ordinary epoch-20 selected build as the control. The experiment uses the same source-only chart packet, selected local axes, native screenshot, and wall masks. It writes its decisions before scoring. The typed attachment proposal carries chart and anchor IDs, the signed integer shift, projected edge samples, and error in pixels. The gate requires a perpendicular selected wall, corresponding unit-grid edge endpoints within the ordinary 2.5 px cap and relative tolerance, and a source-image edge. At least six of nine samples along the interior segment must be near the Canny edge and both masks, with a minimum projected edge length of seven pixels. A unique proposed origin may append cells only if every proposed cell is unoccupied. A synthetic two-wall control recovered the expected signed offset (+1, 0, 0) and abstained with the supporting image edge removed. [Runner](../../wall_reader_junction_attachment.py) · [Per-view decisions and score receipt](junction-attachment.json)
+
+**Result.** The frozen reader offered 489 unselected donor charts. Of these, 401 had a selected wall anchor available in 40 views. The rule stopped at orientation for 42, found no perpendicular anchor for 138, found no aligned grid edge for 220, and rejected the one alignment that reached the photograph check. It accepted zero. Both arms scored **21.01% / 21.99%** strict / facade placement and **10.19% / 10.68%** strict / facade placement-plus-ID, with **1,941 correct / 11,362 missed / 3,234 extra** positions. The 48 views were previously reviewed validation examples. This rule produced no candidate to take into a fresh-family transfer comparison.
+
+**Why this missed the earlier recoveries.** The six anchored views from the reference-origin replay contained nine independently recoverable cells. Against the reference-verified anchor in each view, six donors share the anchor's signed normal but lie one or two blocks away along that normal. A perpendicular-junction rule has no applicable anchor for those six. A same-plane shortcut would force the wrong depth. On the three perpendicular targets, the visible grid edges did not align within the ordinary tolerance. This audit uses reference-derived offsets for explanation after the source-only run.
+
+**Disposition.** Keep the typed proposal and abstention trace as experiment infrastructure. Retire this match-only shared-edge rule for this cohort and retain the existing production behavior. A source-supported recess or return can potentially establish the signed depth between parallel surfaces. Test that cue on the six offset examples and controls with same-plane, opposite-sign and unsupported offsets before adding a general offset selector. For the three perpendicular cases, test whether current chart corners miss a real photographed junction before changing pixel tolerance. A family-separated transfer comparison requires fresh source packets and frozen epoch-20 offers with compatible inference settings.
+
+```powershell
+& $scorePython -B -m benchmark.wall_reader_junction_attachment $data runs/wall-reader-junction-attachment
+```
