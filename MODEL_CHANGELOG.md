@@ -4,6 +4,8 @@ These entries cover model inputs, rules around model outputs, and evaluation cha
 
 ### November 28, 2026
 
+- **Experiment · one atlas across lighting.** On 294 identical held-out faces per light, screenshot-estimated RGB normalization improved exact IDs from 185 to 219 in morning, 214 to 223 at noon and 209 to 223 in afternoon. It beat three clock-selected sprite color profiles on each light. Source-estimated crops produced five strongly face-backed gains in 24 decoded builds. Keep the canonical atlas and test whole-face support before promoting normalization. [Physical sides, crop trial and decoded packs](benchmark/reviews/floating-atlas-face-exposure/README.md)
+
 - **Shipped a selected-wall orientation fallback.** When the largest measured chart cannot supply a compass reference, an already oriented wall in the exported component supplies it. Three previously unregistered Cloister views gained 339 visibly supported registered positions on the 392-view guard. The world-facing hint is the only change. Block coordinates and IDs remain identical. [Matched unchanged-pack control](benchmark/reviews/floating-selected-wall-orientation/README.md)
 
 - **Shipped projected atlas re-ranking after placement.** The source crop and atlas candidates use the same native screenshot samples. The grayscale and exposure-adjusted scores must agree before changing an existing ID. On 392 views with fixed coordinates, 8,345 exact IDs were gained and 48 were lost. The matched noon material F1 improved from 34.21% / 36.03% to 36.31% / 38.23% strict/facade. [Material benchmark](benchmark/reviews/floating-projected-atlas-materials/README.md)
