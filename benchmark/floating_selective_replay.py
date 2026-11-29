@@ -118,7 +118,8 @@ def refit(case,out,roots,opt):
     save(out/"evidence.json",evidence)
 
 
-def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=False,appearance_join=False):
+def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=False,appearance_join=False,
+                 coplanar_placement=False):
     solver=v1.horizontal.solver
     original_orient=solver.oriented
     original_join=solver.coplanar_joins
@@ -126,7 +127,7 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     def horizontal(charts):
         walls,hint=original_orient(charts)
         all_charts=walls+v1.horizontal.horizontal_charts(walls,planes,rgb.shape[1::-1],rgb)
-        if save_trace or appearance_join:
+        if save_trace or appearance_join or coplanar_placement:
             oriented.extend(all_charts)
         return all_charts,hint
     def coplanar(charts,tolerance):
@@ -140,6 +141,9 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     if appearance_join:
         from benchmark.floating_appearance_join import attach
         appearance_checks = attach(oriented, main, result["joins"], rgb.shape[1::-1], members)
+    if coplanar_placement:
+        from engine.floating_coplanar_placement import attach
+        placement_checks = attach(oriented, main, result["joins"], rgb.shape[1::-1])
     destination.mkdir()
     pack=destination/"reconstruction.zip"
     write_pack(pack,{p:b.removeprefix("minecraft:") for p,b in main["blocks"].items()},JAVA_26_3_FORMAT)
@@ -152,6 +156,8 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
         record.update(selected_origins=main["origins"],conflicts=result["conflicts"])
         if appearance_join:
             record["appearance_checks"] = appearance_checks
+        if coplanar_placement:
+            record["coplanar_placement_checks"] = placement_checks
         save(destination/"oriented-charts.json",dict(charts=oriented))
     save(destination/"assembly.json",record)
     return record

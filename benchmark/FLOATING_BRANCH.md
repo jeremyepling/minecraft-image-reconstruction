@@ -6,16 +6,17 @@ Use the [current Floating pipeline map](FLOATING_PIPELINE.md) for stage order, s
 
 ## Current Front 100 benchmark
 
-The recent methods used the same 100 full-block noon views from `floating-front-100-v1`, with the same source-only model fields and visible references. The cohort covers 72 train, 14 validation and 14 test views. Decorated noon was unmeasured. [Grid promotion evidence](reviews/floating-appearance-grid-promotion/README.md), [anchored placement evidence](reviews/floating-appearance-join/README.md)
+The recent methods used the same 100 full-block noon views from `floating-front-100-v1`, with the same source-only model fields and visible references. The cohort covers 72 train, 14 validation and 14 test views. Decorated noon was unmeasured. [Guarded coplanar placement evidence](reviews/floating-guarded-coplanar-placement/README.md), [grid promotion evidence](reviews/floating-appearance-grid-promotion/README.md), [anchored placement evidence](reviews/floating-appearance-join/README.md)
 
 | Method | Tested / available | Strict / facade placement F1 | Strict / facade position + ID F1 | Strict correct / missed / extra |
 | --- | ---: | ---: | ---: | ---: |
-| Baseline — Appearance Grid with anchored placement | 100 / 100 | 39.70% / 41.82% | 33.11% / 34.88% | 38,950 / 102,622 / 15,692 |
+| Baseline — Appearance Grid with guarded coplanar placement | 100 / 100 | 41.16% / 43.33% | 34.21% / 36.03% | 40,763 / 100,809 / 15,719 |
+| Appearance Grid with anchored placement, `2dfdc52` | 100 / 100 | 39.70% / 41.82% | 33.11% / 34.88% | 38,950 / 102,622 / 15,692 |
 | Appearance Grid, `fcb0526` | 100 / 100 | 38.76% / 40.84% | 32.17% / 33.90% | 37,798 / 103,774 / 15,660 |
 | Previous default — Expanded Split-Border, `b0b6e3b` | 100 / 100 | 23.57% / 24.66% | 4.67% / 4.89% | 25,960 / 115,612 / 52,734 |
 | Archived default — local grid, `4bcc191` | 100 / 100 | 0.26% / 0.28% | 0.17% / 0.18% | 185 / 141,387 / 19 |
 
-Appearance Grid gained 11,838 correct placements, removed 37,074 extras and gained 26,224 exact IDs compared with Expanded Split-Border. Anchored placement added 1,152 correct positions and 32 extras on the same cohort, with zero correct positions lost. The previous Expanded Split-Border promotion reproduced all 1,019 archived positions and material IDs and all 31 joins on six original V1 captures. Its complete benchmark remains available at the measured revision.
+Appearance Grid gained 11,838 correct placements, removed 37,074 extras and gained 26,224 exact IDs compared with Expanded Split-Border. Anchored placement added 1,152 correct positions and 32 extras on the same cohort, with zero correct positions lost. Guarded coplanar placement added 1,813 correct positions and 27 extras to that anchor, with zero correct positions lost. The previous Expanded Split-Border promotion reproduced all 1,019 archived positions and material IDs and all 31 joins on six original V1 captures. Its complete benchmark remains available at the measured revision.
 
 The per-view report, packs and comparisons are under `runs/front100-expanded-split-border-20261128` on this PC. [Repeat the full-block noon replay](FLOATING_SHARED_DATASETS.md#replay-front-100)
 

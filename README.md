@@ -25,7 +25,7 @@ Use `-Case` with exact frame IDs for a focused comparison. The runner saves the 
 
 ## Compare results
 
-On the 100 clean noon views in Floating Front 100, Appearance Grid scored **38.76% strict / 40.84% facade placement F1**, compared with **23.57% / 24.66%** for the previous Expanded Split-Border default. [Front 100 scorecard](benchmark/FLOATING_BRANCH.md#current-front-100-benchmark)
+On the 100 clean noon views in Floating Front 100, Appearance Grid with guarded coplanar placement scored **41.16% strict / 43.33% facade placement F1**. It placed 40,763 correct blocks with 15,719 extras. [Front 100 scorecard](benchmark/FLOATING_BRANCH.md#current-front-100-benchmark)
 
 Use the same screenshots and visible references for the baseline and each candidate. Floating scores a single translation for the entire build, so moving the origin preserves credit while changing the spacing between parts affects the score. Report placement and position-plus-material F1 together with correct, missed and extra blocks. [Baseline and historical comparisons](benchmark/FLOATING_BRANCH.md) · [Round review and promotion](benchmark/ROUND_REVIEW.md)
 
