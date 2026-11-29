@@ -119,7 +119,7 @@ def refit(case,out,roots,opt):
 
 
 def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=False,appearance_join=False,
-                 coplanar_placement=False):
+                 coplanar_placement=False,projected_material=False):
     solver=v1.horizontal.solver
     original_orient=solver.oriented
     original_join=solver.coplanar_joins
@@ -127,7 +127,7 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     def horizontal(charts):
         walls,hint=original_orient(charts)
         all_charts=walls+v1.horizontal.horizontal_charts(walls,planes,rgb.shape[1::-1],rgb)
-        if save_trace or appearance_join or coplanar_placement:
+        if save_trace or appearance_join or coplanar_placement or projected_material:
             oriented.extend(all_charts)
         return all_charts,hint
     def coplanar(charts,tolerance):
@@ -144,6 +144,9 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
     if coplanar_placement:
         from engine.floating_coplanar_placement import attach
         placement_checks = attach(oriented, main, result["joins"], rgb.shape[1::-1])
+    if projected_material:
+        from engine.floating_atlas_material import reassign
+        material_checks = reassign(oriented, main, rgb, planes)
     destination.mkdir()
     pack=destination/"reconstruction.zip"
     write_pack(pack,{p:b.removeprefix("minecraft:") for p,b in main["blocks"].items()},JAVA_26_3_FORMAT)
@@ -158,6 +161,8 @@ def assemble_arm(packet,planes,rgb,members,edge_pixels,destination,*,save_trace=
             record["appearance_checks"] = appearance_checks
         if coplanar_placement:
             record["coplanar_placement_checks"] = placement_checks
+        if projected_material:
+            record["projected_material"] = material_checks
         save(destination/"oriented-charts.json",dict(charts=oriented))
     save(destination/"assembly.json",record)
     return record
