@@ -83,6 +83,22 @@ function Read-ReviewedPilot([string] $ReceiptPath, [string] $PlanSha) {
         $overfit.target_count -gt 32 -or @($overfit.selected_walls).Count -ne $overfit.target_count) {
         throw 'A passing tiny overfit with 16 to 32 selected wall targets is required.'
     }
+    $targets = @($overfit.selected_walls | ForEach-Object { "$($_.id)/$($_.wall)" } | Sort-Object -Unique)
+    $metrics = $overfit.metrics
+    $acceptance = $overfit.acceptance
+    if ($targets.Count -ne $overfit.target_count -or
+        ($overfit.selected_walls | Where-Object { !$_.id -or !$_.wall }) -or
+        $metrics.valid -ne $overfit.target_count -or
+        !$acceptance.exact_dimensions_fraction -or !$acceptance.median_corner_reprojection_px -or
+        !$acceptance.occupancy_precision -or !$acceptance.occupancy_recall -or
+        $null -eq $metrics.reprojection_median_px -or
+        ($metrics.both_exact / $overfit.target_count) -lt $acceptance.exact_dimensions_fraction -or
+        $metrics.reprojection_median_px -gt $acceptance.median_corner_reprojection_px -or
+        $metrics.occupancy_precision -lt $acceptance.occupancy_precision -or
+        $metrics.occupancy_recall -lt $acceptance.occupancy_recall) {
+        throw 'The tiny-overfit metrics must satisfy the recorded acceptance on distinct wall targets.'
+    }
+    $null = Read-VerifiedPath (Split-Path -Parent $files.overfit) 'reader.pt' $overfit.checkpoint_sha256 'tiny-overfit checkpoint'
     $selection = Read-Json $files.validation
     if ($selection.passed -isnot [bool] -or !$selection.passed -or !$selection.selected) {
         throw 'The same-assembler validation selection must pass.'
