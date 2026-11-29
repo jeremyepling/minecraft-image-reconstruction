@@ -10,12 +10,13 @@ from PIL import Image
 from benchmark import relative_face_assembly as solver
 from benchmark.expanded_baseline import digest, read, save
 from benchmark.expanded_scores import load_reference, pooled_typed
-from benchmark.floating_appearance_join import attach
+from benchmark.floating_appearance_join import attach, witnesses
 from benchmark.floating_expanded_run import score_export
 from benchmark.mask_blocks import decoded_pack
 from benchmark.typed_structures import pooled_scores
 from engine.export import JAVA_26_3_FORMAT, write_pack
 from engine.geometry import project
+from engine.surface_model import SETTINGS, intrinsic
 from runtime.mode import image_only
 
 
@@ -61,7 +62,49 @@ def measured_segment(chart, pixels):
     return knots @ axes
 
 
-def fix_corner(main, old, charts, joins, *, minimum, max_overlap):
+def camera_fit(chart, origin, k):
+    """Fit local-world camera coordinates independently from a chart's two unit tangents."""
+    uv = witnesses(chart, np.eye(2))
+    if uv is None:
+        return None
+    center = np.median(uv, axis=0)
+    lifted = np.linalg.solve(k, chart['H'])
+    if (lifted @ [*center, 1.])[2] < 0:
+        lifted *= -1
+    lengths = np.linalg.norm(lifted[:, :2], axis=0)
+    if np.min(lengths) < 1e-8:
+        return None
+    left, _, right = np.linalg.svd(lifted[:, :2] / lengths, full_matrices=False)
+    tangents = left @ right
+    basis = np.stack([solver.axis_vector(axis) for axis in chart['axes']])
+    rotation = np.column_stack((tangents, np.cross(*tangents.T))) @ np.vstack((basis, np.cross(*basis)))
+    center_world = origin + center @ basis
+    translations = (lifted @ [*center, 1.])[None, :] / lengths[:, None] - center_world @ rotation.T
+    world = uv @ basis + origin
+    raw = uv @ lifted[:, :2].T + lifted[:, 2]
+    return rotation, translations, world, raw[None, :, :] / lengths[:, None, None]
+
+
+def camera_agreement(a, oa, b, ob, size):
+    """Check both measured walls behind the corner across their visible faces."""
+    fov = SETTINGS['assumed_vertical_fov_degrees']
+    k = intrinsic(size, size[1] / (2 * np.tan(np.deg2rad(fov / 2))))
+    anchor, donor = camera_fit(a, np.asarray(oa), k), camera_fit(b, np.asarray(ob), k)
+    if anchor is None or donor is None:
+        return dict(reason='insufficient unit-size witnesses')
+    ra, ta, wa, aa = anchor
+    rb, tb, wb, bb = donor
+    angle = np.rad2deg(np.arccos(np.clip((np.trace(ra.T @ rb)-1.)/2., -1., 1.)))
+    ahead = wb @ ra.T + ta[:, None, :]
+    back = wa @ rb.T + tb[:, None, :]
+    outer_error = max(np.quantile(np.linalg.norm(ahead[:, None] - bb[None, :], axis=-1), .9),
+                      np.quantile(np.linalg.norm(back[:, None] - aa[None, :], axis=-1), .9))
+    return dict(reason='compatible' if angle <= 6 and outer_error <= .75 else 'chart cameras disagree',
+                rotation_degrees=float(angle), p90_endpoint_difference_blocks=float(outer_error),
+                anchor_witnesses=len(wa), donor_witnesses=len(wb))
+
+
+def fix_corner(main, old, charts, joins, *, minimum, max_overlap, camera_size=None):
     """Append one unambiguous disconnected component while holding the anchor fixed."""
     ids = [c['id'] for c in charts]
     groups, _, _ = solver.solve_origins(len(charts), joins)
@@ -119,17 +162,26 @@ def fix_corner(main, old, charts, joins, *, minimum, max_overlap):
     if not cells or len(overlap) > max_overlap * len(cells) or len(overlap) == len(cells):
         return dict(offers=1, accepted=False, reason='empty or occupied coordinates',
                     occupied=len(overlap), offered_cells=len(cells))
+    pairs = sorted({(a, b) for a, b, _ in witnesses})
+    agreement = []
+    if camera_size is not None:
+        for a, b in pairs:
+            proof = camera_agreement(charts[ids.index(a)], anchor[a],
+                                     charts[ids.index(b)], new_origins[b], camera_size)
+            agreement.append(dict(anchor=a, donor=b, **proof))
+        if any(proof['reason'] != 'compatible' for proof in agreement):
+            return dict(offers=1, accepted=False, reason='incompatible camera fits',
+                        occupied=len(overlap), offered_cells=len(cells), camera=agreement)
     for point in overlap:
         del cells[point]
     main['origins'].update(new_origins)
     main['blocks'].update({p: c['block_id'] for p, c in cells.items()})
     main['assigned'].update(p for p, c in cells.items() if not c.get('fallback'))
-    pairs = sorted({(a, b) for a, b, _ in witnesses})
     return dict(offers=1, accepted=True, cells=len(cells), occupied=len(overlap), donor_origins=new_origins,
-                anchor_pairs=pairs, witnesses=len(witnesses))
+                anchor_pairs=pairs, witnesses=len(witnesses), camera=agreement)
 
 
-def run_case(entry, bank, earlier, current, out, minimum, max_overlap):
+def run_case(entry, bank, earlier, current, out, minimum, max_overlap, validate_camera):
     name = entry['id']
     source = Path(entry['variants']['original']['image'])
     if digest(source) != entry['rgb_sha256']:
@@ -158,7 +210,8 @@ def run_case(entry, bank, earlier, current, out, minimum, max_overlap):
         if checks != current['checks']:
             raise ValueError(f'Current anchor replay differs: {name}')
         before = dict(main['blocks'])
-        result = fix_corner(main, old, charts, joins, minimum=minimum, max_overlap=max_overlap)
+        result = fix_corner(main, old, charts, joins, minimum=minimum, max_overlap=max_overlap,
+                            camera_size=image.size if validate_camera else None)
     base = dict(assembly, size=len(before), assigned=sorted(
         p for p in main['assigned'] if p in before))
     reference = load_reference(entry)
@@ -224,16 +277,19 @@ def main():
     parser.add_argument('phase', choices=('development', 'transfer', 'repeated-views'))
     parser.add_argument('--minimum', type=int, default=2)
     parser.add_argument('--max-overlap', type=float, default=0.)
+    parser.add_argument('--validate-camera', action='store_true')
     args = parser.parse_args()
     rows = []
     for entry, bank, earlier, current in choose_jobs(args.runs, args.phase):
-        row = run_case(entry, bank, earlier, current, args.out / entry['id'], args.minimum, args.max_overlap)
+        row = run_case(entry, bank, earlier, current, args.out / entry['id'], args.minimum, args.max_overlap,
+                       args.validate_camera)
         rows.append(row)
         print(entry['id'], row['corner'], row['gained'], row['lost'], row['extra_added'], flush=True)
     scores = {arm: dict(placement=pooled_scores([row[arm]['geometry'] for row in rows]),
                         material=pooled_typed([row[arm]['scores'] for row in rows]))
               for arm in ('baseline', 'candidate')}
-    save(args.out / 'comparison.json', dict(revision=BASELINE, phase=args.phase, scores=scores, rows=rows))
+    save(args.out / 'comparison.json', dict(revision=BASELINE, phase=args.phase, scores=scores, rows=rows,
+                                            validate_camera=args.validate_camera))
 
 
 if __name__ == '__main__':

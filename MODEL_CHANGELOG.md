@@ -4,6 +4,8 @@ These entries cover model inputs, rules around model outputs, and evaluation cha
 
 ### November 28, 2026
 
+- **Measured projected atlas re-ranking on fixed placements.** The native screenshot sampling and paired exposure rule gained 8,297 net exact IDs on the 392-view guarded placement replay. A bilateral camera check for old corner transport rejected both the supported and unsupported Cloister offers because their grids supplied too few unit witnesses. [Full comparison](benchmark/reviews/floating-atlas-and-corner-checks/README.md)
+
 - **Experiment · independent depth and corner placement, with separate atlas and grid checks.** Retain guarded distance placement as a challenger after +485 correct / +19 extras on 18 transfer views. Keep boundary and atlas ruler changes and corner transport experimental. On Front 100 noon, a quarter-cell shift reduced correct top-ranked IDs on the same known wall crops from 74.98% to 26.66%. Depth Anything 3 improved local ordering from 136 to 150 correct pairs of 153. Recheck close wall offsets and test separate direction, pitch and phase interventions before any integration. [Round and replay](benchmark/reviews/floating-boundary-depth-round/README.md)
 
 - **Shipped anchored placement for isolated coplanar appearance grids.** The selected component stays fixed while the assembler tests an isolated grid against both photographed rulers, measured depth agreement and occupied coordinates. Across 392 paired views it gained 2,008 correct placements with 32 new extras and zero correct placements lost. [Paired replay](benchmark/reviews/floating-appearance-join/README.md)
