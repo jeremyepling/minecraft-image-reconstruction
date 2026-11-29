@@ -1,0 +1,402 @@
+{
+  "archived_v1": {
+    "revision": "01d51c0",
+    "splits": {
+      "regression": 48,
+      "train": 72
+    },
+    "sources": {
+      "floating-perfect-stage-inputs-01/wall-grid-conditions.json.gz": "67f729c5309b277e9b99598d8ffbc9a81c7541c449c79a8d1185da4de5067590",
+      "floating-perfect-stage-01/controls.json.gz": "bde01255ab1581fb24865640acf44fee0410085ca8c0c3c741e6cde7014fc5e4"
+    },
+    "paired_exact_wall_chart_turnover": {
+      "gained": 11962,
+      "lost": 1049,
+      "exact_gained": 11226,
+      "exact_lost": 567,
+      "rows_resolved_on_both_arms": 114,
+      "heading_interventions": 4,
+      "rows_unresolved_on_either_arm": 6
+    },
+    "arms": {
+      "ordinary": {
+        "geometry_strict": {
+          "correct": 7835,
+          "missed": 20729,
+          "extras": 5752,
+          "f1_percent": 37.175868
+        },
+        "geometry_facade": {
+          "correct": 7361,
+          "missed": 17193,
+          "extras": 5752,
+          "f1_percent": 39.08461
+        },
+        "material_strict": {
+          "correct": 3308,
+          "missed": 25256,
+          "extras": 10279,
+          "f1_percent": 15.69595
+        },
+        "material_facade": {
+          "correct": 3242,
+          "missed": 21312,
+          "extras": 9871,
+          "f1_percent": 17.214007
+        },
+        "exact_id_at_correct_position_percent": 42.220804,
+        "wrong_id_at_correct_position": 4527
+      },
+      "exact_ids_at_ordinary_positions": {
+        "geometry_strict": {
+          "correct": 7835,
+          "missed": 20729,
+          "extras": 5752,
+          "f1_percent": 37.175868
+        },
+        "geometry_facade": {
+          "correct": 7361,
+          "missed": 17193,
+          "extras": 5752,
+          "f1_percent": 39.08461
+        },
+        "material_strict": {
+          "correct": 7835,
+          "missed": 20729,
+          "extras": 5752,
+          "f1_percent": 37.175868
+        },
+        "material_facade": {
+          "correct": 7361,
+          "missed": 17193,
+          "extras": 5752,
+          "f1_percent": 39.08461
+        },
+        "exact_id_at_correct_position_percent": 100.0,
+        "wrong_id_at_correct_position": 0
+      },
+      "relaxed_heading_if_unresolved": {
+        "geometry_strict": {
+          "correct": 8128,
+          "missed": 20436,
+          "extras": 5459,
+          "f1_percent": 38.566108
+        },
+        "geometry_facade": {
+          "correct": 7654,
+          "missed": 16900,
+          "extras": 5459,
+          "f1_percent": 40.640348
+        },
+        "material_strict": {
+          "correct": 3510,
+          "missed": 25054,
+          "extras": 10077,
+          "f1_percent": 16.654409
+        },
+        "material_facade": {
+          "correct": 3444,
+          "missed": 21110,
+          "extras": 9669,
+          "f1_percent": 18.286564
+        },
+        "exact_id_at_correct_position_percent": 43.184055,
+        "wrong_id_at_correct_position": 4618
+      },
+      "exact_wall_charts": {
+        "geometry_strict": {
+          "correct": 19406,
+          "missed": 9158,
+          "extras": 376,
+          "f1_percent": 80.279651
+        },
+        "geometry_facade": {
+          "correct": 17958,
+          "missed": 6596,
+          "extras": 376,
+          "f1_percent": 83.743705
+        },
+        "material_strict": {
+          "correct": 14565,
+          "missed": 13999,
+          "extras": 5217,
+          "f1_percent": 60.253175
+        },
+        "material_facade": {
+          "correct": 14438,
+          "missed": 10116,
+          "extras": 3896,
+          "f1_percent": 67.328857
+        },
+        "exact_id_at_correct_position_percent": 75.054107,
+        "wrong_id_at_correct_position": 4841
+      },
+      "exact_ids_at_exact_wall_chart_positions": {
+        "geometry_strict": {
+          "correct": 19406,
+          "missed": 9158,
+          "extras": 376,
+          "f1_percent": 80.279651
+        },
+        "geometry_facade": {
+          "correct": 17958,
+          "missed": 6596,
+          "extras": 376,
+          "f1_percent": 83.743705
+        },
+        "material_strict": {
+          "correct": 19406,
+          "missed": 9158,
+          "extras": 376,
+          "f1_percent": 80.279651
+        },
+        "material_facade": {
+          "correct": 17958,
+          "missed": 6596,
+          "extras": 376,
+          "f1_percent": 83.743705
+        },
+        "exact_id_at_correct_position_percent": 100.0,
+        "wrong_id_at_correct_position": 0
+      }
+    }
+  },
+  "learned_development": {
+    "training_revision": "40630cc569be0ea27eee036af5d3ffd037bea9b5",
+    "source": "training/visible-block-v1-evidence/development-prefix-comparison.json",
+    "sha256": "56039c7afcffdd442d32bb27c754690193e3cbe55970b697767812be861e477a",
+    "baseline_revision": "58bab0de15501dca5bf8eec0593650d401143590",
+    "frames": 16,
+    "face_iou_threshold": 0.8,
+    "arms": {
+      "appearance_grid": {
+        "eligible_walls": 202,
+        "proposed_walls": 0,
+        "candidate_stages": {
+          "sampled": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "offered": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "retained": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "exported": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          }
+        },
+        "geometry": {
+          "strict": {
+            "correct": 695,
+            "missed": 4022,
+            "extras": 3062,
+            "f1": 0.16403115411848004
+          },
+          "facade": {
+            "correct": 693,
+            "missed": 3845,
+            "extras": 3062,
+            "f1": 0.16712890389485108
+          }
+        },
+        "material": {
+          "correct": 265,
+          "positions": 695,
+          "accuracy": 0.381294964028777
+        },
+        "typed": {
+          "strict": {
+            "correct": 265,
+            "missed": 4452,
+            "extras": 3492,
+            "f1": 0.06254425300920463
+          },
+          "facade": {
+            "correct": 264,
+            "missed": 4274,
+            "extras": 3491,
+            "f1": 0.06366815386470517
+          }
+        },
+        "partial_blocks": {
+          "target": 432,
+          "correct": 61,
+          "missed": 371,
+          "exact_id": 0,
+          "facade_target": 432,
+          "facade_correct": 61,
+          "facade_exact_id": 0
+        }
+      },
+      "source_ruler": {
+        "eligible_walls": 202,
+        "proposed_walls": 3,
+        "candidate_stages": {
+          "sampled": {
+            "cells": 89,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "offered": {
+            "cells": 89,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "retained": {
+            "cells": 58,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "exported": {
+            "cells": 33,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          }
+        },
+        "geometry": {
+          "strict": {
+            "correct": 717,
+            "missed": 4000,
+            "extras": 3073,
+            "f1": 0.1685670624191842
+          },
+          "facade": {
+            "correct": 715,
+            "missed": 3823,
+            "extras": 3073,
+            "f1": 0.1717511410040836
+          }
+        },
+        "material": {
+          "correct": 265,
+          "positions": 717,
+          "accuracy": 0.3695955369595537
+        },
+        "typed": {
+          "strict": {
+            "correct": 265,
+            "missed": 4452,
+            "extras": 3525,
+            "f1": 0.06230163394851299
+          },
+          "facade": {
+            "correct": 264,
+            "missed": 4274,
+            "extras": 3524,
+            "f1": 0.0634158059092001
+          }
+        },
+        "partial_blocks": {
+          "target": 432,
+          "correct": 61,
+          "missed": 371,
+          "exact_id": 0,
+          "facade_target": 432,
+          "facade_correct": 61,
+          "facade_exact_id": 0
+        }
+      },
+      "learned": {
+        "eligible_walls": 202,
+        "proposed_walls": 0,
+        "candidate_stages": {
+          "sampled": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "offered": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "retained": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          },
+          "exported": {
+            "cells": 0,
+            "matched": {
+              "full_cube": 0,
+              "decorative": 0
+            }
+          }
+        },
+        "geometry": {
+          "strict": {
+            "correct": 695,
+            "missed": 4022,
+            "extras": 3062,
+            "f1": 0.16403115411848004
+          },
+          "facade": {
+            "correct": 693,
+            "missed": 3845,
+            "extras": 3062,
+            "f1": 0.16712890389485108
+          }
+        },
+        "material": {
+          "correct": 265,
+          "positions": 695,
+          "accuracy": 0.381294964028777
+        },
+        "typed": {
+          "strict": {
+            "correct": 265,
+            "missed": 4452,
+            "extras": 3492,
+            "f1": 0.06254425300920463
+          },
+          "facade": {
+            "correct": 264,
+            "missed": 4274,
+            "extras": 3491,
+            "f1": 0.06366815386470517
+          }
+        },
+        "partial_blocks": {
+          "target": 432,
+          "correct": 61,
+          "missed": 371,
+          "exact_id": 0,
+          "facade_target": 432,
+          "facade_correct": 61,
+          "facade_exact_id": 0
+        }
+      }
+    }
+  }
+}

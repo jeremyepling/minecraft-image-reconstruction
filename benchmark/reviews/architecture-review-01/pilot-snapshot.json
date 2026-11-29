@@ -1,0 +1,215 @@
+{
+  "scope": "Development-only aggregate from a fixed read of local pilot evidence. No source images, weights, test examples or training inputs.",
+  "branch_base": "40630cc569be0ea27eee036af5d3ffd037bea9b5",
+  "evidence_dir": "training/visible-block-v1-evidence",
+  "sha256": {
+    "pilot-fit.json": "c893f621cc77e841b2fcf4e3a7901f5802cceb2f6d5c9b4c0405340a6488ed8c",
+    "pilot-packed-audit.json": "34a4d08e0cb98781d2d5ce434f6323c15b8bf36b88d3aefc2b3094323fbd3d1f",
+    "pilot-overfit.json": "ca0cf0c7e281a835f94a3d73ec45a3e1a4da01b38ae8ff0dbcf8bb9da0d90c62",
+    "pilot-selection.json": "251d631fd5aa7766a75ee47bce0e0b49eedfb24416415ebecdf0a4a7abadbc8d",
+    "pilot-predictor-input-audit.json": "ac05ee9cd805a48203e315d13dd906fc830c84e331e0461d8fdf8addbc57d60e",
+    "VALIDATION_PILOT.md": "7297f6ce17fef44391b98aeb41421e3d5c60b5f0aeb88245e9005e2bbd925126"
+  },
+  "source_sha256": {
+    "visible_block_reader_pilot.py": "af91441ccc42b200681b78425417bbf6895ef58845c7323c735739c910d9651a",
+    "visible_block_reader_pilot_data.py": "398df79e92a2748ca98467733fa6b253704ad0a48034f2a3506b96e3f7902848",
+    "visible_block_pilot_features.py": "fff07224be306bffc986db89d8c0c5141cd98465da68e5e211fafd70806522ae",
+    "visible_block_reader.py": "6cab23a68308dfffdd76761e9b6eac0119c908aaa452c1de5ff1dcbdb6650c05",
+    "visible_block_reader_data.py": "386340d5f6aa267909b82417e1ac74121d279cc6dc8ce4341c9e7c25a474e263"
+  },
+  "packed": {
+    "passed": true,
+    "index_sha256": "321b32285a62b53e31f4a49a6e75d526325b847f6189f36c3fee704d78b66434",
+    "fixture_sha256": [
+      "6885978bafe077ae549ba54959ba3827a0f4174553984fc13ac0fecea2d3e372",
+      "c72c4e3d3f0e30135cdae968ba5eb2392fd934024b0d1c50a566aa87148af304"
+    ],
+    "frames": {
+      "train": 144,
+      "validation": 48
+    },
+    "families": 40,
+    "source_and_supervision_receipts": 192,
+    "sample_hashes": 3166,
+    "categories": {
+      "neither": 2021,
+      "both": 1052,
+      "one": 93
+    },
+    "target_raster_pixels": {
+      "unknown": 6820770,
+      "known": 6147166
+    }
+  },
+  "epoch": 25,
+  "validation_groups": {
+    "neither": {
+      "masks": 724,
+      "valid": 392,
+      "both_exact": 52,
+      "pair_top5": 180,
+      "reprojection_median_px": 17.977252960205078,
+      "exact_grid_cell_precision": 0.9388724035608309,
+      "exact_grid_cell_recall": 0.8953027730616865,
+      "confidence_reliability": [
+        {
+          "interval": [
+            0,
+            0.1
+          ],
+          "masks": 159,
+          "mean_confidence": 0.06397734164793349,
+          "observed_quality_fraction": 0
+        },
+        {
+          "interval": [
+            0.1,
+            0.25
+          ],
+          "masks": 256,
+          "mean_confidence": 0.165094324038364,
+          "observed_quality_fraction": 0.03125
+        },
+        {
+          "interval": [
+            0.25,
+            0.5
+          ],
+          "masks": 224,
+          "mean_confidence": 0.35230391712061,
+          "observed_quality_fraction": 0.15178571428571427
+        },
+        {
+          "interval": [
+            0.5,
+            0.75
+          ],
+          "masks": 79,
+          "mean_confidence": 0.6083936472482319,
+          "observed_quality_fraction": 0.3291139240506329
+        },
+        {
+          "interval": [
+            0.75,
+            1
+          ],
+          "masks": 6,
+          "mean_confidence": 0.8201518456141154,
+          "observed_quality_fraction": 0.5
+        }
+      ]
+    },
+    "one": {
+      "masks": 24,
+      "valid": 16,
+      "both_exact": 2,
+      "pair_top5": 8,
+      "reprojection_median_px": 16.05791664123535,
+      "exact_grid_cell_precision": 0.9620253164556962,
+      "exact_grid_cell_recall": 0.9382716049382716,
+      "confidence_reliability": [
+        {
+          "interval": [
+            0,
+            0.1
+          ],
+          "masks": 6,
+          "mean_confidence": 0.061710216725866,
+          "observed_quality_fraction": 0
+        },
+        {
+          "interval": [
+            0.1,
+            0.25
+          ],
+          "masks": 5,
+          "mean_confidence": 0.2053364634513855,
+          "observed_quality_fraction": 0
+        },
+        {
+          "interval": [
+            0.25,
+            0.5
+          ],
+          "masks": 8,
+          "mean_confidence": 0.37785226479172707,
+          "observed_quality_fraction": 0.125
+        },
+        {
+          "interval": [
+            0.5,
+            0.75
+          ],
+          "masks": 4,
+          "mean_confidence": 0.6103778332471848,
+          "observed_quality_fraction": 0.5
+        },
+        {
+          "interval": [
+            0.75,
+            1
+          ],
+          "masks": 1,
+          "mean_confidence": 0.7694877982139587,
+          "observed_quality_fraction": 1
+        }
+      ]
+    },
+    "both": {
+      "masks": 253,
+      "valid": 211,
+      "both_exact": 28,
+      "pair_top5": 81,
+      "reprojection_median_px": 25.970657348632812,
+      "exact_grid_cell_precision": 0.8851519681116093,
+      "exact_grid_cell_recall": 0.9401958189997354,
+      "confidence_reliability": [
+        {
+          "interval": [
+            0,
+            0.1
+          ],
+          "masks": 92,
+          "mean_confidence": 0.05580584148107016,
+          "observed_quality_fraction": 0.021739130434782608
+        },
+        {
+          "interval": [
+            0.1,
+            0.25
+          ],
+          "masks": 87,
+          "mean_confidence": 0.16734494988260598,
+          "observed_quality_fraction": 0.1724137931034483
+        },
+        {
+          "interval": [
+            0.25,
+            0.5
+          ],
+          "masks": 55,
+          "mean_confidence": 0.37711418271064756,
+          "observed_quality_fraction": 0.41818181818181815
+        },
+        {
+          "interval": [
+            0.5,
+            0.75
+          ],
+          "masks": 14,
+          "mean_confidence": 0.5846507038388934,
+          "observed_quality_fraction": 0.5
+        },
+        {
+          "interval": [
+            0.75,
+            1
+          ],
+          "masks": 5,
+          "mean_confidence": 0.7925548076629638,
+          "observed_quality_fraction": 0.6
+        }
+      ]
+    }
+  }
+}
