@@ -13,7 +13,13 @@ In **Image review**, use **Next mask** or the mask picker and **Evidence layer**
 
 ## Review one run
 
-Use `floating-single-run-review` with `floating_single_run_reviewer` (Sol high) for a new screenshot or an existing output the user wants to inspect. Run the requested version and settings once, or verify the saved receipts. Return the source hash, revision, native masks, attempted grids, selected assembly and decoded pack as relevant to the question. For a requested hosted review, run the packaging command below on the verified evidence, deploy the protected preview when authorized, and verify both routes. The single-run reviewer returns the first failure trace.
+Use `floating-single-run-review` for a new screenshot or an existing output. The coordinator can answer factual questions directly from the script. Use `floating_single_run_reviewer` (Sol high) for visual inspection. Run the requested version and settings once, or verify the saved receipts. Return the source hash, revision, native masks, attempted grids, selected assembly and decoded pack as relevant to the question. For a requested hosted review, run the packaging command below on the verified evidence, deploy the protected preview when authorized, and verify both routes. The single-run reviewer runs the Python summary first. It supplies counts, chart IDs and recorded decisions for both new builds and saved runs.
+
+```powershell
+python -m benchmark.build_floating_single_review --source $image --baseline $build --revision $revision --summary-only
+```
+
+Use the original screenshot and build folder. Add `--candidate` only for a requested comparison. Quote the named counts, chart IDs, guard receipts and per-run score status. An archived score identifies a previously scored export. A missing guard section means that run did not record the check. An empty section means it recorded zero checks. An unselected chart alone cannot establish an error. For a causal question the receipts cannot settle, give `floating_failure_analyst` (Astra high) the specific question, source hash, build path and relevant chart or guard record. Return routine factual reviews directly.
 
 Use the same evidence pipeline as the scored review. Reuse `benchmark.mobile_surface_evidence` for native outlines and chart coordinates, and `benchmark.mask_blocks.decoded_pack` for export readback. For a source-only image, the Scores page shows observed stage counts and decoded exports. Show accuracy as unmeasured and omit the gold reference layer. A fixture comparison can use the ordinary paired publisher below.
 
