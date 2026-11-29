@@ -1,5 +1,7 @@
 # Visible-block training v1
 
+Unrenderer Dataset Creation now owns the V1 recipes, native capture, visible labels and dataset audit. Use its standalone setup and replay commands for new dataset creation work. The capture commands below document the original run and its saved evidence. [Unrenderer Dataset Creation](https://github.com/jeremyepling/unrenderer-dataset-creation)
+
 This local experiment captures vanilla Minecraft Java 26.3 buildings and trains a wall grid reader. The reader experiment addresses walls for which Appearance Grid measured neither axis. It recovers grids and visible cells from a single photograph. It leaves the incumbent build available. Read the [visible-only product intent](../PRODUCT_INTENT.md) and the [capture guide](TARGETED_CAPTURES.md).
 
 The capture follows the native grid curriculum at `experiment/floating-grid-capture-curriculum` (`92b3201`). It uses the vanilla block-state and model resolver exercised by `experiment/floating-state-aware-atlas` (`60a38d7`) and extends first-hit ownership through binary-alpha cutouts. The reader takes its separate context and native samples from the earlier wide reader (`ebae3cf`). Its target is a whole-wall projective grid.
