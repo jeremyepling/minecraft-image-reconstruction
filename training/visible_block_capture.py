@@ -369,6 +369,7 @@ def execute(args):
         return 0
     require_game_runtime("capture")
     from training.visible_block_lighting_continuation import ALLOWED, ARCHIVE, fresh_plan, verified_plan
+    from training.visible_block_dusk_replacement import ARCHIVE as DUSK_ARCHIVE
 
     root.mkdir(parents=True, exist_ok=True)
     with writer_lock(root):
@@ -376,6 +377,8 @@ def execute(args):
         prior_plan = read(plan_path) if plan_path.is_file() else None
         if args.action == "resume" and not prior_plan:
             raise FileNotFoundError(f"No capture plan in {root}")
+        if prior_plan and "dusk_replacement" not in prior_plan and (root/DUSK_ARCHIVE).exists():
+            raise ValueError("Finish the prepared dusk replacement before resuming capture")
         if prior_plan:
             suite = prior_plan["suite"]
         args.jar = (args.jar or discover(VERSION)).resolve()
@@ -403,6 +406,10 @@ def execute(args):
         progress.publish(force=True)
         jobs = [(number, batch) for number, batch in enumerate(plan["batches"], 1)
                 if any(view["id"] not in complete for view in batch)]
+        if "dusk_replacement" in plan:
+            replacements = set(read(root/DUSK_ARCHIVE/"id-mapping.json").values())
+            jobs.sort(key=lambda item: not any(
+                view["id"] not in complete and view["id"] not in replacements for view in item[1]))
         if any(
             view["lighting"] not in ALLOWED for _,batch in jobs for view in batch if view["id"] not in complete
         ):

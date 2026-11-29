@@ -1,5 +1,7 @@
 # Larger whole-wall reader pilot
 
+This pilot used the original lighting schedule. The 576 training images included 95 morning, 287 noon, 100 afternoon and 94 dusk. The shared validation set included 5 morning, 31 noon, 4 afternoon and 8 dusk. The checkpoint and scores below describe that historical comparison. Use a fresh selection and freshly prepared screenshot inputs when training or evaluating on the replacement daytime dataset.
+
 The reader trained on 576 Minecraft screenshots and was evaluated on the same 48 validation screenshots as the 144-image pilot. This experiment increased both the number of layouts and the share of decorated scenes. The model architecture, fresh initialization seed, loss functions, sampling weights, training schedule and total optimizer updates stayed fixed. The validation images came from eight separate construction families. [Matched training settings](larger-pilot-settings.json)
 
 ## What changed in the training data

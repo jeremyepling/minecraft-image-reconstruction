@@ -56,13 +56,22 @@ On this PC six private clients captured 990 planned frames in 369 seconds while 
 
 ### Morning and afternoon captures
 
-New captures use morning (400 ticks) and afternoon (11,400 ticks). The original schedule took two pictures at each camera pose, one at noon and one at morning, afternoon or dusk. At the switch, the dataset contained 23,547 pictures, including 3,936 at dusk. The remaining 4,101 scheduled pictures use morning (2,051) and afternoon (2,050). All 48 families retain their splits. [Counts and plan hashes](visible-block-v1-evidence/lighting-cutover-counts.json) · [Ten native dusk examples](visible-block-v1-evidence/Dusk-training-screenshots.png)
+New captures use morning (400 ticks) and afternoon (11,400 ticks). The original schedule took two pictures at each camera pose, one at noon and one at morning, afternoon or dusk. When capture first switched to morning and afternoon, the dataset contained 23,547 pictures, including 3,936 at dusk. The remaining 4,101 scheduled pictures used morning (2,051) and afternoon (2,050). The subsequent dusk replacement schedules an afternoon capture of each of those 3,936 views. All 48 families retain their splits. [Counts at the first switch](visible-block-v1-evidence/lighting-cutover-counts.json) · [Historical dusk review image](visible-block-v1-evidence/Dusk-training-screenshots.png)
 
-Resume the canonical capture from `full/plan.json`. The directory `full/lighting-continuation-v1` retains both schedules, the old-to-new frame IDs and the receipt hashes of the 23,547 existing images. The saved larger-pilot training selection reproduces from the archived plan with the same 576-image manifest hash. For comparisons between geometry variants, 6,906 of 6,912 layout/palette/angle combinations have both times in common. For the six listed in the counts file, compare at their one shared time.
+Resume the canonical capture from `full/plan.json`. The directory `full/lighting-continuation-v1` records the first switch. The directory `full/lighting-dusk-replacement-v2` records the second change, including the mapping from each old dusk ID to its afternoon replacement. For comparisons between geometry variants, 6,906 of 6,912 layout/palette/angle combinations have both times in common. For the six listed in the first-switch counts file, compare at their one shared time.
 
-The train and validation splits were fully captured before the switch. Train has 9,216 noon images and 3,072 each at morning, afternoon and dusk. Validation has 2,304 noon images and 768 at each other time. The switch affects the lighting mix in the sealed split. When evaluating frozen weights, report performance by time of day as well as overall.
+The daytime plan includes 11,774 previously captured noon images, 5,978 morning images and 9,896 afternoon images. The mix varies by split. When evaluating frozen weights, report performance by time of day as well as overall.
 
-Every existing dusk frame can be rendered at afternoon with the same build, palette, camera and family split. The optional replacement list is `lighting-policy-change/existing-dusk-to-afternoon.csv` in the local dataset library.
+The original 144-image and 576-image pilots include dusk observations. Their saved metrics describe the historical images. Freeze future cohorts from the daytime manifest into a new output directory. Rebuild source packets for every new afternoon image. Existing packets for unchanged daytime frames can be reused after checking their RGB hashes.
+
+The full capture has three completion checks: every scheduled frame passes the native integrity audit, all 3,936 replacements reproduce the camera and visible geometry with an actual afternoon exposure, and the active dataset and its raw attempt folders contain zero dusk screenshots. These are the local verification commands for the canonical v1 dataset after the capture runner exits.
+
+```powershell
+$audit = "$data/full-dusk-replacement-integrity"
+& $python -m training.visible_block_audit_stream "$data/full" $audit --workers 4 --follow
+& $python -m training.visible_block_dusk_replacement cleanup "$data/full" --audit "$audit/final.json"
+& $python -m training.visible_block_retired_attempts "$data/full" --apply
+```
 
 Use `audit --allow-partial` to inspect an incomplete capture. The independent recipe audit checks expected counts and normalizes geometry under translation, rotations and reflections to catch relatives across splits before rendering.
 

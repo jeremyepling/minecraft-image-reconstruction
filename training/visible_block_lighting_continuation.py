@@ -65,6 +65,10 @@ def derive(base, pinned, original_sha, pins_sha):
 
 
 def verified_plan(root, effective, expected_original=None):
+    if "dusk_replacement" in effective:
+        from training.visible_block_dusk_replacement import verify_plan
+
+        return verify_plan(root,effective,expected_original)
     state = effective["lighting_continuation"]
     archive = root / ARCHIVE
     original, pins = archive / "plan-original.json", archive / "admitted-receipts.json"

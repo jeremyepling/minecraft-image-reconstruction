@@ -286,6 +286,8 @@ def main():
     a=p.parse_args()
     data=a.data
     out=data/"pilot-larger-v1"
+    if a.mode in {"freeze","source","prepare","fit"} and (data/"full/lighting-dusk-replacement-v2/prepared.json").is_file():
+        raise ValueError("The historical larger pilot included dusk images. Freeze a new development cohort from the current capture plan in a separate output directory for daytime training.")
     if a.mode=="freeze":
         freeze(data)
     elif a.mode=="source":
