@@ -26,6 +26,8 @@ Represent visible occupied cells, observed free space and unknown space separate
 
 Use known world labels as ground truth when available. Other models can provide image-derived features or candidate predictions; agreement alone is not proof of correctness. Human review should verify capture alignment and selected failures rather than approve every automatically labeled block.
 
+The [native grid curriculum](GRID_CURRICULUM.md) supplies whole-structure calibration scenes for unit pitch, common four-face vertices, material repeats and depth junctions. It includes a six-family pilot and a design that crosses geometry, palette, oblique camera and lighting.
+
 ## Proposed first comparison
 
 1. Audit aligned labels on a small collection of full-cube structures with openings, overhangs and varied dimensions.
