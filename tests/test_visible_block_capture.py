@@ -8,22 +8,22 @@ from unittest.mock import Mock, patch
 
 from engine.atlas import digest
 from training.front_labels import FILES
-from training.visible_block_capture import CaptureProgress, recover, run_batches
+from training.visible_block_capture import CaptureProgress, main, recover, run_batches
 from training.visible_block_native import PROFILE, retry_file_access, verify_effective_scene, write
 
 
 class VisibleBlockCaptureTest(unittest.TestCase):
-    def test_worker_batches_share_one_aggregate_report(self):
+    def test_six_resume_workers_share_one_aggregate_report(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            batches = [[dict(id="left", split="train")], [dict(id="right", split="validation")]]
-            plan = dict(suite="smoke", batches=batches, layout_count=2, frame_count=2)
+            batches = [[dict(id=str(i), split=("train", "validation")[i % 2])] for i in range(6)]
+            plan = dict(suite="smoke", batches=batches, layout_count=6, frame_count=6)
             write(root / "plan.json", plan)
             progress = CaptureProgress(root, plan, set(), {})
-            barrier = Barrier(2, timeout=3)
+            barrier = Barrier(6, timeout=10)
 
             def run(_root, number, batch, _layouts, shared, _plan, _args):
-                barrier.wait()  # Both independent batches must run under the one coordinator.
+                barrier.wait()  # All independent batches share one coordinator.
                 with shared.lock:
                     shared.complete.add(batch[0]["id"])
                     shared.active.add(str(number))
@@ -32,12 +32,18 @@ class VisibleBlockCaptureTest(unittest.TestCase):
                     shared.active.remove(str(number))
                 return False
 
-            with patch("training.visible_block_capture.run_batch", side_effect=run) as start:
-                run_batches(root, list(enumerate(batches, 1)), {}, progress, plan,
-                            SimpleNamespace(workers=2, max_attempts=1))
-            self.assertEqual(start.call_count, 2)
+            def execute(args):
+                self.assertEqual(args.action, "resume")
+                self.assertEqual(args.workers, 6)
+                run_batches(root, list(enumerate(batches, 1)), {}, progress, plan, args)
+                return 0
+
+            with (patch("training.visible_block_capture.run_batch", side_effect=run) as start,
+                  patch("training.visible_block_capture.execute", side_effect=execute)):
+                self.assertEqual(main(["resume", "--workers", "6"]), 0)
+            self.assertEqual(start.call_count, 6)
             report = progress.publish(force=True)
-            self.assertEqual(report["captured_by_split"], {"train": 1, "validation": 1})
+            self.assertEqual(report["captured_by_split"], {"train": 3, "validation": 3})
             self.assertEqual(report["active_attempts"], [])
 
     def test_shared_stop_marker_prevents_pending_batch_launches(self):

@@ -411,7 +411,7 @@ def main(argv=None):
     parser.add_argument("--batch-layouts", type=int, help="Independent layouts per private client world, default 8")
     parser.add_argument("--limit-batches", type=int, help="Process up to this many incomplete batches in this invocation")
     parser.add_argument("--max-attempts", type=int, default=2, help="Maximum new attempts per incomplete batch")
-    parser.add_argument("--workers", type=int, choices=range(1, 5), default=1, help="Concurrent isolated batch clients")
+    parser.add_argument("--workers", type=int, choices=range(1, 7), default=1, help="Concurrent isolated batch clients")
     parser.add_argument("--keep-client", action="store_true", help="Keep private saves and raw capture copies after successful admission")
     parser.add_argument("--ready-settle", action="store_true", help="Use the opt-in mesh, clock and camera readiness gate instead of fixed waits")
     args = parser.parse_args(argv)

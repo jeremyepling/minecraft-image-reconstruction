@@ -8,6 +8,8 @@ The capture follows the native grid curriculum at `experiment/floating-grid-capt
 
 The [exact-grid diagnostic](visible-block-v1-evidence/GRID_DIAGNOSTIC.md) follows photographed faces through the sampler, material check and final placement on the original pilot validation images. It has its own offline replay command.
 
+The [larger reader pilot](visible-block-v1-evidence/LARGER_PILOT.md) compares 576 training images with the original 144 under the same training budget. It includes the local commands, frozen selection, hard-wall counts, placement scores and recommendation.
+
 Run these commands from the `visible-block-training-v1` worktree. Use JDK 25, an installed Java 26.3 client, and Python with NumPy and Pillow. Training requires CUDA PyTorch for full-speed local runs. The verified CUDA environment on this PC uses PyTorch 2.11.0+cu128 and an RTX 4080.
 
 ```powershell
@@ -39,7 +41,7 @@ After smoke verification use `capture` for the full plan and `resume` to continu
 }
 & $python -m training.visible_block_v1 status --out "$data/full"
 & "$workspace/Invoke-MinecraftCheck.ps1" -Kind ScriptedClient -Checkout $PWD.Path -Run {
-    & $python -m training.visible_block_v1 resume --out "$data/full" --workers 4
+    & $python -m training.visible_block_v1 resume --out "$data/full" --workers 6
 }
 & $python -m training.visible_block_v1 audit "$data/full" --expected 27648
 ```
@@ -49,6 +51,8 @@ After smoke verification use `capture` for the full plan and `resume` to continu
 `--workers` controls the number of isolated clients without changing the frozen plan. Use one client for a quiet run or increase the count on this PC. The coordinator publishes a single status report. Each client uses its own game directory and native-library extraction directory.
 
 To stop cleanly, create `stop-capture` in the capture root. Each active client finishes its current frame and exits. On resume the runner checks the original plan and the hashes of each admitted frame. The matched readiness proof retained all 11 existing frame receipts and captured the other 21. All 32 PNGs, owner and depth maps, and effective-state readbacks matched fixed settling exactly. [Readiness and resume proof](visible-block-v1-evidence/smoke-resume-and-readiness.json)
+
+On this PC six private clients captured 990 planned frames in 369 seconds while pilot input preparation was active. Four clients in the preceding ten minutes captured 1,208 frames. That is approximately 9,668 versus 7,248 frames/hour across these different batches. Four clients wrote to the main dataset and two staged disjoint development batches. The six-client run had at least 12 GiB available RAM and 9.2 GiB free GPU memory. The usual launcher can run all six under one writer with `-CaptureWorkers 6`. [Measured resource use and count](visible-block-v1-evidence/six-client-throughput.json)
 
 Use `audit --allow-partial` to inspect an incomplete capture. The independent recipe audit checks expected counts and normalizes geometry under translation, rotations and reflections to catch relatives across splits before rendering.
 
@@ -97,7 +101,7 @@ The capture-only PowerShell helper keeps the long render job separate from fitti
 
 ```powershell
 ./training/Invoke-VisibleBlockTraining.ps1 -Phase Capture -CaptureRoot "$data/full" `
-    -Python $python -CaptureWorkers 4
+    -Python $python -CaptureWorkers 6
 ```
 
 See the [verified v1 receipts and examples](visible-block-v1-evidence/README.md) for capture, training, and regression results.

@@ -18,7 +18,7 @@ param(
     [Parameter(Mandatory)][string] $CaptureRoot,
     [string] $Python = 'python',
     [string] $Workspace,
-    [ValidateRange(1,4)][int] $CaptureWorkers = 4,
+    [ValidateRange(1,6)][int] $CaptureWorkers = 4,
     [ValidateRange(1,2147483647)][int] $LimitBatches,
     [string] $ReviewReceipt
 )
