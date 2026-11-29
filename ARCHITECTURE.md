@@ -1,6 +1,6 @@
 # Floating reconstruction architecture
 
-Expanded Split-Border is the default Floating method on `main`. It measures and joins surfaces from one RGB screenshot using the selected Java texture atlas and pinned vision models. The build can be suspended in midair. Each exported block needs visible face evidence in the source image. [Product intent](PRODUCT_INTENT.md)
+Appearance Grid is the default Floating method on `main`. It measures and joins surfaces from one RGB screenshot using the Java 26.3 texture atlas and pinned vision models. The build can be suspended in midair. Each exported block needs visible face evidence in the source image. [Product intent](PRODUCT_INTENT.md)
 
 ```mermaid
 flowchart TD
@@ -10,7 +10,9 @@ flowchart TD
     A["Java texture atlas"] --> C
     C --> X["Expand supported faces · guarded ruler and corner repairs"]
     X --> D["Split eligible charts by depth · mark sky-covered cells"]
-    D --> J["Orient and join walls and supported horizontal faces"]
+    D --> P["Refit visible wall grids · native texture repeats and sprite anchors"]
+    A --> P
+    P --> J["Orient and join walls and supported horizontal faces"]
     J --> G["Select one connected group and apply the export veto"]
     G --> E["Write and verify Java datapack at a local origin"]
     E --> Q["Benchmark · decode and score one whole-build translation"]
@@ -23,6 +25,7 @@ flowchart TD
 | Block Counter and shared rows | Straightened views give initial grid estimates. Native samples and atlas texture matches corroborate unit-face pitch, grid origin and material IDs. Shared rows at observed corner junctions register neighboring walls and support additional chart seeds. | Counts, source charts, atlas witnesses and shared-row decisions. |
 | Surface expansion and repairs | Resample projected unit faces against native image pixels, expand within photographed support and rank block IDs. The frozen guards can contract an implausibly dense chart, replace its ruler with a verified edge-aligned repeat, or repair a shared-corner pair. | Chart cells, contraction and ruler decisions, and selected corner repairs. |
 | Split-border checks | Eligible charts group their existing cells by native depth region and keep the fitted ruler. A second sky check votes across each projected cell footprint and marks covered cells for exclusion from the export. | Depth child charts and per-chart projected sky vetoes. |
+| Appearance Grid | On the largest eligible walls, texture repeats and separated sprite anchors propose new unit size and alignment. A replacement must improve photographed sprite evidence, and its exported cells must have direct atlas support or match a verified tile on the same grid. | Proposed replacements and retained cell counts in `decisions.json`, and final input grids in `charts.json`. |
 | Relative assembly | Orient charts with signed local axes and propose joins from shared edges and compatible coplanar grids. An observed top or underside needs corroborating rims from two perpendicular walls. Rank connected groups on complete charts and apply the sky veto to the selected group's exported cells. | Assembly orientation, joins, selected charts and assigned material coordinates. |
 | Export and scoring | The Java 26.3 pack writer verifies decoded coordinates and IDs against the selected group. The benchmark registers the exported orientation, applies one whole-build integer XYZ translation, and compares strict and facade placement and exact block IDs on the same transform. | Pack, case scores and aligned placement evidence. |
 

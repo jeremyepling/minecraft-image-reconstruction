@@ -1,19 +1,20 @@
 # Floating-build reconstruction
 
-Expanded Split-Border is the default Floating method on `main`. It reconstructs visible blocks with no ground reference. One translation can place the entire build anywhere while preserving the spacing between parts. Use the current `main` revision for ordinary comparisons on Floating Front 100. The previous floor-and-camera algorithm is archived on `floor-with-camera` at `e3bd220`. [Archived architecture](https://github.com/jeremyepling/minecraft-image-reconstruction/blob/e3bd220188f224a0a6cf2841c8f495fd0ac9d090/ARCHITECTURE.md)
+Appearance Grid is the default Floating method on `main`. It refits photographed wall grids before relative assembly. One translation can place the entire build anywhere while preserving the spacing between parts. Use the current `main` revision for ordinary comparisons on Floating Front 100. The previous floor-and-camera algorithm is archived on `floor-with-camera` at `e3bd220`. [Archived architecture](https://github.com/jeremyepling/minecraft-image-reconstruction/blob/e3bd220188f224a0a6cf2841c8f495fd0ac9d090/ARCHITECTURE.md)
 
 Use the [current Floating pipeline map](FLOATING_PIPELINE.md) for stage order, source evidence, and the automated loss report.
 
 ## Current Front 100 benchmark
 
-The new baseline is Expanded Split-Border at `b0b6e3b`. Both rows used the same 100 full-block noon views from `floating-front-100-v1`, with the same source-only model fields and visible references. The cohort covers 72 train, 14 validation and 14 test views. Decorated noon was unmeasured.
+The measured Appearance Grid comparison uses the [`6c2e046` source implementation](https://github.com/jeremyepling/minecraft-image-reconstruction/tree/6c2e046). Both recent methods used the same 100 full-block noon views from `floating-front-100-v1`, with the same source-only model fields and visible references. The cohort covers 72 train, 14 validation and 14 test views. Decorated noon was unmeasured. [Promotion evidence](reviews/floating-appearance-grid-promotion/README.md)
 
-| Method | Tested / available | Strict / facade placement F1 | Strict / facade position + ID F1 | Strict correct / missed / extra | Empty exports |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Baseline — Expanded Split-Border, `b0b6e3b` | 100 / 100 | 23.57% / 24.66% | 4.67% / 4.89% | 25,960 / 115,612 / 52,734 | 8 |
-| Previous default — local grid, `4bcc191` | 100 / 100 | 0.26% / 0.28% | 0.17% / 0.18% | 185 / 141,387 / 19 | 82 |
+| Method | Tested / available | Strict / facade placement F1 | Strict / facade position + ID F1 | Strict correct / missed / extra |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline — Appearance Grid | 100 / 100 | 38.76% / 40.84% | 32.17% / 33.90% | 37,798 / 103,774 / 15,660 |
+| Previous default — Expanded Split-Border, `b0b6e3b` | 100 / 100 | 23.57% / 24.66% | 4.67% / 4.89% | 25,960 / 115,612 / 52,734 |
+| Archived default — local grid, `4bcc191` | 100 / 100 | 0.26% / 0.28% | 0.17% / 0.18% | 185 / 141,387 / 19 |
 
-The promoted method gained 25,775 net correct positions and added 52,715 net extras. Orientations registered on 91 views. One nonempty export had unresolved orientation and was charged all visible misses and exported extras. Six original V1 images reproduced all 1,019 archived positions and material IDs and all 31 joins, including cases exercising contraction, corner repair, depth splitting and the projected sky veto.
+Appearance Grid gained 11,838 correct placements, removed 37,074 extras and gained 26,224 exact IDs compared with Expanded Split-Border. The previous Expanded Split-Border promotion reproduced all 1,019 archived positions and material IDs and all 31 joins on six original V1 captures. Its complete benchmark remains available at the measured revision.
 
 The per-view report, packs and comparisons are under `runs/front100-expanded-split-border-20261128` on this PC. [Repeat the full-block noon replay](FLOATING_SHARED_DATASETS.md#replay-front-100)
 

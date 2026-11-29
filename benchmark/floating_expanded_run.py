@@ -1,4 +1,4 @@
-"""Run and score the ordinary Expanded Split-Border build on pinned Floating captures."""
+"""Run and score the default Floating build on pinned captures."""
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -144,7 +144,7 @@ def main():
 
     checkout = Path(__file__).resolve().parents[1]
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=checkout, text=True).strip()
-    save(root / 'summary.json', dict(method='Expanded Split-Border', revision=revision, cohort=args.cohort,
+    save(root / 'summary.json', dict(method=floating.METHOD_LABEL, revision=revision, cohort=args.cohort,
                                     fixture_manifest_sha256=digest(manifest), predictor_sha256=digest(Path(floating.__file__)),
                                     atlas_sha256=atlas().provenance['atlas_sha256'], all_arms=summarize(rows),
                                     by_split={key: summarize([row for row in rows if row['split'] == key])

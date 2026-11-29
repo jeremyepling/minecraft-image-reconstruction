@@ -1,4 +1,4 @@
-"""Build a Java 26.3 datapack from one screenshot with Expanded Split-Border."""
+"""Build a Java 26.3 datapack from one screenshot with Appearance Grid."""
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,10 +10,12 @@ from PIL import Image
 
 from benchmark.expanded_baseline import digest, read, save
 from engine.floating_fields import build_handoff, infer_fields, verify_fields
+from engine.floating_sky import sky_support
 from runtime.mode import image_only
 
 
-METHOD = 'expanded-split-border'
+METHOD = 'appearance-grid'
+METHOD_LABEL = 'Appearance Grid'
 # The archived chart producers and join solver bind paths/functions at module scope.
 # Distinct processes can predict concurrently; keep their overrides local to one call per process.
 _BUILD_LOCK = Lock()
@@ -48,6 +50,7 @@ def build(source: Path, out: Path, *, field_cache: Path | None = None):
     with _BUILD_LOCK, image_only(), TemporaryDirectory(dir=out, prefix='.floating-') as work:
         from benchmark import floating_v1_expanded as expanded, floating_v1_run as v1
         from benchmark.floating_selective_replay import assemble_arm
+        from engine import floating_appearance_grid as appearance
 
         scratch = Path(work)
         outputs = {}
@@ -72,11 +75,27 @@ def build(source: Path, out: Path, *, field_cache: Path | None = None):
         v1.paths.check_handoff(packet, handoff, source_sha)
         planes = read(handoff / 'surfaces.json')['planes']
         with Image.open(source) as image:
-            rgb = np.asarray(image.convert('RGB'))
+            image = image.convert('RGB')
+            rgb = np.asarray(image)
+            sky = sky_support(image)
+
+        proposals, evidence = appearance.propose_grids(packet, planes, rgb, sky)
         destination = scratch / 'assembly'
-        record = assemble_arm(packet, planes, rgb, {}, 2.5, destination, save_trace=True)
-        save(scratch / 'decisions.json', dict(method=METHOD, source_sha256=source_sha, **decisions))
-        outputs.update({'source-handoff': handoff, 'charts.json': charts,
+        record = None
+        if not proposals:
+            record = assemble_arm(packet, planes, rgb, {}, 2.5, destination, save_trace=True)
+            if not record['size']:
+                proposals, evidence = appearance.recover_empty_grid(planes, rgb, sky)
+                if proposals:
+                    destination = scratch / 'fallback-assembly'
+                    record = None
+        fitted, grid_decisions = appearance.apply_appearance(packet, proposals, evidence, rgb)
+        if record is None:
+            record = assemble_arm(fitted, planes, rgb, {}, 2.5, destination, save_trace=True)
+        save(scratch / 'charts.json', fitted)
+        save(scratch / 'decisions.json', dict(method=METHOD, source_sha256=source_sha,
+                                             appearance_grids=grid_decisions, **decisions))
+        outputs.update({'source-handoff': handoff, 'charts.json': scratch / 'charts.json',
                         'decisions.json': scratch / 'decisions.json',
                         'assembly.json': destination / 'assembly.json',
                         'oriented-charts.json': destination / 'oriented-charts.json',
