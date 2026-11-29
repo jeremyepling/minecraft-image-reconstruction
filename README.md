@@ -43,7 +43,7 @@ Use the [reconstruction agent guide](AGENTS.md#choose-the-workflow-from-the-requ
 | [Repair design](.agents/skills/floating-repair-design/SKILL.md) | Design a source-image repair after tracing a failure and decide whether to promote it. |
 | [Mobile review](.agents/skills/floating-mobile-review/SKILL.md) | Publish and verify a requested image review or experiment scorecard. |
 
-The [checkout's Codex agents](.codex/agents/) cover independent architecture review, failure tracing, experiment implementation, score verification, single-run inspection, round coordination, and publication.
+The [checkout's Codex agents](.codex/agents/) cover independent architecture review, failure tracing, experiment implementation, single-run inspection, and round coordination. The coordinator runs the local [baseline, scoring and publication commands](benchmark/MOBILE_REVIEW.md#coordinate-a-round) directly.
 
 ## Archived floor-and-camera algorithm
 

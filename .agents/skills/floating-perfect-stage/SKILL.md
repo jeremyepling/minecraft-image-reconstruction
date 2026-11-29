@@ -11,4 +11,4 @@ Compare saved Surface Finder masks against the perfect visible surface map from 
 
 Whole-image coverage can stay high when a mask merges two planes or divides one wall. Inspect per-surface ownership before concluding that the Finder is accurate. When exact wall grids help more than exact masks, separate the wall-grid intervention into block size, grid origin and visible cell coverage on the same views. Keep the remaining inputs fixed and rerun the ordinary downstream path. If a correct grid still loses blocks, trace the owning chart through joins, component selection and the decoded export.
 
-Sol high owns replay and scoring. Astra high interprets unexplained differences. Return one proposed test, its target handoff, affected families, measurable outcome, and the cheapest reason to abandon it.
+Run the local replay and `python -m benchmark.floating_stage_report` directly for supported matched comparisons. Astra high interprets unexplained differences. Return one proposed test, its target handoff, affected families, measurable outcome, and the cheapest reason to abandon it.

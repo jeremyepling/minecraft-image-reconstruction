@@ -13,7 +13,7 @@ In **Image review**, use **Next mask** or the mask picker and **Evidence layer**
 
 ## Review one run
 
-Use `floating-single-run-review` with `floating_single_run_reviewer` (Sol high) for a new screenshot or an existing output the user wants to inspect. Run the requested version and settings once, or verify the saved receipts. Return the source hash, revision, native masks, attempted grids, selected assembly and decoded pack as relevant to the question. For a requested hosted review, pass the verified evidence to `floating_review_publisher`. The reviewer owns the first failure trace and the publisher owns the hosted links. One person can fill both assignments.
+Use `floating-single-run-review` with `floating_single_run_reviewer` (Sol high) for a new screenshot or an existing output the user wants to inspect. Run the requested version and settings once, or verify the saved receipts. Return the source hash, revision, native masks, attempted grids, selected assembly and decoded pack as relevant to the question. For a requested hosted review, run the packaging command below on the verified evidence, deploy the protected preview when authorized, and verify both routes. The single-run reviewer returns the first failure trace.
 
 Use the same evidence pipeline as the scored review. Reuse `benchmark.mobile_surface_evidence` for native outlines and chart coordinates, and `benchmark.mask_blocks.decoded_pack` for export readback. For a source-only image, the Scores page shows observed stage counts and decoded exports. Show accuracy as unmeasured and omit the gold reference layer. A fixture comparison can use the ordinary paired publisher below.
 
@@ -35,12 +35,15 @@ Start from main. Run the stage report on the measured Baseline and Candidate. Ru
 | Assignment | Skill and worker | Deliverable |
 | --- | --- | --- |
 | Prioritize the round | `minecraft-algorithm-benchmark` · `floating_review_coordinator`, Astra high | One ranked investment and up to three unresolved decisions |
-| Compare to Perfect | `floating-perfect-stage` · `floating_score_review`, Sol high | Matched handoffs, possible gains, missing or harmful interventions |
+| Replay and score the baseline | `Invoke-FloatingReplay.ps1` runs `benchmark.floating_expanded_run` locally | Frozen inputs, decoded packs and paired case scores |
+| Compare to Perfect | `floating-perfect-stage` · `python -m benchmark.floating_stage_report` on supported matched receipts | Matched handoffs, possible gains, missing or harmful interventions |
 | Find the first failure | `floating-failure-trace` · `floating_failure_analyst`, Astra high | A measured loss traced to a coordinate and a surface, where evidence permits |
 | Brainstorm and test a repair | `floating-repair-design` · Astra high designs, `floating_repair_experiment`, Astra medium, implements | Two competing explanations, a distinguishing test and a family-held-out result |
-| Publish and ingest | `floating-mobile-review` · `floating_review_publisher`, Sol high for verification | Two verified mobile routes and private feedback tied to its question |
+| Publish and ingest | `floating-mobile-review` · `python -m benchmark.publish_floating_review` and `python -m benchmark.floating_review_intake` | Two verified mobile routes and private feedback tied to its question |
 
-On branches that lack the named roles, use the standard worker with that model, reasoning effort and skill from the main checkout. Announce the actual worker/model assignments. The report distinguishes measured downstream effects from hypotheses. Use the Perfect gain for a specific intervention only. A scorer-assisted choice across two whole packs answers a different question from a choice among attempted grids on a wall.
+The coordinator invokes the baseline, scoring and publication scripts directly. Reuse verified baseline receipts across challengers with matching inputs and settings. Send unexplained discrepancies to diagnosis with the affected cases.
+
+On branches that lack the named reasoning roles, use the standard worker with that model, reasoning effort and skill from the main checkout. Announce the actual worker/model assignments. The report distinguishes measured downstream effects from hypotheses. Use the Perfect gain for a specific intervention only. A scorer-assisted choice across two whole packs answers a different question from a choice among attempted grids on a wall.
 
 ### Produce both links
 
