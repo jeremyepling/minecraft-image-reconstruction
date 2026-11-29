@@ -37,6 +37,12 @@ The native Windows pilot admitted all 24 frames on Java 26.3. Its train, validat
 
 The capture root was `runs/grid-curriculum-pilot-01`. Its `grid-manifest.json` SHA-256 is `cf13f90fbda44cfd59915a1d588d255c176a18669d5f3ccd7c3ea255df8bc3de`. The client JAR SHA-256 is `4508d006323f24fa02876310c192d739af56516eb259000ac50f0909a68c9a2d`.
 
+## Full capture measurement
+
+The full factorial run admitted all 144 native Java 26.3 frames. Its four training families account for 96 frames, the balcony validation family has 24 and the portal test family has 24. The 36 family and palette pairs share 72 paired noon and dusk poses. The labels contain 20,616 visible block observations and 12,780 verified four-face junctions. Every selected palette contributes in every split. Raw captures, camera and first-hit targets are retained in the shared reconstruction fixture library under `training-datasets/floating-grid-curriculum-v1/full`.
+
+The independent verification checked camera and clock readbacks, native RGB hashes, recorded states, pixel face and depth consistency, and both owner and world-corner support for every junction. The [compact full-capture receipt](grid-curriculum-full-v1-receipt.json) preserves the manifest fingerprint and material and direction counts.
+
 ## Floating branch scorecard
 
 This experiment adds training fixtures. The reconstruction comparison is unmeasured. The carried-forward `d391937` integration score on Front 100 noon is 41.16% strict and 43.33% facade placement F1, with 36.31% strict and 38.23% facade position-plus-material F1 and 40,763 correct, 100,809 missed and 15,719 extra placements. A learned grid would require a paired replay on the same images to measure changes in correct blocks and extras. [Integration verification](../benchmark/reviews/floating-selected-wall-orientation/README.md)
