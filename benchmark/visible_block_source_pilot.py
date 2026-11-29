@@ -73,9 +73,20 @@ def _frozen(path, obj):
         save(path, obj)
 
 
-def _cohort(capture_root, out, split, chosen, snapshot, rule, plan_sha):
+def _cohort(capture_root, out, split, chosen, snapshot, rule, plan_sha, *, archived_plan=None):
     by_id = {row['id']: row for row in chosen}
     selection = capture_fixtures(capture_root, split, ids=by_id)
+    if selection['capture_plan_sha256'] != plan_sha:
+        if archived_plan is None or digest(archived_plan) != plan_sha:
+            raise ValueError('Selected photos need their original frozen plan')
+        # A lighting continuation preserves admitted frames. Reproduce the historical
+        # cohort only if every selected row has exactly the same plan fields in both versions.
+        for path in (archived_plan, capture_root / 'plan.json'):
+            selected = {view['id']: view for batch in read(path)['batches'] for view in batch if view['id'] in by_id}
+            if selected != by_id:
+                raise ValueError('A selected historical photo changed in the capture plan')
+        for entry in selection['cases']:
+            entry['dataset_manifest_sha256'] = plan_sha
     entries = {row['id']: row for row in selection['cases']}
     selection['cases'] = [dict(entries[key], archetype=by_id[key]['archetype'], palette=by_id[key]['palette_id'],
                                angle=by_id[key]['angle'], **characteristics(by_id[key])) for key in by_id]

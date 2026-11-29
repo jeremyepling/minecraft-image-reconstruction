@@ -118,11 +118,18 @@ def is_complete(frame, view, client_sha256):
         return False
 
 
-def recover(root, plan):
+def recover(root, plan, pinned=None):
     complete = set()
+    pinned = pinned or {}
     for view in (v for batch in plan["batches"] for v in batch):
         fid = view["id"]
         previous = root / "frames" / fid
+        if fid in pinned:
+            if (not is_complete(previous, view, plan["client_sha256"]) or
+                retry_file_access(lambda: digest(previous/"frame.json")) != pinned[fid]):
+                raise ValueError(f"Frozen admitted frame needs repair before resume: {fid}")
+            complete.add(fid)
+            continue
         if not previous.exists():
             continue
         if is_complete(previous, view, plan["client_sha256"]):
@@ -361,6 +368,8 @@ def execute(args):
         print(json.dumps(read(root / "report.json"), indent=2))
         return 0
     require_game_runtime("capture")
+    from training.visible_block_lighting_continuation import ALLOWED, ARCHIVE, fresh_plan, verified_plan
+
     root.mkdir(parents=True, exist_ok=True)
     with writer_lock(root):
         plan_path = root / "plan.json"
@@ -375,19 +384,29 @@ def execute(args):
         batch_layouts = args.batch_layouts or (prior_plan["batch_layouts"] if prior_plan else 8)
         ready_settle = args.ready_settle or bool(prior_plan and prior_plan.get("settle_policy") == "ready")
         plan = make_plan(suite, layouts, resolution, digest(args.jar), batch_layouts, ready_settle=ready_settle)
+        pinned = {}
         if prior_plan is None:
-            write(plan_path, plan)
+            plan = fresh_plan(root,plan)
+        elif "lighting_continuation" in prior_plan:
+            pinned = verified_plan(root,prior_plan,plan)
+            plan = prior_plan
+        elif (root/ARCHIVE).exists():
+            raise ValueError("Finish the prepared lighting continuation before resuming capture")
         elif plan != prior_plan:
             raise ValueError("Capture settings, recipe or game assets differ from the frozen plan. Use a fresh --out.")
         archive_recipe(root, plan)
         for name in ("frames", "batches"):
             (root / name).mkdir(exist_ok=True)
-        complete = recover(root, plan)
+        complete = recover(root, plan, pinned)
         old = read(root / "report.json") if (root / "report.json").is_file() else {}
         progress = CaptureProgress(root, plan, complete, old)
         progress.publish(force=True)
         jobs = [(number, batch) for number, batch in enumerate(plan["batches"], 1)
                 if any(view["id"] not in complete for view in batch)]
+        if any(
+            view["lighting"] not in ALLOWED for _,batch in jobs for view in batch if view["id"] not in complete
+        ):
+            raise ValueError("Activate the frozen lighting continuation before capturing retired conditions")
         run_batches(root, jobs[:args.limit_batches], layouts, progress, plan, args)
         summary = progress.publish(force=True)
         print(json.dumps(summary, indent=2))

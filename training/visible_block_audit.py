@@ -12,6 +12,7 @@ from benchmark.camera_labels import screen_matrix
 from engine.atlas import digest, resource_id
 from training.framing import measure_framing
 from training.front_labels import CAMERA_FIELDS, FILES, read
+from training.visible_block_native import check_camera
 
 
 def require(condition, detail):
@@ -102,21 +103,26 @@ def check_lighting(folder, frame, pose, owner):
     parent = folder.parent / frame["parent_id"]
     parent_frame = read(parent / "frame.json")
     parent_pose = read(parent / "camera.json")
-    require(parent_frame["lighting"] == "noon" and frame["lighting"] != "noon",
+    require(parent_frame["parent_id"] == parent_frame["id"] and parent_frame["lighting"] != frame["lighting"],
             "lighting pair has incorrect parent")
     require(all(pose[key] == parent_pose[key] for key in CAMERA_FIELDS), "camera changes with lighting")
     require(frame["files"]["labels.npz"] == parent_frame["files"]["labels.npz"],
             "ownership or depth changes with lighting")
     require(read(folder / "world-readback.json") == read(parent / "world-readback.json"),
             "server readback changes with lighting")
-    with Image.open(folder / "rgb.png") as rgb, Image.open(parent / "rgb.png") as noon:
-        difference = np.asarray(rgb.convert("RGB"), dtype=np.int16) - np.asarray(noon.convert("RGB"))
+    with Image.open(folder / "rgb.png") as rgb, Image.open(parent / "rgb.png") as reference:
+        difference = np.asarray(rgb.convert("RGB"), dtype=np.int16) - np.asarray(reference.convert("RGB"))
     change = float(np.abs(difference[owner > 0]).mean())
-    require(change >= 1 and np.isclose(change, frame["mean_abs_visible_rgb_change_from_noon"]),
+    if parent_frame["lighting"] == "noon":
+        recorded = frame["mean_abs_visible_rgb_change_from_noon"]
+    else:
+        require(frame["lighting_reference"] == parent_frame["lighting"], "incorrect measured lighting reference")
+        recorded = frame["mean_abs_visible_rgb_change_from_reference"]
+    require(change >= 1 and np.isclose(change, recorded),
             "visible pixels do not show the reported real lighting change")
 
 
-def audit(root):
+def audit(root, *, frame_ids=None, include_components=False, plan=None):
     failed, splits, kinds, states, block_ids = {}, Counter(), Counter(), Counter(), Counter()
     layouts, families, light_changes = defaultdict(set), defaultdict(set), []
     decorated, matched_poses = Counter(), {}
@@ -124,11 +130,16 @@ def audit(root):
     reconciled_shape_changes = 0
     bytes_verified = 0
     plan_file = root / "plan.json"
-    plan = read(plan_file)
+    plan = plan if plan is not None else read(plan_file)
     planned = {row["id"]: row for batch in plan["batches"] for row in batch}
     require(len(planned) == sum(map(len, plan["batches"])) == plan["frame_count"],
             "frozen plan contains duplicates or has incorrect expected count")
-    markers = sorted((root / "frames").glob("*/frame.json"))
+    if frame_ids is None:
+        markers = sorted((root / "frames").glob("*/frame.json"))
+    else:
+        markers = [root / "frames" / fid / "frame.json" for fid in sorted(frame_ids)
+                   if (root / "frames" / fid / "frame.json").is_file()]
+    rods = {"server_frames": [], "visible_frames": []}
     for marker in markers:
         try:
             frame = read(marker)
@@ -138,6 +149,8 @@ def audit(root):
             require(frame["profile"] == plan["profile"], "admitted render profile differs from frozen plan")
             framing, visible_kinds, world, pose = check_frame(marker.parent, frame)
             require(framing["image_size"] == plan["resolution"], "admitted resolution differs from frozen plan")
+            if include_components:
+                check_camera(frame, pose, tuple(plan["resolution"]), len(world))
             pair_key = (frame["layout"], frame["palette"], frame["angle"], frame["lighting"])
             relative_eye = np.asarray(pose["eye_world"]) - frame["origin_world"]
             match_values = np.r_[relative_eye, pose["yaw_pitch_deg"], pose["vertical_fov_deg"]]
@@ -152,6 +165,10 @@ def audit(root):
             kinds.update(visible_kinds)
             states.update(row["state"] for row in world)
             block_ids.update(resource_id(row["block_id"]) for row in world)
+            if any(resource_id(row["block_id"]) == "minecraft:lightning_rod" for row in world):
+                rods["server_frames"].append(frame["id"])
+            if visible_kinds["lightning_rod"]:
+                rods["visible_frames"].append(frame["id"])
             reconciled_shape_changes += sum("authored_state" in row for row in world)
             if frame["pair_kind"] == "decorated-decorated" or (
                     frame["pair_kind"] == "cube-decorated" and frame["member"] == 1):
@@ -159,13 +176,14 @@ def audit(root):
             width, height = framing["image_size"]
             for margins in (framing["visible_margins_px"], framing["projected_margins_px"]):
                 min_visible_fraction = min(min_visible_fraction, *(v / d for v, d in zip(margins, (width, height) * 2)))
-            lighting_delta = frame.get("mean_abs_visible_rgb_change_from_noon")
+            lighting_delta = frame.get("mean_abs_visible_rgb_change_from_reference",
+                                       frame.get("mean_abs_visible_rgb_change_from_noon"))
             if lighting_delta is not None:
                 light_changes.append(lighting_delta)
             bytes_verified += sum((marker.parent / name).stat().st_size for name in (*FILES, marker.name))
         except (ValueError, OSError, KeyError, TypeError) as error:
             failed[marker.parent.name] = str(error)
-    return {
+    result = {
         "dataset": root.name,
         "plan_sha256": digest(plan_file),
         "expected_frames": len(planned),
@@ -188,6 +206,14 @@ def audit(root):
         "failed": failed,
         "missing_receipts": len(set(planned) - {marker.parent.name for marker in markers}),
     }
+    if include_components:
+        result["components"] = {
+            "layout_splits": {key: sorted(values) for key, values in layouts.items()},
+            "family_splits": {key: sorted(values) for key, values in families.items()},
+            "matched_poses": [(key, values.tolist()) for key, values in matched_poses.items()],
+            "lightning_rod_cases": rods,
+        }
+    return result
 
 
 def main(argv=None):

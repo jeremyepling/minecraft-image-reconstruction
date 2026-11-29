@@ -1,0 +1,102 @@
+{
+  "original_plan_sha256": "d832194e75b82641fdaf4cbe2e9be79b01d6cbeb0cf6396b44f8b8e5e8912644",
+  "captured_at_switch": 23547,
+  "by_lighting": {
+    "noon": 11774,
+    "afternoon": 3910,
+    "dusk": 3936,
+    "morning": 3927
+  },
+  "dusk_by_split": {
+    "validation": 768,
+    "train": 3072,
+    "test": 96
+  },
+  "distinct_afternoon_ids": 3936,
+  "existing_afternoon_id_collisions": 0,
+  "optional_backfill_csv_sha256": "0886f4a9d2c13423d5506ca96ec8dc213218cb93653c5d0cf21a736d84bb3693",
+  "private_replays_excluded": true,
+  "effective_plan_sha256": "8767982fb6b69960018e758ccb58d169c1eff238dcbfb3895f32f846e25123e6",
+  "pinned_receipts_sha256": "223f1db599fc9e71c3b89f58b4ef71ad77339b93a4e70ccafc02291ee156f17e",
+  "new_capture_counts": {
+    "morning": 2051,
+    "afternoon": 2050
+  },
+  "planned_by_split": {
+    "train": 18432,
+    "validation": 4608,
+    "test": 4608
+  },
+  "geometry_pairs_with_two_shared_lights": 6906,
+  "geometry_pairs_with_one_shared_light": [
+    {
+      "layout": "canal-complex-01",
+      "palette": 0,
+      "angle": "left",
+      "common_lighting": [
+        "morning"
+      ]
+    },
+    {
+      "layout": "canal-complex-01",
+      "palette": 0,
+      "angle": "near-frontal",
+      "common_lighting": [
+        "morning"
+      ]
+    },
+    {
+      "layout": "canal-complex-01",
+      "palette": 0,
+      "angle": "right",
+      "common_lighting": [
+        "morning"
+      ]
+    },
+    {
+      "layout": "canal-complex-01",
+      "palette": 1,
+      "angle": "left",
+      "common_lighting": [
+        "morning"
+      ]
+    },
+    {
+      "layout": "aqueduct-02",
+      "palette": 1,
+      "angle": "near-frontal",
+      "common_lighting": [
+        "afternoon"
+      ]
+    },
+    {
+      "layout": "aqueduct-02",
+      "palette": 1,
+      "angle": "right",
+      "common_lighting": [
+        "afternoon"
+      ]
+    }
+  ],
+  "reproduced_larger_pilot_train_manifest_sha256": "3d9563ad73eaf0205cf0c812c71bc7c918a602b0ab5ca24c67953aec108d27e6",
+  "final_schedule_by_split_and_light": {
+    "train": {
+      "noon": 9216,
+      "afternoon": 3072,
+      "dusk": 3072,
+      "morning": 3072
+    },
+    "validation": {
+      "noon": 2304,
+      "dusk": 768,
+      "morning": 768,
+      "afternoon": 768
+    },
+    "test": {
+      "noon": 254,
+      "dusk": 96,
+      "morning": 2138,
+      "afternoon": 2120
+    }
+  }
+}

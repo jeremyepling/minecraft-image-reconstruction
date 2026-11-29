@@ -164,8 +164,11 @@ def finalize(root, attempt, view, expected, jar, resolution, client_sha256):
             rgb = np.asarray(native.convert("RGB"))
         if fid == view["parent_id"]:
             counts = write_labels(pose, states, view["origin_world"], frame, jar=jar, cutouts=True)
+            reference = view["lighting"]
         else:
-            counts = verify_parent(view, pose, parent, rows)["counts"]
+            parent_record = verify_parent(view, pose, parent, rows)
+            counts = parent_record["counts"]
+            reference = parent_record["lighting"]
             labels = read(parent / "labels.json")
             labels["frame_id"] = fid
             write(frame / "labels.json", labels)
@@ -180,15 +183,19 @@ def finalize(root, attempt, view, expected, jar, resolution, client_sha256):
         if fid != view["parent_id"]:
             mask = owners > 0
             with Image.open(parent / "rgb.png") as native:
-                noon = np.asarray(native.convert("RGB"))
-            lighting_delta = float(np.abs(rgb[mask].astype(np.int16) - noon[mask]).mean())
+                reference_rgb = np.asarray(native.convert("RGB"))
+            lighting_delta = float(np.abs(rgb[mask].astype(np.int16) - reference_rgb[mask]).mean())
             if lighting_delta < 1.0:
-                raise ValueError(f"Visible RGB did not materially change from noon for {fid}: {lighting_delta:.3f}")
+                raise ValueError(f"Visible RGB did not materially change from {reference} for {fid}: {lighting_delta:.3f}")
         info = dict(view, dataset=DATASET, version=VERSION, client_sha256=client_sha256, profile=PROFILE,
                     directory=f"frames/{fid}", ground_y=GROUND, floor="void", counts=counts, framing=framing,
                     neighbor_shape_changes=sum("authored_state" in row for row in rows),
-                    mean_abs_visible_rgb_change_from_noon=lighting_delta, native_attempt=attempt.relative_to(root).as_posix(),
+                    native_attempt=attempt.relative_to(root).as_posix(),
                     files={name: digest(frame / name) for name in FILES})
+        if reference == "noon":
+            info["mean_abs_visible_rgb_change_from_noon"] = lighting_delta
+        elif lighting_delta is not None:
+            info.update(lighting_reference=reference,mean_abs_visible_rgb_change_from_reference=lighting_delta)
         write(frame / "frame.json", info)
         frame.rename(frames / fid)
     return info

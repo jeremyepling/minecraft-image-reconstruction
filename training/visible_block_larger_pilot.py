@@ -82,7 +82,8 @@ def freeze(data):
     census=data/"census/start/incumbent-census-v2/train"
     if digest(incumbent/"train/fixtures.json")!=ORIGINAL_TRAIN or digest(incumbent/"validation/fixtures.json")!=VALIDATION:
         raise ValueError("Prior pilot selection differs")
-    plan_path=capture/"plan.json"
+    archived_plan=capture/"lighting-continuation-v1"/"plan-original.json"
+    plan_path=archived_plan if archived_plan.is_file() else capture/"plan.json"
     plan=read(plan_path)
     original=[row["id"] for row in read(incumbent/"train/fixtures.json")["cases"]]
     if (out/"selection.json").exists():
@@ -115,7 +116,7 @@ def freeze(data):
             raise ValueError(f"Selected native attempt outside allowed batches: {row['id']}")
         native_batches[actual]+=1
     rule="Preserve prior 144. Each family contributes 18 views; each archetype contributes 36 full and 36 decorative. Balance conditions within family wherever the admissible pre-incident snapshot allows. Prioritize layouts/member variants, reusable packets, appearance coverage and fixed hash."
-    train=_cohort(capture,out,"train",rows,available,rule,digest(plan_path))
+    train=_cohort(capture,out,"train",rows,available,rule,digest(plan_path),archived_plan=archived_plan)
     save(out/"selection.json",dict(train=train,validation_baseline=str(incumbent/"validation"),
         validation_sha256=VALIDATION,original_train_sha256=ORIGINAL_TRAIN,original_retained=len(set(original)&set(train["ids"])),
         max_batch=MAX_BATCH,actual_native_batches=dict(sorted(native_batches.items())),plan_sha256=digest(plan_path),snapshot_sha256=digest(snapshot_path),

@@ -50,9 +50,19 @@ After smoke verification use `capture` for the full plan and `resume` to continu
 
 `--workers` controls the number of isolated clients without changing the frozen plan. Use one client for a quiet run or increase the count on this PC. The coordinator publishes a single status report. Each client uses its own game directory and native-library extraction directory.
 
-To stop cleanly, create `stop-capture` in the capture root. Each active client finishes its current frame and exits. On resume the runner checks the original plan and the hashes of each admitted frame. The matched readiness proof retained all 11 existing frame receipts and captured the other 21. All 32 PNGs, owner and depth maps, and effective-state readbacks matched fixed settling exactly. [Readiness and resume proof](visible-block-v1-evidence/smoke-resume-and-readiness.json)
+To stop cleanly, create `stop-capture` in the capture root. Each active client finishes its current frame and exits. On resume the runner verifies the active plan against its archived recipe and checks admitted frame hashes. The matched readiness proof retained all 11 existing frame receipts and captured the other 21. All 32 PNGs, owner and depth maps, and effective-state readbacks matched fixed settling exactly. [Readiness and resume proof](visible-block-v1-evidence/smoke-resume-and-readiness.json)
 
 On this PC six private clients captured 990 planned frames in 369 seconds while pilot input preparation was active. Four clients in the preceding ten minutes captured 1,208 frames. That is approximately 9,668 versus 7,248 frames/hour across these different batches. Four clients wrote to the main dataset and two staged disjoint development batches. The six-client run had at least 12 GiB available RAM and 9.2 GiB free GPU memory. The usual launcher can run all six under one writer with `-CaptureWorkers 6`. [Measured resource use and count](visible-block-v1-evidence/six-client-throughput.json)
+
+### Morning and afternoon captures
+
+New captures use morning (400 ticks) and afternoon (11,400 ticks). The original schedule took two pictures at each camera pose, one at noon and one at morning, afternoon or dusk. At the switch, the dataset contained 23,547 pictures, including 3,936 at dusk. The remaining 4,101 scheduled pictures use morning (2,051) and afternoon (2,050). All 48 families retain their splits. [Counts and plan hashes](visible-block-v1-evidence/lighting-cutover-counts.json) · [Ten native dusk examples](visible-block-v1-evidence/Dusk-training-screenshots.png)
+
+Resume the canonical capture from `full/plan.json`. The directory `full/lighting-continuation-v1` retains both schedules, the old-to-new frame IDs and the receipt hashes of the 23,547 existing images. The saved larger-pilot training selection reproduces from the archived plan with the same 576-image manifest hash. For comparisons between geometry variants, 6,906 of 6,912 layout/palette/angle combinations have both times in common. For the six listed in the counts file, compare at their one shared time.
+
+The train and validation splits were fully captured before the switch. Train has 9,216 noon images and 3,072 each at morning, afternoon and dusk. Validation has 2,304 noon images and 768 at each other time. The switch affects the lighting mix in the sealed split. When evaluating frozen weights, report performance by time of day as well as overall.
+
+Every existing dusk frame can be rendered at afternoon with the same build, palette, camera and family split. The optional replacement list is `lighting-policy-change/existing-dusk-to-afternoon.csv` in the local dataset library.
 
 Use `audit --allow-partial` to inspect an incomplete capture. The independent recipe audit checks expected counts and normalizes geometry under translation, rotations and reflections to catch relatives across splits before rendering.
 
