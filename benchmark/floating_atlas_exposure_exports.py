@@ -19,6 +19,7 @@ from benchmark.front100_grid_match_provenance import attribution, audit_cells
 from benchmark.mask_blocks import decoded_pack
 from benchmark.mobile_surface_evidence import export_support, parent
 from benchmark.relative_face_scoring import _yaw
+from benchmark.relative_face_assembly import selected_wall_orientation
 from benchmark.typed_structures import pooled_scores
 from engine import floating_atlas_material as material
 from engine.export import JAVA_26_3_FORMAT, write_pack
@@ -27,13 +28,14 @@ from runtime.mode import image_only
 
 
 def run(job):
-    runs, case, expected, out = job
+    runs, case, expected, out, keep_ordinary = job
     name = case['id']
-    light = case['lighting']
-    cohort = 'noon' if light == 'noon' else light + '-full'
+    light = case.get('lighting', 'distinct-layouts')
+    cohort = expected['cohort']
     base = runs / 'floating-grid-headroom-round/grid-bank' / ('guard-' + cohort) / 'appearance/original' / name
-    older = (runs / 'front100-expanded-split-border-20261128' if light == 'noon' else
-             runs / 'front100-lighting-material-round' / (light + '-baseline'))
+    historical = {'noon': runs / 'front100-expanded-split-border-20261128',
+                  'distinct-layouts': runs / 'floating-grid-headroom-round/baseline/new-layouts'}
+    older = historical.get(light, runs / 'front100-lighting-material-round' / (light + '-baseline'))
     planes_file = older / 'original' / name / 'source-handoff/surfaces.json'
     source = Path(case['variants']['original']['image'])
     assert digest(source) == case['rgb_sha256']
@@ -42,7 +44,8 @@ def run(job):
     assert digest(base / 'oriented-charts.json') == receipt['oriented_charts_sha256']
     assert digest(base / 'reconstruction.zip') == receipt['score']['pack_sha256']
     archive = runs / 'floating-grid-depth-next-round/atlas'
-    paths = [archive / ('fixed-' + light) / 'projected-consensus' / name / 'reconstruction.zip',
+    fixed_name = 'layouts' if light == 'distinct-layouts' else light
+    paths = [archive / ('fixed-' + fixed_name) / 'projected-consensus' / name / 'reconstruction.zip',
              archive / ('combined-' + cohort) / 'projected-consensus' / name / 'reconstruction.zip',
              runs / 'floating-appearance-grid-promotion/anchored-replay-integrity' / cohort / name / 'reconstruction.zip',
              base / 'reconstruction.zip']
@@ -60,11 +63,14 @@ def run(job):
         attach(charts, main, assembly['joins'], image.size)
         pre = dict(main['blocks'])
         offered = []
+        first_choices = []
         ordinary = material._agreement
 
         def collecting(crop, mask, h, current, catalog):
             offered.append((crop, mask))
-            return ordinary(crop, mask, h, current, catalog)
+            result = ordinary(crop, mask, h, current, catalog)
+            first_choices.append((current, result))
+            return result
 
         with patch.object(material, '_agreement', collecting):
             baseline = material.reassign(charts, main, rgb, planes)
@@ -77,7 +83,14 @@ def run(job):
         gain = source_gain(offered[i] for i in indices)
         main['blocks'] = pre
 
+        choices = iter(first_choices)
+
         def normalized(crop, mask, h, current, catalog):
+            prior, choice = next(choices)
+            if current != prior:
+                raise ValueError('Replayed source cell order changed.')
+            if keep_ordinary and choice != prior:
+                return choice
             return ordinary(np.clip(crop * gain, 0, 255), mask, h, current, catalog)
 
         with patch.object(material, '_agreement', normalized):
@@ -91,6 +104,8 @@ def run(job):
     assert written == {p: normalize_id(v) for p, v in main['blocks'].items()}
     assert written.keys() == decoded_pack(target).keys()
     updated = dict(assembly, size=len(written), assigned=list(main['assigned']))
+    if updated['orientation'] is None:
+        updated['orientation'], _ = selected_wall_orientation(charts, main['origins'])
     reference = load_reference(case)
     before, before_map = score_export(case, target, updated, reference=reference)
     after, after_map = score_export(case, pack, updated, reference=reference)
@@ -125,16 +140,21 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--all-heldout', action='store_true', help='Replay every validation and test layout.')
+    parser.add_argument('--keep-ordinary', action='store_true',
+                        help='Keep accepted ordinary replacements and normalize only on abstentions.')
+    parser.add_argument('--distinct-layouts', action='store_true', help='Use 23 independent non-Front layouts.')
     args = parser.parse_args()
     bank = args.runs / 'floating-grid-headroom-round/grid-bank'
     _, layouts = selected(bank, per_family=None if args.all_heldout else 2)
     expected = {r['id']: r for r in read(Path('benchmark/reviews/floating-projected-atlas-materials/verification.json.gz'))['frozen']}
-    jobs = [(args.runs, c, expected[c['id']], args.output) for group in layouts for c in group
-            if c['split'] != 'train']
+    cases = [c for group in layouts for c in group if c['split'] != 'train']
+    if args.distinct_layouts:
+        cases = read(bank / 'guard-new-layouts/appearance/fixtures.json')['cases']
+    jobs = [(args.runs, c, expected[c['id']], args.output, args.keep_ordinary) for c in cases]
     with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(run, jobs))
     grouped = {}
-    for light in ('all', 'morning', 'noon', 'afternoon'):
+    for light in ['all', *sorted({r['light'] for r in rows})]:
         subset = [r for r in rows if light == 'all' or r['light'] == light]
         grouped[light] = {a: {k: pooled_scores([r[a][k] for r in subset]) for k in ('geometry','scores')}
                           for a in ('baseline', 'candidate')}
