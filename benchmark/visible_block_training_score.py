@@ -2,9 +2,10 @@
 
 import argparse
 from collections import Counter, defaultdict
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
+from shutil import copytree
 from tempfile import TemporaryDirectory
 
 import cv2
@@ -36,6 +37,20 @@ FACE_IOU = .80
 WALL_Y_MAX = .67
 PROPOSAL_ARMS = ('source_ruler', 'learned')
 ARMS = ('appearance_grid', *PROPOSAL_ARMS)
+AXIS_CATEGORIES = ('neither', 'one', 'both')
+
+
+def wall_measurement(count, charts):
+    """Use the incumbent's completed input chart when it recovered a 2D wall ruler."""
+    dimensions = count.get('dimensions', {}).get('blocks', [None, None])
+    if not isinstance(dimensions, list) or len(dimensions) != 2:
+        raise ValueError(f'Expected two rectified Counter dimensions: {dimensions}')
+    counter_axes = [value is not None for value in dimensions]
+    fitted = [chart['id'] for chart in charts if chart.get('cells')]
+    axes = [True, True] if fitted else counter_axes.copy()
+    return dict(category=AXIS_CATEGORIES[sum(axes)], axes=axes, counter_axes=counter_axes,
+                counter_dimensions=dimensions, chart_ids=fitted,
+                measurement='fitted_chart' if fitted else 'block_counter')
 
 
 @dataclass
@@ -50,6 +65,8 @@ class SourceWallInputs:
     unmeasured: dict
     masks: dict
     source_sha256: str
+    wall_measurements: dict
+    all_wall_masks: dict
 
     @classmethod
     def load(cls, source: Path, baseline_folder: Path):
@@ -66,16 +83,26 @@ class SourceWallInputs:
             image = native.convert('RGB')
         rgb = np.asarray(image)
         sky = sky_support(image)
-        existing = {parent(chart['id']) for chart in packet['charts']}
-        unmeasured = {
+        chart_groups = defaultdict(list)
+        for chart in packet['charts']:
+            chart_groups[parent(chart['id'])].append(chart)
+        walls_with_support = {
             plane['id']: plane for plane in planes
             if plane.get('support') and plane.get('normal_camera') is not None
             and abs(plane['normal_camera'][1]) < WALL_Y_MAX
-            and count_rows.get(plane['id'], {}).get('dimensions', {}).get('blocks') == [None, None]
         }
-        masks = {key: native_mask(plane, image.size) & ~sky for key, plane in unmeasured.items()}
-        walls = {key: plane for key, plane in unmeasured.items() if key not in existing and masks[key].any()}
-        return cls(rgb, sky, packet, planes, walls, unmeasured, masks, source_sha)
+        all_masks = {}
+        for key, plane in walls_with_support.items():
+            mask = native_mask(plane, image.size) & ~sky
+            if mask.any():
+                all_masks[key] = mask
+        measures = {key: wall_measurement(count_rows.get(key, {}), chart_groups.get(key, ())) for key in all_masks}
+        unmeasured = {key: walls_with_support[key] for key, measure in measures.items()
+                      if measure['category'] == 'neither'}
+        # Do not replace explicit depth partitions, even an empty saved chart.
+        walls = {key: plane for key, plane in unmeasured.items() if key not in chart_groups}
+        masks = {key: all_masks[key] for key in unmeasured}
+        return cls(rgb, sky, packet, planes, walls, unmeasured, masks, source_sha, measures, all_masks)
 
 
 def prepare_case(source: Path, baseline_folder: Path):
@@ -272,25 +299,31 @@ def _stage_counts(quads, owners, faces, targets):
 
 
 def _wall_metrics(inputs, surface, proposals, exports, owners, faces, blocks):
-    target_dims, targets = _visible_mask_faces(inputs.masks[surface], owners, faces, blocks)
+    mask = inputs.all_wall_masks[surface]
+    measurement = inputs.wall_measurements[surface]
+    target_dims, targets = _visible_mask_faces(mask, owners, faces, blocks)
     row = dict(surface=surface, eligible=surface in inputs.walls, dimensions=target_dims,
-               observed_pixels=int(inputs.masks[surface].sum()), targets={k: len(v) for k, v in targets.items()}, arms={})
+               measurement=measurement, observed_pixels=int(mask.sum()),
+               targets={k: len(v) for k, v in targets.items()}, arms={})
     base_charts = [chart for chart in inputs.packet['charts'] if parent(chart['id']) == surface]
     for arm in ARMS:
         proposal = proposals.get(arm, {}).get(surface, {})
         raw, offered, retained = (proposal.get(key) for key in ('raw', 'offered', 'retained'))
-        before = base_charts if arm == 'appearance_grid' else [raw]
-        after = base_charts if arm == 'appearance_grid' else [retained]
+        before, admitted, after = ([raw], [offered], [retained]) if proposal else (base_charts,) * 3
         stages = {
             'sampled': (quad for chart in before for quad in _cell_quads(chart)),
-            'offered': (quad for chart in (before if arm == 'appearance_grid' else [offered])
-                        for quad in _cell_quads(chart)),
+            'offered': (quad for chart in admitted for quad in _cell_quads(chart)),
             'retained': (quad for chart in after for quad in _cell_quads(chart)),
             'exported': (np.asarray(cell['quad']) for cell in exports[arm]),
         }
+        representative = max((chart for chart in after if chart and chart['cells']),
+                             key=lambda chart: len(chart['cells']), default=None)
+        span = _sampled_span(representative)
+        dimensions = (proposal['dimensions'] if proposal else span if measurement['chart_ids']
+                      else measurement['counter_dimensions'])
         row['arms'][arm] = dict(proposed=bool(proposal), status=proposal.get('status'),
-                                dimensions=proposal.get('dimensions', [None, None]),
-                                sampled_dimensions=_sampled_span(after[0]) if len(after) == 1 else [None, None],
+                                dimensions=dimensions,
+                                sampled_dimensions=span,
                                 **{key: _stage_counts(quads, owners, faces, targets) for key, quads in stages.items()})
     return row
 
@@ -308,12 +341,17 @@ def _source_phase(job):
     proposals = {arm: sample_proposals(inputs, choices, arm)
                  for arm, choices in zip(PROPOSAL_ARMS, (ruler, learned), strict=True)}
     save(out / 'source-proposals.json.gz', proposals)
-    for arm in ARMS:
-        _assemble(inputs, out / arm, proposals.get(arm, {}).values())
     replay = out / 'appearance_grid'
+    _assemble(inputs, replay)
     if (any(read(baseline / file) != read(replay / file) for file in ('assembly.json', 'oriented-charts.json'))
             or decoded_pack(baseline / 'reconstruction.zip') != decoded_pack(replay / 'reconstruction.zip')):
         raise ValueError(f'Source chart handoff did not reproduce the ordinary assembly for {name}')
+    for arm, charts in proposals.items():
+        retained = [row for row in charts.values() if (row.get('retained') or {}).get('cells')]
+        if retained:
+            _assemble(inputs, out / arm, retained)
+        else:
+            copytree(replay, out / arm)
     proof = dict(source_sha256=expected, original_charts_sha256=digest(baseline / 'charts.json'),
                  original_assembly_sha256=digest(baseline / 'assembly.json'),
                  original_pack_sha256=digest(baseline / 'reconstruction.zip'),
@@ -337,13 +375,19 @@ def _score_phase(job):
     reference = load_reference(entry)
     owners, faces, blocks = native_reference(entry, reference)
     scores, by_surface, registered = {}, {}, {}
+    decoded = {}
     for arm in ARMS:
         folder = out / arm
-        if any(digest(folder / file) != value for file, value in proof['arms'][arm].items()):
+        files = proof['arms'][arm]
+        if any(digest(folder / file) != value for file, value in files.items()):
             raise ValueError(f'Prepared assembly proof differs for {entry["id"]}/{arm}')
-        assembly = read(folder / 'assembly.json')
-        scored, aligned = score_export(entry, folder / 'reconstruction.zip', assembly, reference=reference)
-        cells, registered[arm] = _exported_cells(folder, assembly, scored)
+        key = tuple(files[name] for name in ('assembly.json', 'oriented-charts.json', 'reconstruction.zip'))
+        if key not in decoded:
+            assembly = read(folder / 'assembly.json')
+            scored, aligned = score_export(entry, folder / 'reconstruction.zip', assembly, reference=reference)
+            cells, registered_cells = _exported_cells(folder, assembly, scored)
+            decoded[key] = (assembly, scored, aligned, cells, registered_cells)
+        assembly, scored, aligned, cells, registered[arm] = decoded[key]
         if aligned != {point: cell['block'] for point, cell in registered[arm].items()}:
             raise ValueError(f'Replayed source cells disagree with registered positions for {entry["id"]}/{arm}')
         save(folder / 'aligned-placements.json.gz', [[*p, block] for p, block in sorted(aligned.items())])
@@ -358,7 +402,7 @@ def _score_phase(job):
                 or original_registered != registered['appearance_grid']):
             raise ValueError(f'Saved baseline score or source-position provenance changed for {entry["id"]}')
     walls = [_wall_metrics(inputs, surface, proposals, {arm: by_surface[arm][surface] for arm in ARMS},
-                           owners, faces, blocks) for surface in inputs.unmeasured]
+                           owners, faces, blocks) for surface in inputs.wall_measurements]
     for arm in PROPOSAL_ARMS:
         affected = {key for key, proposal in proposals[arm].items() if (proposal.get('retained') or {}).get('cells')}
         scores[arm]['paired'] = _paired(registered['appearance_grid'], registered[arm], reference.truth, affected)
@@ -366,6 +410,9 @@ def _score_phase(job):
                                                 != decoded_pack(out / 'appearance_grid/reconstruction.zip'))
     row = dict(id=entry['id'], family=entry['family'], split=entry['split'], condition=entry['condition'],
                source_sha256=entry['rgb_sha256'], reference_sha256=entry['reference_sha256'], walls=walls, arms=scores)
+    for field in ('archetype', 'palette_group', 'angle_group', 'light_group'):
+        if field in entry:
+            row[field] = entry[field]
     save(out / 'score.json', row)
     return row
 
@@ -399,6 +446,8 @@ def _wall_totals(walls, arm):
 def _group(rows):
     walls = [wall for row in rows for wall in row['walls']]
     eligible = [wall for wall in walls if wall['eligible']]
+    by_category = {category: [wall for wall in walls if wall['measurement']['category'] == category]
+                   for category in AXIS_CATEGORIES}
     result = {}
     for arm in ARMS:
         arms = [row['arms'][arm] for row in rows]
@@ -407,7 +456,9 @@ def _group(rows):
         for score in scores:
             for kind, values in score['targets'].items():
                 kinds[kind].update(values)
-        report = dict(unmeasured_walls=_wall_totals(walls, arm), eligible_uncharted_walls=_wall_totals(eligible, arm),
+        report = dict(unmeasured_walls=_wall_totals(by_category['neither'], arm),
+                      by_incumbent_axes={category: _wall_totals(items, arm) for category, items in by_category.items()},
+                      eligible_uncharted_walls=_wall_totals(eligible, arm),
                       geometry=pooled_scores([score['geometry'] for score in scores]),
                       scores=pooled_typed([score['scores'] for score in scores]),
                       registrations=dict(Counter(score['registration_status'] for score in scores)),
@@ -488,30 +539,52 @@ def capture_fixtures(root, split, *, ids=(), frozen_receipt=None):
 
 
 def _prepare_source(job):
-    source, expected, folder = job
+    source, expected, folder, *reuse = job
     cv2.setNumThreads(1)
     if digest(source) != expected:
         raise ValueError(f'Fixture RGB hash differs: {source}')
     if folder.exists():
         SourceWallInputs.load(source, folder)
-        return
+        return 'verified'
     # Floating creates nested scratch paths. A short staging path leaves room
     # for them on Windows even when fixture IDs and the final output are long.
     folder.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=folder.parent.parent, prefix='.p-') as scratch:
         temporary = Path(scratch)
-        prepare_case(source, temporary)
+        donor = next((candidate for candidate in reuse if (candidate / 'charts.json').is_file()), None)
+        if donor is None:
+            prepare_case(source, temporary)
+        else:
+            SourceWallInputs.load(source, donor)
+            copytree(donor, temporary, dirs_exist_ok=True)
         temporary.rename(folder)
+    return 'reused' if donor is not None else 'built'
 
 
-def _prepare_baseline(folder, workers):
+def _prepare_baseline(folder, workers, reuse=()):
     entries = read(folder / 'fixtures.json')['cases']
     if not entries or len({row['id'] for row in entries}) != len(entries):
         raise ValueError('Fixture manifest needs nonempty unique case IDs')
-    jobs = [(Path(row['variants']['original']['image']), row['rgb_sha256'], folder / 'original' / row['id'])
+    jobs = [(Path(row['variants']['original']['image']), row['rgb_sha256'], folder / 'original' / row['id'],
+             *(root / 'original' / row['id'] for root in reuse))
             for row in entries]
+    states, errors = Counter(), {}
     with ProcessPoolExecutor(workers, initializer=mark_image_only) as pool:
-        list(pool.map(_prepare_source, jobs))
+        pending = {pool.submit(_prepare_source, job): row['id'] for job, row in zip(jobs, entries, strict=True)}
+        for done in as_completed(pending):
+            key = pending[done]
+            try:
+                result = done.result()
+            except Exception as error:
+                errors[key] = f'{type(error).__name__}: {error}'
+                print(key, errors[key], flush=True)
+            else:
+                states[result] += 1
+                print(key, result, flush=True)
+    save(folder / 'prepare-report.json', dict(selected=len(jobs), complete=states.total(), states=states, failed=errors,
+                                               fixtures_sha256=digest(folder / 'fixtures.json')))
+    if errors:
+        raise ValueError(f'{len(errors)} source preparations failed. Successful outputs can be reused on retry.')
 
 
 def _compare(args):
@@ -540,6 +613,7 @@ def _compare(args):
                  frozen_receipt_sha256=frozen_sha, planned_frames=fixture_document.get('available'),
                  scorer_sha256=digest(Path(__file__)), face_iou=FACE_IOU, source_ruler=not args.skip_ruler,
                  support='dominant first-hit owner and complete projected face IoU',
+                 axis_categories='A nonempty fitted wall chart measures both grid axes. Otherwise use the two Block Counter dimensions.',
                  dimensions='visible world-cell extent of the dominant full-cube wall plane within each source mask')
     if args.out.exists():
         raise ValueError(f'Use a private new score output directory: {args.out}')
@@ -555,9 +629,10 @@ def _compare(args):
         save(args.out / 'source-receipts.json', source_receipts)
         rows = list(pool.map(_score_phase, baseline_jobs))
     groups = {'all': _group(rows)}
-    for field in ('family', 'condition', 'split'):
-        groups[field] = {value: _group([row for row in rows if row[field] == value])
-                         for value in sorted({row[field] for row in rows})}
+    for field in ('family', 'condition', 'split', 'archetype', 'palette_group', 'angle_group', 'light_group'):
+        if all(field in row for row in rows):
+            groups[field] = {value: _group([row for row in rows if row[field] == value])
+                             for value in sorted({row[field] for row in rows})}
     groups['family_condition'] = {family: {kind: _group(matched) for kind in groups['condition']
                                            if (matched := [row for row in rows if row['family'] == family
                                                            and row['condition'] == kind])}
@@ -581,6 +656,7 @@ def main(argv=None):
     prepare = commands.add_parser('prepare', help='Prepare Appearance Grid artifacts using only selected RGB files.')
     prepare.add_argument('--baseline', type=Path, required=True)
     prepare.add_argument('--workers', type=int, default=1)
+    prepare.add_argument('--reuse', action='append', type=Path, default=[], help='Reuse existing verified source packets.')
     compare = commands.add_parser('compare', help='Freeze all screenshot-only arms, then read scoring references.')
     compare.add_argument('--baseline', type=Path, required=True, help='Run folder containing fixtures.json and original/.')
     compare.add_argument('--out', type=Path, required=True)
@@ -603,7 +679,7 @@ def main(argv=None):
         if args.workers < 1:
             parser.error('--workers must be at least one')
         if args.mode == 'prepare':
-            _prepare_baseline(args.baseline, args.workers)
+            _prepare_baseline(args.baseline, args.workers, args.reuse)
         else:
             _compare(args)
 

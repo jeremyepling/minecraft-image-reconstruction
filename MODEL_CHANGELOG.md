@@ -4,6 +4,8 @@ These entries cover model inputs, rules around model outputs, and evaluation cha
 
 ### November 29, 2026
 
+- **Experiment · validate the visible-block reader before scaling.** A 24-wall overfit recovered all dimension pairs. A fresh 192-image pilot on exact native chips and screenshot-only Appearance Grid masks found much larger alignment errors on independent validation families. Epoch 25's best reconstruction gate offered two native face matches and lost both at the atlas filter. All ten settings failed the reconstruction gate and the Front 100 diagnostic tied the incumbent. Keep full fitting separate from capture and leave the sealed test closed. [Learning diagnostics and paired reconstruction](training/visible-block-v1-evidence/VALIDATION_PILOT.md)
+
 - **Experiment · visible-block training v1.** A native Java 26.3 smoke verified cutout ownership, live neighbor-dependent states, framing, and hash-preserving capture resume. A whole-wall bootstrap read both dimensions exactly on 3 of 110 validation walls. The frozen guard kept the incumbent on the three-view Front 100 regression. A source-only ruler added four correct Arcade positions and four exact IDs with zero new extras. Keep the model experimental and measure the frozen new-corpus model on whole held-out families before evaluating promotion. [Runbook and measured results](training/VISIBLE_BLOCK_V1.md)
 
 ### November 28, 2026

@@ -55,25 +55,47 @@ Use `audit --allow-partial` to inspect an incomplete capture. The independent re
     --atlas "$shared/floating-front-100-v1-java26.3/atlas/atlas.json"
 ```
 
-## Reproducible inference
+## Learning validation
 
-Fit and select with train and validation families. Open the sealed test only with frozen checkpoint, preprocessing and uncertainty thresholds. The predictor receives only RGB, source-derived wall evidence and the selected game version. Recorded pose, source readback and native labels enter supervision and scoring. A face visible in another camera pose remains unknown for this frame. Compare the candidate, Appearance Grid and a source-only ruler through the same assembler. Review visible cells and lost neighboring walls as well as the final decoded blocks.
+Use the actual screenshot-only Appearance Grid handoff for each pilot image. Inventory **neither**, **one** and **both** measured axes before choosing training walls. The candidate only offers grids for eligible neither-axis walls. General wall examples remain in training. Freeze the development selection before opening its labels and use the existing validation families for checkpoint selection.
 
 ```powershell
 $runtime = "$shared/runtime"
 $scorePython = 'C:/Users/jerem/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
-$env:PYTHONPATH = "$runtime/opencv-4.12.0.88"
+$env:PYTHONPATH = "$runtime/onnxruntime-1.23.2;$runtime/opencv-4.12.0.88"
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
-$atlas = "$shared/floating-front-100-v1-java26.3/atlas"
-$model = "$data/models/full-v1"
-& $python -m training.visible_block_v1 train --capture-root "$data/full" --out $model
-& $python -m training.visible_block_v1 evaluate --capture-root "$data/full" --split test `
-    --model $model --out "$data/evaluations/full-v1-test" --scoring-python $scorePython `
-    --scoring-dependencies "$runtime/onnxruntime-1.23.2" --model-root "$runtime/surface-models" `
-    --atlas $atlas --workers 4
+$env:MINECRAFT_MOGE_ONNX = "$runtime/surface-models/moge-2-vits.onnx"
+$env:MINECRAFT_DEPTH_ONNX = "$runtime/surface-models/depth-v2-small-uint8.onnx"
+$env:MCIR_PREPARED_ATLAS_26_3 = "$shared/floating-front-100-v1-java26.3/atlas"
+$pilot = "$data/pilot-v2"
+
+# Freeze once against a quiescent, audited development snapshot.
+& $scorePython -m training.visible_block_v1 incumbent freeze --capture-root "$data/full" --out $data
+foreach ($split in 'train', 'validation') {
+    & $scorePython -m benchmark.visible_block_training_score prepare --baseline "$data/tiny-source-v2/$split" --workers 3
+}
+
+$env:PYTHONPATH = "$runtime/opencv-4.12.0.88"
+& $python -m training.visible_block_v1 pilot prepare --baseline "$data/tiny-source-v2/train" `
+    --baseline "$data/tiny-source-v2/validation" --out "$pilot/tiny-examples"
+& $python -m training.visible_block_v1 pilot overfit --index "$pilot/tiny-examples/index.json" `
+    --count 24 --out "$pilot/overfit-check"
+& $python -m training.visible_block_preprocess_review --index "$pilot/tiny-examples/index.json" `
+    --out "$pilot/preprocess-review"
 ```
 
-The evaluator prepares the Appearance Grid artifacts from the selected RGB files, freezes all proposals and then loads the references. Its `scores/summary.json` contains the paired per-family and per-condition results. Use `--baseline "$data/front100-regression"` in place of `--capture-root` and `--split` to repeat against the three fixed Front 100 regression images. Baseline preparation can reuse verified source artifacts under the same frozen image selection.
+On a passing tiny overfit check, prepare the frozen `pilot-source-v2` train and validation packets with the same incumbent commands. Use `pilot prepare`, `pilot fit` and `pilot propose` for the 192-image cohort. Read the command-specific help for exact parameters. Replay the validation shortlist with `benchmark.visible_block_validation_shortlist`. Compare placement, exact IDs, matched projected faces and lost neighbors on the same assembler. Select a candidate and numeric confidence gate using reconstruction results, and keep the incumbent when the candidate has insufficient evidence.
+
+For a larger axis census, use `incumbent freeze --census` with a new output snapshot. It includes every admitted train and validation frame in the frozen plan order. Prepare the two resulting source manifests with the same benchmark worker and run `incumbent inventory` on each baseline directory. The inventory can report partial progress while packets arrive. Keep the sealed test out of development census, fitting and confidence calibration.
+
+The input is the whole-image context, screenshot-derived wall support and four exact 32 × 32 native RGB chips. The projected grid and native ray depth are label-only. At the target plane, classify a first hit on the wall as occupied, an unobstructed crossing as known empty and a nearer hit or an unresolved boundary as unknown. Unknown locations carry no occupancy loss.
+
+The capture-only PowerShell helper keeps the long render job separate from fitting. The pilot check is a separate operation. A failed pilot leaves full-corpus fitting and sealed scoring pending. The historical bootstrap `train` and `evaluate` commands remain available for reproducing the recorded comparisons.
+
+```powershell
+./training/Invoke-VisibleBlockTraining.ps1 -Phase Capture -CaptureRoot "$data/full" `
+    -Python $python -CaptureWorkers 4
+```
 
 See the [verified v1 receipts and examples](visible-block-v1-evidence/README.md) for capture, training, and regression results.

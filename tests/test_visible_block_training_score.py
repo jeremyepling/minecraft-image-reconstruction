@@ -9,6 +9,8 @@ from unittest.mock import patch
 import numpy as np
 
 from benchmark import visible_block_training_score as scorer
+from benchmark.visible_block_source_pilot import choose_views
+from benchmark.visible_block_validation_shortlist import _failure_reasons, reconstruction_rank
 
 
 class VisibleBlockTrainingScoreTests(unittest.TestCase):
@@ -70,3 +72,42 @@ class VisibleBlockTrainingScoreTests(unittest.TestCase):
                 scorer._prepare_source((source, scorer.digest(source), output))
             self.assertEqual((output / 'charts.json').read_bytes(), b'prepared')
             self.assertEqual({file.name for file in root.iterdir()}, {'rgb.png', 'original'})
+
+    def test_wall_measurement_counts_recovered_chart_and_preserves_counter_axes(self):
+        missing = {'dimensions': {'blocks': [None, None]}}
+        partial = {'dimensions': {'blocks': [None, 6]}}
+        complete = {'dimensions': {'blocks': [12, 6]}}
+        self.assertEqual(scorer.wall_measurement(missing, [{'id': 'wall~p0', 'cells': []}])['category'], 'neither')
+        self.assertEqual(scorer.wall_measurement(partial, [])['axes'], [False, True])
+        self.assertEqual(scorer.wall_measurement(partial, [])['category'], 'one')
+        self.assertEqual(scorer.wall_measurement(complete, [])['category'], 'both')
+        recovered = scorer.wall_measurement(partial, [{'id': 'wall~p1', 'cells': [{'u': 0, 'v': 0}]}])
+        self.assertEqual((recovered['category'], recovered['axes'], recovered['counter_axes']),
+                         ('both', [True, True], [False, True]))
+        self.assertEqual(recovered['chart_ids'], ['wall~p1'])
+
+    def test_source_pilot_is_order_invariant_and_covers_every_archetype(self):
+        source = [dict(id=f'{archetype}-{layout}-{member}', archetype=archetype,
+                       layout=f'{archetype}-{layout}', pair_kind='cube-decorated', member=member,
+                       palette_id='masonry' if layout else 'concrete', angle='left', lighting='noon')
+                  for archetype in range(8) for layout in range(2) for member in range(2)]
+        chosen = choose_views(source, 24)
+        self.assertEqual(chosen, choose_views(list(reversed(source)), 24))
+        self.assertEqual(len({view['id'] for view in chosen}), 24)
+        self.assertEqual(len({view['archetype'] for view in chosen[:8]}), 8)
+        self.assertEqual(len({view['layout'] for view in chosen[:16]}), 16)
+
+    def test_reconstruction_rank_is_distinct_from_promotion_guard(self):
+        def arm(f1, faces, lost=0):
+            score = {'strict': {'f1': f1, 'correct': round(20 * f1)}, 'facade': {'f1': f1}}
+            return {'placement': score, 'position_plus_id': score, 'stage_faces': {'exported': {'full_cube': faces}},
+                    'paired': {'lost_neighbor_positions': lost}}
+
+        baseline = arm(.20, 0)
+        ruler = arm(.25, 5)
+        safe = arm(.35, 6)
+        harmful = arm(.40, 8, lost=1)
+        self.assertEqual(_failure_reasons(safe, baseline, ruler), [])
+        self.assertIn('previously correct neighboring blocks lost', _failure_reasons(harmful, baseline, ruler))
+        self.assertGreater(reconstruction_rank({'metrics': harmful, 'threshold': .50}),
+                           reconstruction_rank({'metrics': safe, 'threshold': .50}))

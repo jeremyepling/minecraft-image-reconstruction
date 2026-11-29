@@ -1,5 +1,7 @@
 # Visible-block training v1 evidence
 
+See the [strengthened learning validation](VALIDATION_PILOT.md) for the tiny overfit check, native preprocessing review, source-only input audit and bounded pilot.
+
 The frozen recipe schedules 27,648 frames for 1,152 deterministic layouts in 48 families. The train, validation and test targets are 18,432, 4,608 and 4,608 frames. The normalized occupancy audit found 1,977 distinct position sets across the matched variants and zero duplicates across layouts, including across splits. The twelve palettes are equally represented, and 338 of the 384 mixed layout pairs contain 5–25% decorative positions. [Recipe audit](recipe-audit-summary.json) · [Base sprite ties](appearance-ties.json)
 
 The independent Java 26.3 smoke captured 32 frames from eight archetypes at 1440 × 900. Smallest edge clearance was 6%. Every one of the 16 light pairs changed visible structure pixels by at least 1.81 mean RGB levels. The verified payload used 69.7 MB, or 2.18 MB per frame. The fixed-settle capture ran for 127.7 seconds and peaked at 167.3 MB including disposable client files. At that peak the drive had 603.2 GB free. The ready-settle capture matched every fixed-settle PNG and raster, including across an interruption. It retained 11 verified frames and captured the other 21 in a second client. The total ready-settle runtime was 103.2 seconds including both startups. [Audit](smoke-audit.json) · [Checksums](smoke-frame-checksums.json) · [Readiness and restart](smoke-resume-and-readiness.json)

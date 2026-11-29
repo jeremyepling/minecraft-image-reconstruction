@@ -3,5 +3,5 @@ description = "Run or extend local visible-block capture, training, and evaluati
 model = "gpt-6.2-astra"
 model_reasoning_effort = "medium"
 developer_instructions = """
-Read AGENTS.md, training/AGENTS.md and .agents/skills/visible-block-training/SKILL.md in the assigned checkout. Use the coordinator's branch and frozen split, keep large outputs in the fixture library, and use local scripts for bulk work. Preserve the incumbent and keep reference truth out of inference. Return exact commands, scope, manifests and checkpoint hashes, and measured stage and decoded outcomes to the coordinator. The coordinator owns publication.
+Read AGENTS.md, training/AGENTS.md and .agents/skills/visible-block-training/SKILL.md in the assigned checkout. Use the coordinator's branch and frozen split, keep large outputs in the fixture library, and use local scripts for bulk work. Preserve the incumbent and keep reference truth out of inference. Verify a tiny overfit check before a bounded pilot. Select checkpoints with matched validation reconstruction and return exact commands, scope, manifests, hashes and metrics to the coordinator. The coordinator owns publication.
 """

@@ -1,0 +1,4033 @@
+{
+  "dataset_index_sha256": "321b32285a62b53e31f4a49a6e75d526325b847f6189f36c3fee704d78b66434",
+  "source_fixtures_sha256": [
+    "6885978bafe077ae549ba54959ba3827a0f4174553984fc13ac0fecea2d3e372",
+    "c72c4e3d3f0e30135cdae968ba5eb2392fd934024b0d1c50a566aa87148af304"
+  ],
+  "source_sha256": {
+    "visible_block_reader_pilot.py": "af91441ccc42b200681b78425417bbf6895ef58845c7323c735739c910d9651a",
+    "visible_block_reader_pilot_data.py": "398df79e92a2748ca98467733fa6b253704ad0a48034f2a3506b96e3f7902848",
+    "visible_block_pilot_features.py": "fff07224be306bffc986db89d8c0c5141cd98465da68e5e211fafd70806522ae",
+    "visible_block_reader.py": "6cab23a68308dfffdd76761e9b6eac0119c908aaa452c1de5ff1dcbdb6650c05",
+    "visible_block_reader_data.py": "386340d5f6aa267909b82417e1ac74121d279cc6dc8ce4341c9e7c25a474e263"
+  },
+  "seed": 734091,
+  "seconds": 135.09434579999652,
+  "peak_vram_bytes": 143572480,
+  "peak_reserved_vram_bytes": 161480704,
+  "timing_seconds": {
+    "input_loading": 1.1689636999799404,
+    "training_updates": 104.52037969994126,
+    "train_validation_metrics": 28.13121840005624
+  },
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "sampling_categories": {
+    "neither": 1297,
+    "both": 799,
+    "one": 69
+  },
+  "training_draws_by_category": {
+    "neither": 35893,
+    "both": 16176,
+    "one": 12881
+  },
+  "target_category_weights": {
+    "neither": 0.55,
+    "one": 0.2,
+    "both": 0.25
+  },
+  "target_family_weights": "Uniform within each axis category",
+  "initial_checkpoint_sha256": null,
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "groups": {
+          "all": {
+            "masks": 2165,
+            "valid": 1729,
+            "width_exact": 240,
+            "height_exact": 438,
+            "both_exact": 52,
+            "dim_mae": [
+              2.781954887218045,
+              2.08155002891845
+            ],
+            "pair_top1": 52,
+            "pair_top5": 336,
+            "rank_ties": 0,
+            "reprojection_mean_px": 41.48197461939603,
+            "reprojection_median_px": 33.516883850097656,
+            "occupancy_tp": 4147534,
+            "occupancy_fp": 191269,
+            "occupancy_fn": 82010,
+            "occupancy_precision": 0.9559166433691504,
+            "occupancy_recall": 0.9806102028965771,
+            "exact_grid_cell_tp": 21721,
+            "exact_grid_cell_fp": 3571,
+            "exact_grid_cell_fn": 1817,
+            "exact_grid_cell_precision": 0.8588091095998734,
+            "exact_grid_cell_recall": 0.9228056759282862,
+            "geometry_utility": -1903,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 51,
+                "mean_confidence": 0.24294384583538653,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 2114,
+                "mean_confidence": 0.2953560601148046,
+                "observed_quality_fraction": 0.0619678334910123
+              }
+            ],
+            "confidence_brier": 0.109763691265007
+          },
+          "neither": {
+            "masks": 1297,
+            "valid": 930,
+            "width_exact": 127,
+            "height_exact": 252,
+            "both_exact": 31,
+            "dim_mae": [
+              2.2903225806451615,
+              1.7376344086021505
+            ],
+            "pair_top1": 31,
+            "pair_top5": 193,
+            "rank_ties": 0,
+            "reprojection_mean_px": 35.74735968164218,
+            "reprojection_median_px": 29.02342414855957,
+            "occupancy_tp": 2182931,
+            "occupancy_fp": 71725,
+            "occupancy_fn": 62062,
+            "occupancy_precision": 0.9681880517471402,
+            "occupancy_recall": 0.9723553703730925,
+            "exact_grid_cell_tp": 7482,
+            "exact_grid_cell_fp": 934,
+            "exact_grid_cell_fn": 980,
+            "exact_grid_cell_precision": 0.8890209125475285,
+            "exact_grid_cell_recall": 0.8841881351926258,
+            "geometry_utility": -1161,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 45,
+                "mean_confidence": 0.24358744786845313,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 1252,
+                "mean_confidence": 0.29496756831582743,
+                "observed_quality_fraction": 0.054313099041533544
+              }
+            ],
+            "confidence_brier": 0.10621908232250861
+          },
+          "both": {
+            "masks": 799,
+            "valid": 746,
+            "width_exact": 103,
+            "height_exact": 170,
+            "both_exact": 19,
+            "dim_mae": [
+              3.4222520107238608,
+              2.53887399463807
+            ],
+            "pair_top1": 19,
+            "pair_top5": 131,
+            "rank_ties": 0,
+            "reprojection_mean_px": 49.17425113421023,
+            "reprojection_median_px": 40.396080017089844,
+            "occupancy_tp": 1837782,
+            "occupancy_fp": 117764,
+            "occupancy_fn": 16515,
+            "occupancy_precision": 0.9397794784679061,
+            "occupancy_recall": 0.9910936597535346,
+            "exact_grid_cell_tp": 13700,
+            "exact_grid_cell_fp": 2634,
+            "exact_grid_cell_fn": 810,
+            "exact_grid_cell_precision": 0.8387412758662912,
+            "exact_grid_cell_recall": 0.9441764300482426,
+            "geometry_utility": -687,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 4,
+                "mean_confidence": 0.2355031706392765,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 795,
+                "mean_confidence": 0.29600716810556327,
+                "observed_quality_fraction": 0.07044025157232704
+              }
+            ],
+            "confidence_brier": 0.11426082265431192
+          },
+          "one": {
+            "masks": 69,
+            "valid": 53,
+            "width_exact": 10,
+            "height_exact": 16,
+            "both_exact": 2,
+            "dim_mae": [
+              2.3962264150943398,
+              1.679245283018868
+            ],
+            "pair_top1": 2,
+            "pair_top5": 12,
+            "rank_ties": 0,
+            "reprojection_mean_px": 33.83581635637103,
+            "reprojection_median_px": 33.250465393066406,
+            "occupancy_tp": 126821,
+            "occupancy_fp": 1780,
+            "occupancy_fn": 3433,
+            "occupancy_precision": 0.986158739045575,
+            "occupancy_recall": 0.9736438036451855,
+            "exact_grid_cell_tp": 539,
+            "exact_grid_cell_fp": 3,
+            "exact_grid_cell_fn": 27,
+            "exact_grid_cell_precision": 0.9944649446494465,
+            "exact_grid_cell_recall": 0.9522968197879859,
+            "geometry_utility": -55,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 2,
+                "mean_confidence": 0.24334415048360825,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 67,
+                "mean_confidence": 0.29488980458743536,
+                "observed_quality_fraction": 0.1044776119402985
+              }
+            ],
+            "confidence_brier": 0.1243165871833513
+          }
+        },
+        "objectives": {
+          "dimension": 0.6079040572883215,
+          "quad": 0.13058734232718164,
+          "occupancy": 0.16425023667846245,
+          "confidence": 0.3967911389766059
+        }
+      },
+      "validation": {
+        "groups": {
+          "all": {
+            "masks": 1001,
+            "valid": 619,
+            "width_exact": 88,
+            "height_exact": 159,
+            "both_exact": 35,
+            "dim_mae": [
+              2.7867528271405493,
+              1.9709208400646203
+            ],
+            "pair_top1": 35,
+            "pair_top5": 117,
+            "rank_ties": 0,
+            "reprojection_mean_px": 38.566445153826464,
+            "reprojection_median_px": 30.044178009033203,
+            "occupancy_tp": 1416214,
+            "occupancy_fp": 101825,
+            "occupancy_fn": 28977,
+            "occupancy_precision": 0.9329233306917675,
+            "occupancy_recall": 0.9799493630945667,
+            "exact_grid_cell_tp": 6782,
+            "exact_grid_cell_fp": 1386,
+            "exact_grid_cell_fn": 693,
+            "exact_grid_cell_precision": 0.8303134182174339,
+            "exact_grid_cell_recall": 0.9072909698996655,
+            "geometry_utility": -913,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 9,
+                "mean_confidence": 0.24207070800993177,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 992,
+                "mean_confidence": 0.29703700175929454,
+                "observed_quality_fraction": 0.04435483870967742
+              }
+            ],
+            "confidence_brier": 0.10507451890207734
+          },
+          "both": {
+            "masks": 253,
+            "valid": 211,
+            "width_exact": 35,
+            "height_exact": 40,
+            "both_exact": 12,
+            "dim_mae": [
+              2.947867298578199,
+              2.7630331753554502
+            ],
+            "pair_top1": 12,
+            "pair_top5": 33,
+            "rank_ties": 0,
+            "reprojection_mean_px": 47.16047045404877,
+            "reprojection_median_px": 43.55924987792969,
+            "occupancy_tp": 467989,
+            "occupancy_fp": 52732,
+            "occupancy_fn": 4520,
+            "occupancy_precision": 0.8987327186727634,
+            "occupancy_recall": 0.9904340446425359,
+            "exact_grid_cell_tp": 3523,
+            "exact_grid_cell_fp": 988,
+            "exact_grid_cell_fn": 256,
+            "exact_grid_cell_precision": 0.7809798270893372,
+            "exact_grid_cell_recall": 0.9322572109023551,
+            "geometry_utility": -219,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 253,
+                "mean_confidence": 0.29545352440106537,
+                "observed_quality_fraction": 0.06719367588932806
+              }
+            ],
+            "confidence_brier": 0.11346098672673553
+          },
+          "neither": {
+            "masks": 724,
+            "valid": 392,
+            "width_exact": 50,
+            "height_exact": 115,
+            "both_exact": 22,
+            "dim_mae": [
+              2.7066326530612246,
+              1.5357142857142858
+            ],
+            "pair_top1": 22,
+            "pair_top5": 80,
+            "rank_ties": 0,
+            "reprojection_mean_px": 34.004893582086176,
+            "reprojection_median_px": 25.549379348754883,
+            "occupancy_tp": 907768,
+            "occupancy_fp": 47841,
+            "occupancy_fn": 24418,
+            "occupancy_precision": 0.9499366372648227,
+            "occupancy_recall": 0.9738056568109797,
+            "exact_grid_cell_tp": 3114,
+            "exact_grid_cell_fp": 385,
+            "exact_grid_cell_fn": 420,
+            "exact_grid_cell_precision": 0.8899685624464133,
+            "exact_grid_cell_recall": 0.8811544991511036,
+            "geometry_utility": -672,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 9,
+                "mean_confidence": 0.24207070800993177,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 715,
+                "mean_confidence": 0.2974852768274454,
+                "observed_quality_fraction": 0.03636363636363636
+              }
+            ],
+            "confidence_brier": 0.10211733179091623
+          },
+          "one": {
+            "masks": 24,
+            "valid": 16,
+            "width_exact": 3,
+            "height_exact": 4,
+            "both_exact": 1,
+            "dim_mae": [
+              2.625,
+              2.1875
+            ],
+            "pair_top1": 1,
+            "pair_top5": 4,
+            "rank_ties": 0,
+            "reprojection_mean_px": 36.99075001478195,
+            "reprojection_median_px": 36.65155220031738,
+            "occupancy_tp": 40457,
+            "occupancy_fp": 1252,
+            "occupancy_fn": 39,
+            "occupancy_precision": 0.9699824977822532,
+            "occupancy_recall": 0.9990369419201897,
+            "exact_grid_cell_tp": 145,
+            "exact_grid_cell_fp": 13,
+            "exact_grid_cell_fn": 17,
+            "exact_grid_cell_precision": 0.9177215189873418,
+            "exact_grid_cell_recall": 0.8950617283950617,
+            "geometry_utility": -22,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 24,
+                "mean_confidence": 0.3003746308386326,
+                "observed_quality_fraction": 0.041666666666666664
+              }
+            ],
+            "confidence_brier": 0.10587564843716617
+          }
+        },
+        "objectives": {
+          "dimension": 0.6144578384659787,
+          "quad": 0.14779052096200876,
+          "occupancy": 0.20855252097185561,
+          "confidence": 0.3874584161318265
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "groups": {
+          "all": {
+            "masks": 2165,
+            "valid": 1729,
+            "width_exact": 593,
+            "height_exact": 667,
+            "both_exact": 230,
+            "dim_mae": [
+              1.7825332562174667,
+              1.1336032388663968
+            ],
+            "pair_top1": 230,
+            "pair_top5": 751,
+            "rank_ties": 0,
+            "reprojection_mean_px": 29.017358758809458,
+            "reprojection_median_px": 21.70947265625,
+            "occupancy_tp": 4151384,
+            "occupancy_fp": 123820,
+            "occupancy_fn": 78160,
+            "occupancy_precision": 0.9710376393734662,
+            "occupancy_recall": 0.9815204665089191,
+            "exact_grid_cell_tp": 21757,
+            "exact_grid_cell_fp": 1990,
+            "exact_grid_cell_fn": 1781,
+            "exact_grid_cell_precision": 0.9161999410451847,
+            "exact_grid_cell_recall": 0.924335117682046,
+            "geometry_utility": -1395,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 312,
+                "mean_confidence": 0.07698173230537811,
+                "observed_quality_fraction": 0.00641025641025641
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 1235,
+                "mean_confidence": 0.17017230387882665,
+                "observed_quality_fraction": 0.1076923076923077
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 616,
+                "mean_confidence": 0.3286953827293662,
+                "observed_quality_fraction": 0.4042207792207792
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 2,
+                "mean_confidence": 0.507376104593277,
+                "observed_quality_fraction": 0.5
+              }
+            ],
+            "confidence_brier": 0.12198708311088131
+          },
+          "neither": {
+            "masks": 1297,
+            "valid": 930,
+            "width_exact": 342,
+            "height_exact": 376,
+            "both_exact": 133,
+            "dim_mae": [
+              1.6064516129032258,
+              0.9763440860215054
+            ],
+            "pair_top1": 133,
+            "pair_top5": 453,
+            "rank_ties": 0,
+            "reprojection_mean_px": 25.71823908898138,
+            "reprojection_median_px": 19.011075019836426,
+            "occupancy_tp": 2185485,
+            "occupancy_fp": 49733,
+            "occupancy_fn": 59508,
+            "occupancy_precision": 0.9777502686538853,
+            "occupancy_recall": 0.9734930131185264,
+            "exact_grid_cell_tp": 7536,
+            "exact_grid_cell_fp": 477,
+            "exact_grid_cell_fn": 926,
+            "exact_grid_cell_precision": 0.9404717334331711,
+            "exact_grid_cell_recall": 0.8905696052942567,
+            "geometry_utility": -863,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 138,
+                "mean_confidence": 0.08075632991782133,
+                "observed_quality_fraction": 0.014492753623188406
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 740,
+                "mean_confidence": 0.17151821428859557,
+                "observed_quality_fraction": 0.09324324324324325
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 417,
+                "mean_confidence": 0.32842912240851696,
+                "observed_quality_fraction": 0.34772182254196643
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 2,
+                "mean_confidence": 0.507376104593277,
+                "observed_quality_fraction": 0.5
+              }
+            ],
+            "confidence_brier": 0.12058365814015319
+          },
+          "both": {
+            "masks": 799,
+            "valid": 746,
+            "width_exact": 217,
+            "height_exact": 260,
+            "both_exact": 79,
+            "dim_mae": [
+              2.0603217158176945,
+              1.3672922252010724
+            ],
+            "pair_top1": 79,
+            "pair_top5": 259,
+            "rank_ties": 0,
+            "reprojection_mean_px": 33.89054727490402,
+            "reprojection_median_px": 26.581990242004395,
+            "occupancy_tp": 1837332,
+            "occupancy_fp": 72640,
+            "occupancy_fn": 16965,
+            "occupancy_precision": 0.9619680288506848,
+            "occupancy_recall": 0.9908509801827863,
+            "exact_grid_cell_tp": 13678,
+            "exact_grid_cell_fp": 1512,
+            "exact_grid_cell_fn": 832,
+            "exact_grid_cell_precision": 0.9004608294930876,
+            "exact_grid_cell_recall": 0.9426602343211579,
+            "geometry_utility": -501,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 169,
+                "mean_confidence": 0.07366827464271226,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 452,
+                "mean_confidence": 0.16821797734406668,
+                "observed_quality_fraction": 0.12389380530973451
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 178,
+                "mean_confidence": 0.3269828772276975,
+                "observed_quality_fraction": 0.5224719101123596
+              }
+            ],
+            "confidence_brier": 0.11970620904493492
+          },
+          "one": {
+            "masks": 69,
+            "valid": 53,
+            "width_exact": 34,
+            "height_exact": 31,
+            "both_exact": 18,
+            "dim_mae": [
+              0.9622641509433962,
+              0.6037735849056604
+            ],
+            "pair_top1": 18,
+            "pair_top5": 39,
+            "rank_ties": 0,
+            "reprojection_mean_px": 18.31514479529183,
+            "reprojection_median_px": 14.404468536376953,
+            "occupancy_tp": 128567,
+            "occupancy_fp": 1447,
+            "occupancy_fn": 1687,
+            "occupancy_precision": 0.988870429338379,
+            "occupancy_recall": 0.9870483823913277,
+            "exact_grid_cell_tp": 543,
+            "exact_grid_cell_fp": 1,
+            "exact_grid_cell_fn": 23,
+            "exact_grid_cell_precision": 0.9981617647058824,
+            "exact_grid_cell_recall": 0.9593639575971732,
+            "geometry_utility": -31,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 5,
+                "mean_confidence": 0.08479770720005035,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 43,
+                "mean_confidence": 0.16755327807609424,
+                "observed_quality_fraction": 0.18604651162790697
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 21,
+                "mean_confidence": 0.348498074781327,
+                "observed_quality_fraction": 0.5238095238095238
+              }
+            ],
+            "confidence_brier": 0.17477926522284573
+          }
+        },
+        "objectives": {
+          "dimension": 0.34605975954983537,
+          "quad": 0.09272537301598842,
+          "occupancy": 0.11423251362166201,
+          "confidence": 0.3939799428261455
+        }
+      },
+      "validation": {
+        "groups": {
+          "all": {
+            "masks": 1001,
+            "valid": 619,
+            "width_exact": 157,
+            "height_exact": 198,
+            "both_exact": 50,
+            "dim_mae": [
+              2.10016155088853,
+              1.431340872374798
+            ],
+            "pair_top1": 50,
+            "pair_top5": 210,
+            "rank_ties": 0,
+            "reprojection_mean_px": 31.436126717072888,
+            "reprojection_median_px": 22.243488311767578,
+            "occupancy_tp": 1424076,
+            "occupancy_fp": 71512,
+            "occupancy_fn": 21115,
+            "occupancy_precision": 0.9521846925757629,
+            "occupancy_recall": 0.9853894744708485,
+            "exact_grid_cell_tp": 6858,
+            "exact_grid_cell_fp": 887,
+            "exact_grid_cell_fn": 617,
+            "exact_grid_cell_precision": 0.8854744996772111,
+            "exact_grid_cell_recall": 0.9174581939799331,
+            "geometry_utility": -791,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 126,
+                "mean_confidence": 0.07765504942526893,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 571,
+                "mean_confidence": 0.1710545511071402,
+                "observed_quality_fraction": 0.050788091068301226
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 303,
+                "mean_confidence": 0.31426631686317646,
+                "observed_quality_fraction": 0.2508250825082508
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 1,
+                "mean_confidence": 0.5255345106124878,
+                "observed_quality_fraction": 0.0
+              }
+            ],
+            "confidence_brier": 0.09214002079412004
+          },
+          "both": {
+            "masks": 253,
+            "valid": 211,
+            "width_exact": 52,
+            "height_exact": 52,
+            "both_exact": 14,
+            "dim_mae": [
+              2.109004739336493,
+              1.853080568720379
+            ],
+            "pair_top1": 14,
+            "pair_top5": 60,
+            "rank_ties": 0,
+            "reprojection_mean_px": 37.276379959278195,
+            "reprojection_median_px": 26.99657440185547,
+            "occupancy_tp": 466991,
+            "occupancy_fp": 34549,
+            "occupancy_fn": 5518,
+            "occupancy_precision": 0.9311141683614468,
+            "occupancy_recall": 0.9883219155613967,
+            "exact_grid_cell_tp": 3545,
+            "exact_grid_cell_fp": 645,
+            "exact_grid_cell_fn": 234,
+            "exact_grid_cell_precision": 0.8460620525059666,
+            "exact_grid_cell_recall": 0.938078856840434,
+            "geometry_utility": -179,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 63,
+                "mean_confidence": 0.07291398398459904,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 135,
+                "mean_confidence": 0.16111449086003835,
+                "observed_quality_fraction": 0.13333333333333333
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 55,
+                "mean_confidence": 0.3055526245724071,
+                "observed_quality_fraction": 0.34545454545454546
+              }
+            ],
+            "confidence_brier": 0.10611006682338585
+          },
+          "neither": {
+            "masks": 724,
+            "valid": 392,
+            "width_exact": 100,
+            "height_exact": 142,
+            "both_exact": 35,
+            "dim_mae": [
+              2.1096938775510203,
+              1.2091836734693877
+            ],
+            "pair_top1": 35,
+            "pair_top5": 143,
+            "rank_ties": 0,
+            "reprojection_mean_px": 28.535319067993942,
+            "reprojection_median_px": 19.88245391845703,
+            "occupancy_tp": 916613,
+            "occupancy_fp": 35907,
+            "occupancy_fn": 15573,
+            "occupancy_precision": 0.962303153739554,
+            "occupancy_recall": 0.9832941065409693,
+            "exact_grid_cell_tp": 3161,
+            "exact_grid_cell_fp": 234,
+            "exact_grid_cell_fn": 373,
+            "exact_grid_cell_precision": 0.9310751104565538,
+            "exact_grid_cell_recall": 0.8944538766270514,
+            "geometry_utility": -596,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 60,
+                "mean_confidence": 0.08200331330299378,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 424,
+                "mean_confidence": 0.17413251950704264,
+                "observed_quality_fraction": 0.02358490566037736
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 239,
+                "mean_confidence": 0.3161753164175664,
+                "observed_quality_fraction": 0.22594142259414227
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 1,
+                "mean_confidence": 0.5255345106124878,
+                "observed_quality_fraction": 0.0
+              }
+            ],
+            "confidence_brier": 0.0864662231672564
+          },
+          "one": {
+            "masks": 24,
+            "valid": 16,
+            "width_exact": 5,
+            "height_exact": 4,
+            "both_exact": 1,
+            "dim_mae": [
+              1.75,
+              1.3125
+            ],
+            "pair_top1": 1,
+            "pair_top5": 7,
+            "rank_ties": 0,
+            "reprojection_mean_px": 25.487574487924576,
+            "reprojection_median_px": 19.89941692352295,
+            "occupancy_tp": 40472,
+            "occupancy_fp": 1056,
+            "occupancy_fn": 24,
+            "occupancy_precision": 0.9745713735311116,
+            "occupancy_recall": 0.9994073488739629,
+            "exact_grid_cell_tp": 152,
+            "exact_grid_cell_fp": 8,
+            "exact_grid_cell_fn": 10,
+            "exact_grid_cell_precision": 0.95,
+            "exact_grid_cell_recall": 0.9382716049382716,
+            "geometry_utility": -16,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 3,
+                "mean_confidence": 0.09025214612483978,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 12,
+                "mean_confidence": 0.17412534542381763,
+                "observed_quality_fraction": 0.08333333333333333
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 9,
+                "mean_confidence": 0.3168221149179671,
+                "observed_quality_fraction": 0.3333333333333333
+              }
+            ],
+            "confidence_brier": 0.11603201397932944
+          }
+        },
+        "objectives": {
+          "dimension": 0.4327053118599443,
+          "quad": 0.12103200217585572,
+          "occupancy": 0.16407602939870147,
+          "confidence": 0.32700964606010713
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "groups": {
+          "all": {
+            "masks": 2165,
+            "valid": 1729,
+            "width_exact": 717,
+            "height_exact": 936,
+            "both_exact": 401,
+            "dim_mae": [
+              1.4256795835743203,
+              0.7981492192018508
+            ],
+            "pair_top1": 401,
+            "pair_top5": 945,
+            "rank_ties": 0,
+            "reprojection_mean_px": 25.65111979092388,
+            "reprojection_median_px": 19.56120491027832,
+            "occupancy_tp": 4199798,
+            "occupancy_fp": 152140,
+            "occupancy_fn": 29746,
+            "occupancy_precision": 0.965040862254931,
+            "occupancy_recall": 0.9929670905421483,
+            "exact_grid_cell_tp": 21964,
+            "exact_grid_cell_fp": 2429,
+            "exact_grid_cell_fn": 1574,
+            "exact_grid_cell_precision": 0.9004222522854918,
+            "exact_grid_cell_recall": 0.9331294077661654,
+            "geometry_utility": -1237,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 597,
+                "mean_confidence": 0.061805444187679685,
+                "observed_quality_fraction": 0.04355108877721943
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 835,
+                "mean_confidence": 0.16396524343126548,
+                "observed_quality_fraction": 0.13652694610778443
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 559,
+                "mean_confidence": 0.3552337147575372,
+                "observed_quality_fraction": 0.370304114490161
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 174,
+                "mean_confidence": 0.5719361298385708,
+                "observed_quality_fraction": 0.6724137931034483
+              }
+            ],
+            "confidence_brier": 0.13350388578784222
+          },
+          "neither": {
+            "masks": 1297,
+            "valid": 930,
+            "width_exact": 417,
+            "height_exact": 525,
+            "both_exact": 232,
+            "dim_mae": [
+              1.3559139784946237,
+              0.7032258064516129
+            ],
+            "pair_top1": 232,
+            "pair_top5": 552,
+            "rank_ties": 0,
+            "reprojection_mean_px": 23.209925121133047,
+            "reprojection_median_px": 18.006162643432617,
+            "occupancy_tp": 2225331,
+            "occupancy_fp": 60941,
+            "occupancy_fn": 19662,
+            "occupancy_precision": 0.973344816364807,
+            "occupancy_recall": 0.9912418435157704,
+            "exact_grid_cell_tp": 7667,
+            "exact_grid_cell_fp": 623,
+            "exact_grid_cell_fn": 795,
+            "exact_grid_cell_precision": 0.9248492159227986,
+            "exact_grid_cell_recall": 0.9060505790593241,
+            "geometry_utility": -779,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 278,
+                "mean_confidence": 0.06692606777542358,
+                "observed_quality_fraction": 0.03237410071942446
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 517,
+                "mean_confidence": 0.16953011714570526,
+                "observed_quality_fraction": 0.11798839458413926
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 382,
+                "mean_confidence": 0.3579767283188735,
+                "observed_quality_fraction": 0.3036649214659686
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 120,
+                "mean_confidence": 0.5731229444344839,
+                "observed_quality_fraction": 0.6083333333333333
+              }
+            ],
+            "confidence_brier": 0.131999085647779
+          },
+          "both": {
+            "masks": 799,
+            "valid": 746,
+            "width_exact": 266,
+            "height_exact": 371,
+            "both_exact": 144,
+            "dim_mae": [
+              1.5697050938337802,
+              0.9504021447721179
+            ],
+            "pair_top1": 144,
+            "pair_top5": 347,
+            "rank_ties": 0,
+            "reprojection_mean_px": 29.377442333397852,
+            "reprojection_median_px": 23.343366622924805,
+            "occupancy_tp": 1844359,
+            "occupancy_fp": 89997,
+            "occupancy_fn": 9938,
+            "occupancy_precision": 0.953474438004173,
+            "occupancy_recall": 0.9946405565020059,
+            "exact_grid_cell_tp": 13750,
+            "exact_grid_cell_fp": 1804,
+            "exact_grid_cell_fn": 760,
+            "exact_grid_cell_precision": 0.884016973125884,
+            "exact_grid_cell_recall": 0.9476223294279807,
+            "geometry_utility": -445,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 297,
+                "mean_confidence": 0.055669766251838164,
+                "observed_quality_fraction": 0.037037037037037035
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 296,
+                "mean_confidence": 0.154335246572422,
+                "observed_quality_fraction": 0.15202702702702703
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 160,
+                "mean_confidence": 0.3477725962176919,
+                "observed_quality_fraction": 0.5125
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 46,
+                "mean_confidence": 0.5637635484985684,
+                "observed_quality_fraction": 0.8478260869565217
+              }
+            ],
+            "confidence_brier": 0.12527931791824645
+          },
+          "one": {
+            "masks": 69,
+            "valid": 53,
+            "width_exact": 34,
+            "height_exact": 40,
+            "both_exact": 25,
+            "dim_mae": [
+              0.6226415094339622,
+              0.32075471698113206
+            ],
+            "pair_top1": 25,
+            "pair_top5": 46,
+            "rank_ties": 0,
+            "reprojection_mean_px": 16.037429719601036,
+            "reprojection_median_px": 9.97397232055664,
+            "occupancy_tp": 130108,
+            "occupancy_fp": 1202,
+            "occupancy_fn": 146,
+            "occupancy_precision": 0.9908460894067473,
+            "occupancy_recall": 0.9988791131174475,
+            "exact_grid_cell_tp": 547,
+            "exact_grid_cell_fp": 2,
+            "exact_grid_cell_fn": 19,
+            "exact_grid_cell_precision": 0.9963570127504554,
+            "exact_grid_cell_recall": 0.9664310954063604,
+            "geometry_utility": -13,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 22,
+                "mean_confidence": 0.07993103462186726,
+                "observed_quality_fraction": 0.2727272727272727
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 22,
+                "mean_confidence": 0.1627579416063699,
+                "observed_quality_fraction": 0.36363636363636365
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 17,
+                "mean_confidence": 0.36381887863664064,
+                "observed_quality_fraction": 0.5294117647058824
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 8,
+                "mean_confidence": 0.6011262536048889,
+                "observed_quality_fraction": 0.625
+              }
+            ],
+            "confidence_brier": 0.25702787867869786
+          }
+        },
+        "objectives": {
+          "dimension": 0.26046154676075267,
+          "quad": 0.08387565216778882,
+          "occupancy": 0.1099630830986208,
+          "confidence": 0.4181020126331761
+        }
+      },
+      "validation": {
+        "groups": {
+          "all": {
+            "masks": 1001,
+            "valid": 619,
+            "width_exact": 189,
+            "height_exact": 252,
+            "both_exact": 77,
+            "dim_mae": [
+              2.0613893376413572,
+              1.332794830371567
+            ],
+            "pair_top1": 77,
+            "pair_top5": 241,
+            "rank_ties": 0,
+            "reprojection_mean_px": 29.935827223472717,
+            "reprojection_median_px": 20.51467514038086,
+            "occupancy_tp": 1435859,
+            "occupancy_fp": 96996,
+            "occupancy_fn": 9332,
+            "occupancy_precision": 0.9367219991453856,
+            "occupancy_recall": 0.9935427220346653,
+            "exact_grid_cell_tp": 6917,
+            "exact_grid_cell_fp": 1209,
+            "exact_grid_cell_fn": 558,
+            "exact_grid_cell_precision": 0.8512183115924193,
+            "exact_grid_cell_recall": 0.9253511705685619,
+            "geometry_utility": -777,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 224,
+                "mean_confidence": 0.06177897986656587,
+                "observed_quality_fraction": 0.004464285714285714
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 373,
+                "mean_confidence": 0.16612046309834191,
+                "observed_quality_fraction": 0.05630026809651475
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 325,
+                "mean_confidence": 0.35333110249959504,
+                "observed_quality_fraction": 0.18769230769230769
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 78,
+                "mean_confidence": 0.5730099051426618,
+                "observed_quality_fraction": 0.3717948717948718
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 1,
+                "mean_confidence": 0.7658687829971313,
+                "observed_quality_fraction": 0.0
+              }
+            ],
+            "confidence_brier": 0.10701974584667444
+          },
+          "both": {
+            "masks": 253,
+            "valid": 211,
+            "width_exact": 61,
+            "height_exact": 62,
+            "both_exact": 18,
+            "dim_mae": [
+              1.971563981042654,
+              1.8578199052132702
+            ],
+            "pair_top1": 18,
+            "pair_top5": 69,
+            "rank_ties": 0,
+            "reprojection_mean_px": 34.95274011557701,
+            "reprojection_median_px": 24.288118362426758,
+            "occupancy_tp": 469345,
+            "occupancy_fp": 45883,
+            "occupancy_fn": 3164,
+            "occupancy_precision": 0.9109462218668241,
+            "occupancy_recall": 0.9933038312497752,
+            "exact_grid_cell_tp": 3571,
+            "exact_grid_cell_fp": 815,
+            "exact_grid_cell_fn": 208,
+            "exact_grid_cell_precision": 0.8141814865481076,
+            "exact_grid_cell_recall": 0.9449589838581636,
+            "geometry_utility": -171,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 106,
+                "mean_confidence": 0.05673106962744639,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 83,
+                "mean_confidence": 0.1573848936213068,
+                "observed_quality_fraction": 0.1566265060240964
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 56,
+                "mean_confidence": 0.35272956426654545,
+                "observed_quality_fraction": 0.39285714285714285
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 8,
+                "mean_confidence": 0.5927914008498192,
+                "observed_quality_fraction": 0.75
+              }
+            ],
+            "confidence_brier": 0.10557043404924124
+          },
+          "neither": {
+            "masks": 724,
+            "valid": 392,
+            "width_exact": 122,
+            "height_exact": 186,
+            "both_exact": 59,
+            "dim_mae": [
+              2.114795918367347,
+              1.0459183673469388
+            ],
+            "pair_top1": 59,
+            "pair_top5": 167,
+            "rank_ties": 0,
+            "reprojection_mean_px": 27.516606587232374,
+            "reprojection_median_px": 18.75962257385254,
+            "occupancy_tp": 926074,
+            "occupancy_fp": 50068,
+            "occupancy_fn": 6112,
+            "occupancy_precision": 0.9487082821966476,
+            "occupancy_recall": 0.9934433685981124,
+            "exact_grid_cell_tp": 3194,
+            "exact_grid_cell_fp": 385,
+            "exact_grid_cell_fn": 340,
+            "exact_grid_cell_precision": 0.8924280525286393,
+            "exact_grid_cell_recall": 0.9037917374080362,
+            "geometry_utility": -590,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 113,
+                "mean_confidence": 0.06612748210112342,
+                "observed_quality_fraction": 0.008849557522123894
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 281,
+                "mean_confidence": 0.16837209457816601,
+                "observed_quality_fraction": 0.028469750889679714
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 261,
+                "mean_confidence": 0.3520075112467068,
+                "observed_quality_fraction": 0.13793103448275862
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 68,
+                "mean_confidence": 0.5710888426093494,
+                "observed_quality_fraction": 0.3235294117647059
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 1,
+                "mean_confidence": 0.7658687829971313,
+                "observed_quality_fraction": 0.0
+              }
+            ],
+            "confidence_brier": 0.10695753761637401
+          },
+          "one": {
+            "masks": 24,
+            "valid": 16,
+            "width_exact": 6,
+            "height_exact": 4,
+            "both_exact": 0,
+            "dim_mae": [
+              1.9375,
+              1.4375
+            ],
+            "pair_top1": 0,
+            "pair_top5": 5,
+            "rank_ties": 0,
+            "reprojection_mean_px": 23.046194046735764,
+            "reprojection_median_px": 16.73514699935913,
+            "occupancy_tp": 40440,
+            "occupancy_fp": 1045,
+            "occupancy_fn": 56,
+            "occupancy_precision": 0.9748101723514523,
+            "occupancy_recall": 0.99861714737258,
+            "exact_grid_cell_tp": 152,
+            "exact_grid_cell_fp": 9,
+            "exact_grid_cell_fn": 10,
+            "exact_grid_cell_precision": 0.9440993788819876,
+            "exact_grid_cell_recall": 0.9382716049382716,
+            "geometry_utility": -16,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 5,
+                "mean_confidence": 0.07051852643489838,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 9,
+                "mean_confidence": 0.17638088762760162,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 8,
+                "mean_confidence": 0.40072403475642204,
+                "observed_quality_fraction": 0.375
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 2,
+                "mean_confidence": 0.5592000484466553,
+                "observed_quality_fraction": 0.5
+              }
+            ],
+            "confidence_brier": 0.12417452265867797
+          }
+        },
+        "objectives": {
+          "dimension": 0.39159240615772317,
+          "quad": 0.11584288215261669,
+          "occupancy": 0.17742335030219908,
+          "confidence": 0.3545894789529013
+        }
+      }
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "groups": {
+          "all": {
+            "masks": 2165,
+            "valid": 1729,
+            "width_exact": 764,
+            "height_exact": 1017,
+            "both_exact": 450,
+            "dim_mae": [
+              1.218045112781955,
+              0.658183921341816
+            ],
+            "pair_top1": 450,
+            "pair_top5": 1065,
+            "rank_ties": 0,
+            "reprojection_mean_px": 22.92955384418549,
+            "reprojection_median_px": 17.494754791259766,
+            "occupancy_tp": 4177632,
+            "occupancy_fp": 104986,
+            "occupancy_fn": 51912,
+            "occupancy_precision": 0.9754855557978788,
+            "occupancy_recall": 0.9877263364561286,
+            "exact_grid_cell_tp": 21752,
+            "exact_grid_cell_fp": 1408,
+            "exact_grid_cell_fn": 1786,
+            "exact_grid_cell_precision": 0.9392055267702936,
+            "exact_grid_cell_recall": 0.924122695216246,
+            "geometry_utility": -1081,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 683,
+                "mean_confidence": 0.058223184848566964,
+                "observed_quality_fraction": 0.06734992679355783
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 729,
+                "mean_confidence": 0.16642886495271336,
+                "observed_quality_fraction": 0.18381344307270234
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 514,
+                "mean_confidence": 0.35816788447274306,
+                "observed_quality_fraction": 0.35992217898832685
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 237,
+                "mean_confidence": 0.6006648437383306,
+                "observed_quality_fraction": 0.7383966244725738
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 2,
+                "mean_confidence": 0.7978131771087646,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.1453074488617411
+          },
+          "neither": {
+            "masks": 1297,
+            "valid": 930,
+            "width_exact": 446,
+            "height_exact": 590,
+            "both_exact": 279,
+            "dim_mae": [
+              1.121505376344086,
+              0.5526881720430108
+            ],
+            "pair_top1": 279,
+            "pair_top5": 623,
+            "rank_ties": 0,
+            "reprojection_mean_px": 20.848923088273693,
+            "reprojection_median_px": 15.715761661529541,
+            "occupancy_tp": 2210677,
+            "occupancy_fp": 45776,
+            "occupancy_fn": 34316,
+            "occupancy_precision": 0.979713293385681,
+            "occupancy_recall": 0.984714428953676,
+            "exact_grid_cell_tp": 7596,
+            "exact_grid_cell_fp": 376,
+            "exact_grid_cell_fn": 866,
+            "exact_grid_cell_precision": 0.9528349222277973,
+            "exact_grid_cell_recall": 0.8976601276294021,
+            "geometry_utility": -693,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 352,
+                "mean_confidence": 0.06100565497234294,
+                "observed_quality_fraction": 0.05113636363636364
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 459,
+                "mean_confidence": 0.1682868960408863,
+                "observed_quality_fraction": 0.1568627450980392
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 326,
+                "mean_confidence": 0.35658143332765146,
+                "observed_quality_fraction": 0.3128834355828221
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 158,
+                "mean_confidence": 0.5981514170954499,
+                "observed_quality_fraction": 0.6835443037974683
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 2,
+                "mean_confidence": 0.7978131771087646,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.13919011051048302
+          },
+          "both": {
+            "masks": 799,
+            "valid": 746,
+            "width_exact": 280,
+            "height_exact": 381,
+            "both_exact": 140,
+            "dim_mae": [
+              1.4008042895442359,
+              0.824396782841823
+            ],
+            "pair_top1": 140,
+            "pair_top5": 391,
+            "rank_ties": 0,
+            "reprojection_mean_px": 26.267040974333202,
+            "reprojection_median_px": 20.61891746520996,
+            "occupancy_tp": 1837005,
+            "occupancy_fp": 58144,
+            "occupancy_fn": 17292,
+            "occupancy_precision": 0.9693195627362281,
+            "occupancy_recall": 0.9906746330280425,
+            "exact_grid_cell_tp": 13609,
+            "exact_grid_cell_fp": 1031,
+            "exact_grid_cell_fn": 901,
+            "exact_grid_cell_precision": 0.9295765027322405,
+            "exact_grid_cell_recall": 0.9379048931771192,
+            "geometry_utility": -381,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 308,
+                "mean_confidence": 0.054375578356035924,
+                "observed_quality_fraction": 0.07142857142857142
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 250,
+                "mean_confidence": 0.16407965648174286,
+                "observed_quality_fraction": 0.212
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 170,
+                "mean_confidence": 0.3595233657780816,
+                "observed_quality_fraction": 0.43529411764705883
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 71,
+                "mean_confidence": 0.601556829163726,
+                "observed_quality_fraction": 0.8450704225352113
+              }
+            ],
+            "confidence_brier": 0.1448425455772291
+          },
+          "one": {
+            "masks": 69,
+            "valid": 53,
+            "width_exact": 38,
+            "height_exact": 46,
+            "both_exact": 31,
+            "dim_mae": [
+              0.33962264150943394,
+              0.16981132075471697
+            ],
+            "pair_top1": 31,
+            "pair_top5": 51,
+            "rank_ties": 0,
+            "reprojection_mean_px": 12.46202938961533,
+            "reprojection_median_px": 7.854957580566406,
+            "occupancy_tp": 129950,
+            "occupancy_fp": 1066,
+            "occupancy_fn": 304,
+            "occupancy_precision": 0.9918635891799474,
+            "occupancy_recall": 0.9976660985459179,
+            "exact_grid_cell_tp": 547,
+            "exact_grid_cell_fp": 1,
+            "exact_grid_cell_fn": 19,
+            "exact_grid_cell_precision": 0.9981751824817519,
+            "exact_grid_cell_recall": 0.9664310954063604,
+            "geometry_utility": -7,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 23,
+                "mean_confidence": 0.067163763810759,
+                "observed_quality_fraction": 0.2608695652173913
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 20,
+                "mean_confidence": 0.1531521573662758,
+                "observed_quality_fraction": 0.45
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 18,
+                "mean_confidence": 0.3740985095500946,
+                "observed_quality_fraction": 0.5
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 8,
+                "mean_confidence": 0.6423886492848396,
+                "observed_quality_fraction": 0.875
+              }
+            ],
+            "confidence_brier": 0.2656791237299558
+          }
+        },
+        "objectives": {
+          "dimension": 0.21735115365667657,
+          "quad": 0.07727502117298668,
+          "occupancy": 0.09455419754854748,
+          "confidence": 0.4521287554406129
+        }
+      },
+      "validation": {
+        "groups": {
+          "all": {
+            "masks": 1001,
+            "valid": 619,
+            "width_exact": 179,
+            "height_exact": 253,
+            "both_exact": 70,
+            "dim_mae": [
+              2.0290791599353795,
+              1.1260096930533119
+            ],
+            "pair_top1": 70,
+            "pair_top5": 242,
+            "rank_ties": 0,
+            "reprojection_mean_px": 28.579134598109565,
+            "reprojection_median_px": 19.871017456054688,
+            "occupancy_tp": 1431534,
+            "occupancy_fp": 71481,
+            "occupancy_fn": 13657,
+            "occupancy_precision": 0.9524415923992775,
+            "occupancy_recall": 0.9905500380226558,
+            "exact_grid_cell_tp": 6866,
+            "exact_grid_cell_fp": 740,
+            "exact_grid_cell_fn": 609,
+            "exact_grid_cell_precision": 0.9027083881146464,
+            "exact_grid_cell_recall": 0.9185284280936454,
+            "geometry_utility": -779,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 270,
+                "mean_confidence": 0.060642979528616976,
+                "observed_quality_fraction": 0.007407407407407408
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 338,
+                "mean_confidence": 0.16489712622832264,
+                "observed_quality_fraction": 0.06804733727810651
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 298,
+                "mean_confidence": 0.3532079659252359,
+                "observed_quality_fraction": 0.1610738255033557
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 92,
+                "mean_confidence": 0.5935397789530132,
+                "observed_quality_fraction": 0.41304347826086957
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 3,
+                "mean_confidence": 0.8024804592132568,
+                "observed_quality_fraction": 0.0
+              }
+            ],
+            "confidence_brier": 0.10617434683058877
+          },
+          "both": {
+            "masks": 253,
+            "valid": 211,
+            "width_exact": 54,
+            "height_exact": 64,
+            "both_exact": 21,
+            "dim_mae": [
+              2.052132701421801,
+              1.5260663507109005
+            ],
+            "pair_top1": 21,
+            "pair_top5": 67,
+            "rank_ties": 0,
+            "reprojection_mean_px": 33.05903869669584,
+            "reprojection_median_px": 24.75041389465332,
+            "occupancy_tp": 468127,
+            "occupancy_fp": 32269,
+            "occupancy_fn": 4382,
+            "occupancy_precision": 0.9355130736456726,
+            "occupancy_recall": 0.9907261025715912,
+            "exact_grid_cell_tp": 3543,
+            "exact_grid_cell_fp": 512,
+            "exact_grid_cell_fn": 236,
+            "exact_grid_cell_precision": 0.8737361282367447,
+            "exact_grid_cell_recall": 0.9375496163006086,
+            "geometry_utility": -173,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 107,
+                "mean_confidence": 0.055648734340461616,
+                "observed_quality_fraction": 0.009345794392523364
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 76,
+                "mean_confidence": 0.15364544201446206,
+                "observed_quality_fraction": 0.15789473684210525
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 56,
+                "mean_confidence": 0.3558310275631292,
+                "observed_quality_fraction": 0.3392857142857143
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 13,
+                "mean_confidence": 0.6007908170039837,
+                "observed_quality_fraction": 0.6153846153846154
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 1,
+                "mean_confidence": 0.7934278249740601,
+                "observed_quality_fraction": 0.0
+              }
+            ],
+            "confidence_brier": 0.10751476300649064
+          },
+          "neither": {
+            "masks": 724,
+            "valid": 392,
+            "width_exact": 119,
+            "height_exact": 183,
+            "both_exact": 47,
+            "dim_mae": [
+              2.0306122448979593,
+              0.9081632653061225
+            ],
+            "pair_top1": 47,
+            "pair_top5": 167,
+            "rank_ties": 0,
+            "reprojection_mean_px": 26.37731779503579,
+            "reprojection_median_px": 18.33023166656494,
+            "occupancy_tp": 923007,
+            "occupancy_fp": 38366,
+            "occupancy_fn": 9179,
+            "occupancy_precision": 0.9600924927161466,
+            "occupancy_recall": 0.9901532526770408,
+            "exact_grid_cell_tp": 3171,
+            "exact_grid_cell_fp": 223,
+            "exact_grid_cell_fn": 363,
+            "exact_grid_cell_precision": 0.9342958161461402,
+            "exact_grid_cell_recall": 0.8972835314091681,
+            "geometry_utility": -590,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 158,
+                "mean_confidence": 0.0641592457725466,
+                "observed_quality_fraction": 0.006329113924050633
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 254,
+                "mean_confidence": 0.1677573019946654,
+                "observed_quality_fraction": 0.04330708661417323
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 235,
+                "mean_confidence": 0.3518611669540405,
+                "observed_quality_fraction": 0.1148936170212766
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 75,
+                "mean_confidence": 0.5924588402112325,
+                "observed_quality_fraction": 0.37333333333333335
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 2,
+                "mean_confidence": 0.8070067763328552,
+                "observed_quality_fraction": 0.0
+              }
+            ],
+            "confidence_brier": 0.10508282947375526
+          },
+          "one": {
+            "masks": 24,
+            "valid": 16,
+            "width_exact": 6,
+            "height_exact": 6,
+            "both_exact": 2,
+            "dim_mae": [
+              1.6875,
+              1.1875
+            ],
+            "pair_top1": 2,
+            "pair_top5": 8,
+            "rank_ties": 0,
+            "reprojection_mean_px": 23.44491097331047,
+            "reprojection_median_px": 17.112486362457275,
+            "occupancy_tp": 40400,
+            "occupancy_fp": 846,
+            "occupancy_fn": 96,
+            "occupancy_precision": 0.9794889201377103,
+            "occupancy_recall": 0.9976293954958514,
+            "exact_grid_cell_tp": 152,
+            "exact_grid_cell_fp": 5,
+            "exact_grid_cell_fn": 10,
+            "exact_grid_cell_precision": 0.9681528662420382,
+            "exact_grid_cell_recall": 0.9382716049382716,
+            "geometry_utility": -16,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 5,
+                "mean_confidence": 0.056405813246965406,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 8,
+                "mean_confidence": 0.18097754567861557,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 7,
+                "mean_confidence": 0.3774374382836478,
+                "observed_quality_fraction": 0.2857142857142857
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 4,
+                "mean_confidence": 0.5902415066957474,
+                "observed_quality_fraction": 0.5
+              }
+            ],
+            "confidence_brier": 0.1249715665741004
+          }
+        },
+        "objectives": {
+          "dimension": 0.377719847181502,
+          "quad": 0.1127189737120237,
+          "occupancy": 0.15180985572014263,
+          "confidence": 0.35137148854973077
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "train": {
+        "groups": {
+          "all": {
+            "masks": 2165,
+            "valid": 1729,
+            "width_exact": 851,
+            "height_exact": 1082,
+            "both_exact": 552,
+            "dim_mae": [
+              1.0497397339502603,
+              0.5760555234239445
+            ],
+            "pair_top1": 552,
+            "pair_top5": 1137,
+            "rank_ties": 0,
+            "reprojection_mean_px": 21.76332641223595,
+            "reprojection_median_px": 16.014312744140625,
+            "occupancy_tp": 4178657,
+            "occupancy_fp": 100913,
+            "occupancy_fn": 50887,
+            "occupancy_precision": 0.9764198272256325,
+            "occupancy_recall": 0.987968679365908,
+            "exact_grid_cell_tp": 21754,
+            "exact_grid_cell_fp": 1328,
+            "exact_grid_cell_fn": 1784,
+            "exact_grid_cell_precision": 0.942465990815354,
+            "exact_grid_cell_recall": 0.9242076642025661,
+            "geometry_utility": -939,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 660,
+                "mean_confidence": 0.05697167919186706,
+                "observed_quality_fraction": 0.09393939393939393
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 697,
+                "mean_confidence": 0.1655680512103494,
+                "observed_quality_fraction": 0.18507890961262555
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 527,
+                "mean_confidence": 0.35864118216612306,
+                "observed_quality_fraction": 0.3984819734345351
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 267,
+                "mean_confidence": 0.6134856588831555,
+                "observed_quality_fraction": 0.7453183520599251
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 14,
+                "mean_confidence": 0.773882908480508,
+                "observed_quality_fraction": 0.9285714285714286
+              }
+            ],
+            "confidence_brier": 0.1570382469145353
+          },
+          "neither": {
+            "masks": 1297,
+            "valid": 930,
+            "width_exact": 489,
+            "height_exact": 626,
+            "both_exact": 333,
+            "dim_mae": [
+              0.9935483870967742,
+              0.4827956989247312
+            ],
+            "pair_top1": 333,
+            "pair_top5": 658,
+            "rank_ties": 0,
+            "reprojection_mean_px": 19.69127208936599,
+            "reprojection_median_px": 14.597601890563965,
+            "occupancy_tp": 2211907,
+            "occupancy_fp": 43936,
+            "occupancy_fn": 33086,
+            "occupancy_precision": 0.9805234672803027,
+            "occupancy_recall": 0.9852623148490887,
+            "exact_grid_cell_tp": 7590,
+            "exact_grid_cell_fp": 351,
+            "exact_grid_cell_fn": 872,
+            "exact_grid_cell_precision": 0.9557990177559501,
+            "exact_grid_cell_recall": 0.8969510753958875,
+            "geometry_utility": -623,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 344,
+                "mean_confidence": 0.05991420926537018,
+                "observed_quality_fraction": 0.0755813953488372
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 437,
+                "mean_confidence": 0.16784025462732163,
+                "observed_quality_fraction": 0.14187643020594964
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 332,
+                "mean_confidence": 0.3573036385049303,
+                "observed_quality_fraction": 0.3614457831325301
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 174,
+                "mean_confidence": 0.6134114738168388,
+                "observed_quality_fraction": 0.6896551724137931
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 10,
+                "mean_confidence": 0.781071537733078,
+                "observed_quality_fraction": 0.9
+              }
+            ],
+            "confidence_brier": 0.14645221227494834
+          },
+          "both": {
+            "masks": 799,
+            "valid": 746,
+            "width_exact": 320,
+            "height_exact": 409,
+            "both_exact": 183,
+            "dim_mae": [
+              1.17828418230563,
+              0.725201072386059
+            ],
+            "pair_top1": 183,
+            "pair_top5": 427,
+            "rank_ties": 0,
+            "reprojection_mean_px": 25.19631644548104,
+            "reprojection_median_px": 18.925708770751953,
+            "occupancy_tp": 1836826,
+            "occupancy_fp": 55995,
+            "occupancy_fn": 17471,
+            "occupancy_precision": 0.9704171709844723,
+            "occupancy_recall": 0.990578100487678,
+            "exact_grid_cell_tp": 13617,
+            "exact_grid_cell_fp": 976,
+            "exact_grid_cell_fn": 893,
+            "exact_grid_cell_precision": 0.9331186185157267,
+            "exact_grid_cell_recall": 0.9384562370778773,
+            "geometry_utility": -329,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 295,
+                "mean_confidence": 0.05278052129482819,
+                "observed_quality_fraction": 0.09830508474576272
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 239,
+                "mean_confidence": 0.16206659021237904,
+                "observed_quality_fraction": 0.21338912133891214
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 176,
+                "mean_confidence": 0.3582679256796837,
+                "observed_quality_fraction": 0.44886363636363635
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 86,
+                "mean_confidence": 0.6087649838868961,
+                "observed_quality_fraction": 0.8488372093023255
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 3,
+                "mean_confidence": 0.7569363315900167,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.15761772434359914
+          },
+          "one": {
+            "masks": 69,
+            "valid": 53,
+            "width_exact": 42,
+            "height_exact": 47,
+            "both_exact": 36,
+            "dim_mae": [
+              0.22641509433962265,
+              0.11320754716981132
+            ],
+            "pair_top1": 36,
+            "pair_top5": 52,
+            "rank_ties": 0,
+            "reprojection_mean_px": 9.80106142107046,
+            "reprojection_median_px": 6.285614967346191,
+            "occupancy_tp": 129924,
+            "occupancy_fp": 982,
+            "occupancy_fn": 330,
+            "occupancy_precision": 0.9924984339908025,
+            "occupancy_recall": 0.9974664885531347,
+            "exact_grid_cell_tp": 547,
+            "exact_grid_cell_fp": 1,
+            "exact_grid_cell_fn": 19,
+            "exact_grid_cell_precision": 0.9981751824817519,
+            "exact_grid_cell_recall": 0.9664310954063604,
+            "geometry_utility": 13,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 21,
+                "mean_confidence": 0.06764602368431431,
+                "observed_quality_fraction": 0.3333333333333333
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 21,
+                "mean_confidence": 0.1581345409864471,
+                "observed_quality_fraction": 0.7619047619047619
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 19,
+                "mean_confidence": 0.38547053148871974,
+                "observed_quality_fraction": 0.5789473684210527
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 7,
+                "mean_confidence": 0.6733265519142151,
+                "observed_quality_fraction": 0.8571428571428571
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 1,
+                "mean_confidence": 0.7528363466262817,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.3493148333163082
+          }
+        },
+        "objectives": {
+          "dimension": 0.1867922415160733,
+          "quad": 0.07319613081818374,
+          "occupancy": 0.09233574965795702,
+          "confidence": 0.48558859943517635
+        }
+      },
+      "validation": {
+        "groups": {
+          "all": {
+            "masks": 1001,
+            "valid": 619,
+            "width_exact": 199,
+            "height_exact": 272,
+            "both_exact": 87,
+            "dim_mae": [
+              1.9224555735056543,
+              1.0662358642972536
+            ],
+            "pair_top1": 87,
+            "pair_top5": 267,
+            "rank_ties": 0,
+            "reprojection_mean_px": 28.205272327139614,
+            "reprojection_median_px": 19.333881378173828,
+            "occupancy_tp": 1430850,
+            "occupancy_fp": 71687,
+            "occupancy_fn": 14341,
+            "occupancy_precision": 0.9522893612603217,
+            "occupancy_recall": 0.9900767441812189,
+            "exact_grid_cell_tp": 6873,
+            "exact_grid_cell_fp": 751,
+            "exact_grid_cell_fn": 602,
+            "exact_grid_cell_precision": 0.901495278069255,
+            "exact_grid_cell_recall": 0.9194648829431438,
+            "geometry_utility": -765,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 256,
+                "mean_confidence": 0.06014532376138959,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 336,
+                "mean_confidence": 0.16340545258883918,
+                "observed_quality_fraction": 0.05952380952380952
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 301,
+                "mean_confidence": 0.35510632762085165,
+                "observed_quality_fraction": 0.18604651162790697
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 98,
+                "mean_confidence": 0.6046027814855381,
+                "observed_quality_fraction": 0.3673469387755102
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 10,
+                "mean_confidence": 0.7966671347618103,
+                "observed_quality_fraction": 0.6
+              }
+            ],
+            "confidence_brier": 0.1074214480615962
+          },
+          "both": {
+            "masks": 253,
+            "valid": 211,
+            "width_exact": 70,
+            "height_exact": 68,
+            "both_exact": 29,
+            "dim_mae": [
+              1.8246445497630333,
+              1.4407582938388626
+            ],
+            "pair_top1": 29,
+            "pair_top5": 76,
+            "rank_ties": 0,
+            "reprojection_mean_px": 32.713747844876835,
+            "reprojection_median_px": 23.851123809814453,
+            "occupancy_tp": 468102,
+            "occupancy_fp": 31452,
+            "occupancy_fn": 4407,
+            "occupancy_precision": 0.9370398395368669,
+            "occupancy_recall": 0.9906731935264725,
+            "exact_grid_cell_tp": 3553,
+            "exact_grid_cell_fp": 501,
+            "exact_grid_cell_fn": 226,
+            "exact_grid_cell_precision": 0.8764183522446966,
+            "exact_grid_cell_recall": 0.9401958189997354,
+            "geometry_utility": -165,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 100,
+                "mean_confidence": 0.05406843969598413,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 76,
+                "mean_confidence": 0.15708161096431708,
+                "observed_quality_fraction": 0.18421052631578946
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 57,
+                "mean_confidence": 0.3558485340653804,
+                "observed_quality_fraction": 0.3508771929824561
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 16,
+                "mean_confidence": 0.5724445730447769,
+                "observed_quality_fraction": 0.4375
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 4,
+                "mean_confidence": 0.7895092815160751,
+                "observed_quality_fraction": 0.75
+              }
+            ],
+            "confidence_brier": 0.11279699549633733
+          },
+          "neither": {
+            "masks": 724,
+            "valid": 392,
+            "width_exact": 122,
+            "height_exact": 198,
+            "both_exact": 56,
+            "dim_mae": [
+              1.9846938775510203,
+              0.8596938775510204
+            ],
+            "pair_top1": 56,
+            "pair_top5": 184,
+            "rank_ties": 0,
+            "reprojection_mean_px": 25.995615992010855,
+            "reprojection_median_px": 18.121180534362793,
+            "occupancy_tp": 922359,
+            "occupancy_fp": 39396,
+            "occupancy_fn": 9827,
+            "occupancy_precision": 0.9590373847809474,
+            "occupancy_recall": 0.9894581124367884,
+            "exact_grid_cell_tp": 3168,
+            "exact_grid_cell_fp": 244,
+            "exact_grid_cell_fn": 366,
+            "exact_grid_cell_precision": 0.9284876905041032,
+            "exact_grid_cell_recall": 0.8964346349745331,
+            "geometry_utility": -584,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 151,
+                "mean_confidence": 0.06416797723053702,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 253,
+                "mean_confidence": 0.16465221348369546,
+                "observed_quality_fraction": 0.023715415019762844
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 236,
+                "mean_confidence": 0.3537303814190929,
+                "observed_quality_fraction": 0.1440677966101695
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 78,
+                "mean_confidence": 0.6085036656795404,
+                "observed_quality_fraction": 0.34615384615384615
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 6,
+                "mean_confidence": 0.8014390369256338,
+                "observed_quality_fraction": 0.5
+              }
+            ],
+            "confidence_brier": 0.10486994291462522
+          },
+          "one": {
+            "masks": 24,
+            "valid": 16,
+            "width_exact": 7,
+            "height_exact": 6,
+            "both_exact": 2,
+            "dim_mae": [
+              1.6875,
+              1.1875
+            ],
+            "pair_top1": 2,
+            "pair_top5": 7,
+            "rank_ties": 0,
+            "reprojection_mean_px": 22.886331647634506,
+            "reprojection_median_px": 15.029920101165771,
+            "occupancy_tp": 40389,
+            "occupancy_fp": 839,
+            "occupancy_fn": 107,
+            "occupancy_precision": 0.9796497525953236,
+            "occupancy_recall": 0.997357763729751,
+            "exact_grid_cell_tp": 152,
+            "exact_grid_cell_fp": 6,
+            "exact_grid_cell_fn": 10,
+            "exact_grid_cell_precision": 0.9620253164556962,
+            "exact_grid_cell_recall": 0.9382716049382716,
+            "geometry_utility": -16,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 5,
+                "mean_confidence": 0.06019887030124664,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 7,
+                "mean_confidence": 0.18700280359813146,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 8,
+                "mean_confidence": 0.3904085196554661,
+                "observed_quality_fraction": 0.25
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 4,
+                "mean_confidence": 0.657168373465538,
+                "observed_quality_fraction": 0.5
+              }
+            ],
+            "confidence_brier": 0.1277246241206584
+          }
+        },
+        "objectives": {
+          "dimension": 0.3571027321846304,
+          "quad": 0.1109584675731682,
+          "occupancy": 0.15365243894345693,
+          "confidence": 0.35220480286753497
+        }
+      }
+    },
+    {
+      "epoch": 25,
+      "train": {
+        "groups": {
+          "all": {
+            "masks": 2165,
+            "valid": 1729,
+            "width_exact": 899,
+            "height_exact": 1088,
+            "both_exact": 594,
+            "dim_mae": [
+              0.9739733950260266,
+              0.5685367264314632
+            ],
+            "pair_top1": 594,
+            "pair_top5": 1193,
+            "rank_ties": 0,
+            "reprojection_mean_px": 21.17098344434128,
+            "reprojection_median_px": 15.342878341674805,
+            "occupancy_tp": 4175131,
+            "occupancy_fp": 91744,
+            "occupancy_fn": 54413,
+            "occupancy_precision": 0.9784985498754943,
+            "occupancy_recall": 0.9871350197562668,
+            "exact_grid_cell_tp": 21707,
+            "exact_grid_cell_fp": 1123,
+            "exact_grid_cell_fn": 1831,
+            "exact_grid_cell_precision": 0.9508103372755147,
+            "exact_grid_cell_recall": 0.9222108930240462,
+            "geometry_utility": -885,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 622,
+                "mean_confidence": 0.057859684800327875,
+                "observed_quality_fraction": 0.08360128617363344
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 685,
+                "mean_confidence": 0.16415189543779748,
+                "observed_quality_fraction": 0.19124087591240876
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 539,
+                "mean_confidence": 0.3571224930335064,
+                "observed_quality_fraction": 0.40630797773654914
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 291,
+                "mean_confidence": 0.619804054601086,
+                "observed_quality_fraction": 0.7285223367697594
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 28,
+                "mean_confidence": 0.7833880015781948,
+                "observed_quality_fraction": 0.9285714285714286
+              }
+            ],
+            "confidence_brier": 0.1571592392748229
+          },
+          "neither": {
+            "masks": 1297,
+            "valid": 930,
+            "width_exact": 523,
+            "height_exact": 642,
+            "both_exact": 366,
+            "dim_mae": [
+              0.8913978494623656,
+              0.46021505376344085
+            ],
+            "pair_top1": 366,
+            "pair_top5": 697,
+            "rank_ties": 0,
+            "reprojection_mean_px": 19.139535107151154,
+            "reprojection_median_px": 14.227009773254395,
+            "occupancy_tp": 2209934,
+            "occupancy_fp": 41565,
+            "occupancy_fn": 35059,
+            "occupancy_precision": 0.981538965817884,
+            "occupancy_recall": 0.9843834702379919,
+            "exact_grid_cell_tp": 7583,
+            "exact_grid_cell_fp": 326,
+            "exact_grid_cell_fn": 879,
+            "exact_grid_cell_precision": 0.9587811354153496,
+            "exact_grid_cell_recall": 0.8961238477901206,
+            "geometry_utility": -609,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 339,
+                "mean_confidence": 0.05852470402180006,
+                "observed_quality_fraction": 0.061946902654867256
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 428,
+                "mean_confidence": 0.1664973141051063,
+                "observed_quality_fraction": 0.1378504672897196
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 327,
+                "mean_confidence": 0.35706491034694404,
+                "observed_quality_fraction": 0.37920489296636084
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 184,
+                "mean_confidence": 0.6216659834203513,
+                "observed_quality_fraction": 0.6684782608695652
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 19,
+                "mean_confidence": 0.7854933895562825,
+                "observed_quality_fraction": 0.8947368421052632
+              }
+            ],
+            "confidence_brier": 0.14201262565795067
+          },
+          "both": {
+            "masks": 799,
+            "valid": 746,
+            "width_exact": 334,
+            "height_exact": 405,
+            "both_exact": 197,
+            "dim_mae": [
+              1.1300268096514745,
+              0.7265415549597856
+            ],
+            "pair_top1": 197,
+            "pair_top5": 443,
+            "rank_ties": 0,
+            "reprojection_mean_px": 24.55436781967613,
+            "reprojection_median_px": 18.561195373535156,
+            "occupancy_tp": 1835308,
+            "occupancy_fp": 49208,
+            "occupancy_fn": 18989,
+            "occupancy_precision": 0.9738882556582168,
+            "occupancy_recall": 0.9897594614023536,
+            "exact_grid_cell_tp": 13577,
+            "exact_grid_cell_fp": 796,
+            "exact_grid_cell_fn": 933,
+            "exact_grid_cell_precision": 0.944618381687887,
+            "exact_grid_cell_recall": 0.9356995175740869,
+            "geometry_utility": -289,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 263,
+                "mean_confidence": 0.05635754835611287,
+                "observed_quality_fraction": 0.09505703422053231
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 239,
+                "mean_confidence": 0.16096788105480841,
+                "observed_quality_fraction": 0.24686192468619247
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 191,
+                "mean_confidence": 0.35665621011669096,
+                "observed_quality_fraction": 0.4293193717277487
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 99,
+                "mean_confidence": 0.6151435567875101,
+                "observed_quality_fraction": 0.8282828282828283
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 7,
+                "mean_confidence": 0.7746954730578831,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.16711009357905315
+          },
+          "one": {
+            "masks": 69,
+            "valid": 53,
+            "width_exact": 42,
+            "height_exact": 41,
+            "both_exact": 31,
+            "dim_mae": [
+              0.22641509433962265,
+              0.24528301886792453
+            ],
+            "pair_top1": 31,
+            "pair_top5": 53,
+            "rank_ties": 0,
+            "reprojection_mean_px": 9.194421361077506,
+            "reprojection_median_px": 5.4438982009887695,
+            "occupancy_tp": 129889,
+            "occupancy_fp": 971,
+            "occupancy_fn": 365,
+            "occupancy_precision": 0.9925798563350146,
+            "occupancy_recall": 0.9971977827936186,
+            "exact_grid_cell_tp": 547,
+            "exact_grid_cell_fp": 1,
+            "exact_grid_cell_fn": 19,
+            "exact_grid_cell_precision": 0.9981751824817519,
+            "exact_grid_cell_recall": 0.9664310954063604,
+            "geometry_utility": 13,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 20,
+                "mean_confidence": 0.06634070323780179,
+                "observed_quality_fraction": 0.3
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 18,
+                "mean_confidence": 0.15065968698925442,
+                "observed_quality_fraction": 0.7222222222222222
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 21,
+                "mean_confidence": 0.36226009187244235,
+                "observed_quality_fraction": 0.6190476190476191
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 8,
+                "mean_confidence": 0.634653352200985,
+                "observed_quality_fraction": 0.875
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 2,
+                "mean_confidence": 0.7938106656074524,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.3266436635067544
+          }
+        },
+        "objectives": {
+          "dimension": 0.1760576505789252,
+          "quad": 0.0712778841556325,
+          "occupancy": 0.08904589362246695,
+          "confidence": 0.48540690589446667
+        }
+      },
+      "validation": {
+        "groups": {
+          "all": {
+            "masks": 1001,
+            "valid": 619,
+            "width_exact": 199,
+            "height_exact": 275,
+            "both_exact": 82,
+            "dim_mae": [
+              1.9240710823909533,
+              1.024232633279483
+            ],
+            "pair_top1": 82,
+            "pair_top5": 269,
+            "rank_ties": 0,
+            "reprojection_mean_px": 28.17860477883519,
+            "reprojection_median_px": 19.00196075439453,
+            "occupancy_tp": 1430520,
+            "occupancy_fp": 67086,
+            "occupancy_fn": 14671,
+            "occupancy_precision": 0.955204506392202,
+            "occupancy_recall": 0.9898484006612275,
+            "exact_grid_cell_tp": 6869,
+            "exact_grid_cell_fp": 673,
+            "exact_grid_cell_fn": 606,
+            "exact_grid_cell_precision": 0.9107663749668523,
+            "exact_grid_cell_recall": 0.9189297658862876,
+            "geometry_utility": -751,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 257,
+                "mean_confidence": 0.060999206376011965,
+                "observed_quality_fraction": 0.007782101167315175
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 348,
+                "mean_confidence": 0.16623517215765757,
+                "observed_quality_fraction": 0.06609195402298851
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 287,
+                "mean_confidence": 0.3577706466983835,
+                "observed_quality_fraction": 0.20209059233449478
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 97,
+                "mean_confidence": 0.6050486527767378,
+                "observed_quality_fraction": 0.36082474226804123
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 12,
+                "mean_confidence": 0.8044310758511225,
+                "observed_quality_fraction": 0.5833333333333334
+              }
+            ],
+            "confidence_brier": 0.11005834091412457
+          },
+          "both": {
+            "masks": 253,
+            "valid": 211,
+            "width_exact": 74,
+            "height_exact": 69,
+            "both_exact": 28,
+            "dim_mae": [
+              1.7203791469194314,
+              1.3033175355450237
+            ],
+            "pair_top1": 28,
+            "pair_top5": 81,
+            "rank_ties": 0,
+            "reprojection_mean_px": 32.9927468232069,
+            "reprojection_median_px": 25.970657348632812,
+            "occupancy_tp": 467725,
+            "occupancy_fp": 29511,
+            "occupancy_fn": 4784,
+            "occupancy_precision": 0.9406499127175023,
+            "occupancy_recall": 0.9898753251260822,
+            "exact_grid_cell_tp": 3553,
+            "exact_grid_cell_fp": 461,
+            "exact_grid_cell_fn": 226,
+            "exact_grid_cell_precision": 0.8851519681116093,
+            "exact_grid_cell_recall": 0.9401958189997354,
+            "geometry_utility": -153,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 92,
+                "mean_confidence": 0.05580584148107016,
+                "observed_quality_fraction": 0.021739130434782608
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 87,
+                "mean_confidence": 0.16734494988260598,
+                "observed_quality_fraction": 0.1724137931034483
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 55,
+                "mean_confidence": 0.37711418271064756,
+                "observed_quality_fraction": 0.41818181818181815
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 14,
+                "mean_confidence": 0.5846507038388934,
+                "observed_quality_fraction": 0.5
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 5,
+                "mean_confidence": 0.7925548076629638,
+                "observed_quality_fraction": 0.6
+              }
+            ],
+            "confidence_brier": 0.12642283105425625
+          },
+          "neither": {
+            "masks": 724,
+            "valid": 392,
+            "width_exact": 118,
+            "height_exact": 200,
+            "both_exact": 52,
+            "dim_mae": [
+              2.048469387755102,
+              0.8673469387755102
+            ],
+            "pair_top1": 52,
+            "pair_top5": 180,
+            "rank_ties": 0,
+            "reprojection_mean_px": 25.814720801552948,
+            "reprojection_median_px": 17.977252960205078,
+            "occupancy_tp": 922415,
+            "occupancy_fp": 36745,
+            "occupancy_fn": 9771,
+            "occupancy_precision": 0.9616904374661162,
+            "occupancy_recall": 0.9895181862847114,
+            "exact_grid_cell_tp": 3164,
+            "exact_grid_cell_fp": 206,
+            "exact_grid_cell_fn": 370,
+            "exact_grid_cell_precision": 0.9388724035608309,
+            "exact_grid_cell_recall": 0.8953027730616865,
+            "geometry_utility": -582,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 159,
+                "mean_confidence": 0.06397734164793349,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 256,
+                "mean_confidence": 0.165094324038364,
+                "observed_quality_fraction": 0.03125
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 224,
+                "mean_confidence": 0.35230391712061,
+                "observed_quality_fraction": 0.15178571428571427
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 79,
+                "mean_confidence": 0.6083936472482319,
+                "observed_quality_fraction": 0.3291139240506329
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 6,
+                "mean_confidence": 0.8201518456141154,
+                "observed_quality_fraction": 0.5
+              }
+            ],
+            "confidence_brier": 0.10367327968170348
+          },
+          "one": {
+            "masks": 24,
+            "valid": 16,
+            "width_exact": 7,
+            "height_exact": 6,
+            "both_exact": 2,
+            "dim_mae": [
+              1.5625,
+              1.1875
+            ],
+            "pair_top1": 2,
+            "pair_top5": 8,
+            "rank_ties": 0,
+            "reprojection_mean_px": 22.607264012098312,
+            "reprojection_median_px": 16.05791664123535,
+            "occupancy_tp": 40380,
+            "occupancy_fp": 830,
+            "occupancy_fn": 116,
+            "occupancy_precision": 0.9798592574617812,
+            "occupancy_recall": 0.9971355195574871,
+            "exact_grid_cell_tp": 152,
+            "exact_grid_cell_fp": 6,
+            "exact_grid_cell_fn": 10,
+            "exact_grid_cell_precision": 0.9620253164556962,
+            "exact_grid_cell_recall": 0.9382716049382716,
+            "geometry_utility": -16,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 6,
+                "mean_confidence": 0.061710216725866,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 5,
+                "mean_confidence": 0.2053364634513855,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 8,
+                "mean_confidence": 0.37785226479172707,
+                "observed_quality_fraction": 0.125
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 4,
+                "mean_confidence": 0.6103778332471848,
+                "observed_quality_fraction": 0.5
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 1,
+                "mean_confidence": 0.7694877982139587,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.1301653545316063
+          }
+        },
+        "objectives": {
+          "dimension": 0.35789514613459683,
+          "quad": 0.11097110866874409,
+          "occupancy": 0.1483780666960979,
+          "confidence": 0.35940552606330173
+        }
+      }
+    },
+    {
+      "epoch": 30,
+      "train": {
+        "groups": {
+          "all": {
+            "masks": 2165,
+            "valid": 1729,
+            "width_exact": 923,
+            "height_exact": 1158,
+            "both_exact": 643,
+            "dim_mae": [
+              0.9005205320994795,
+              0.4898785425101215
+            ],
+            "pair_top1": 643,
+            "pair_top5": 1226,
+            "rank_ties": 0,
+            "reprojection_mean_px": 20.737451439685668,
+            "reprojection_median_px": 15.068243026733398,
+            "occupancy_tp": 4190488,
+            "occupancy_fp": 107062,
+            "occupancy_fn": 39056,
+            "occupancy_precision": 0.9750876662284325,
+            "occupancy_recall": 0.99076590762503,
+            "exact_grid_cell_tp": 21819,
+            "exact_grid_cell_fp": 1368,
+            "exact_grid_cell_fn": 1719,
+            "exact_grid_cell_precision": 0.9410014232112822,
+            "exact_grid_cell_recall": 0.9269691562579658,
+            "geometry_utility": -851,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 612,
+                "mean_confidence": 0.0570211408955039,
+                "observed_quality_fraction": 0.08169934640522876
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 665,
+                "mean_confidence": 0.1645016965225227,
+                "observed_quality_fraction": 0.18646616541353384
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 560,
+                "mean_confidence": 0.3596060377678701,
+                "observed_quality_fraction": 0.4160714285714286
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 287,
+                "mean_confidence": 0.624866851115476,
+                "observed_quality_fraction": 0.7386759581881533
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 41,
+                "mean_confidence": 0.7844539023027187,
+                "observed_quality_fraction": 0.926829268292683
+              }
+            ],
+            "confidence_brier": 0.15633284302182957
+          },
+          "neither": {
+            "masks": 1297,
+            "valid": 930,
+            "width_exact": 540,
+            "height_exact": 677,
+            "both_exact": 397,
+            "dim_mae": [
+              0.8193548387096774,
+              0.3881720430107527
+            ],
+            "pair_top1": 397,
+            "pair_top5": 712,
+            "rank_ties": 0,
+            "reprojection_mean_px": 18.70317115758055,
+            "reprojection_median_px": 13.518765449523926,
+            "occupancy_tp": 2220906,
+            "occupancy_fp": 46693,
+            "occupancy_fn": 24087,
+            "occupancy_precision": 0.9794086167792454,
+            "occupancy_recall": 0.9892707905993471,
+            "exact_grid_cell_tp": 7627,
+            "exact_grid_cell_fp": 370,
+            "exact_grid_cell_fn": 835,
+            "exact_grid_cell_precision": 0.9537326497436539,
+            "exact_grid_cell_recall": 0.9013235641692271,
+            "geometry_utility": -575,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 340,
+                "mean_confidence": 0.057359474774121365,
+                "observed_quality_fraction": 0.06470588235294118
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 403,
+                "mean_confidence": 0.16584355905467169,
+                "observed_quality_fraction": 0.13399503722084366
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 346,
+                "mean_confidence": 0.35931504668527947,
+                "observed_quality_fraction": 0.3872832369942196
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 182,
+                "mean_confidence": 0.6292485827273064,
+                "observed_quality_fraction": 0.7032967032967034
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 26,
+                "mean_confidence": 0.7875759807916788,
+                "observed_quality_fraction": 0.8846153846153846
+              }
+            ],
+            "confidence_brier": 0.14364171209456217
+          },
+          "both": {
+            "masks": 799,
+            "valid": 746,
+            "width_exact": 339,
+            "height_exact": 430,
+            "both_exact": 204,
+            "dim_mae": [
+              1.052278820375335,
+              0.6487935656836461
+            ],
+            "pair_top1": 204,
+            "pair_top5": 461,
+            "rank_ties": 0,
+            "reprojection_mean_px": 24.18556670209358,
+            "reprojection_median_px": 17.85257053375244,
+            "occupancy_tp": 1839519,
+            "occupancy_fp": 59358,
+            "occupancy_fn": 14778,
+            "occupancy_precision": 0.9687404713417457,
+            "occupancy_recall": 0.9920304028966234,
+            "exact_grid_cell_tp": 13645,
+            "exact_grid_cell_fp": 997,
+            "exact_grid_cell_fn": 865,
+            "exact_grid_cell_precision": 0.9319082092610299,
+            "exact_grid_cell_recall": 0.9403859407305307,
+            "geometry_utility": -293,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 254,
+                "mean_confidence": 0.056211892709752,
+                "observed_quality_fraction": 0.09055118110236221
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 243,
+                "mean_confidence": 0.1633998986502243,
+                "observed_quality_fraction": 0.22633744855967078
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 193,
+                "mean_confidence": 0.36080598429694694,
+                "observed_quality_fraction": 0.44559585492227977
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 98,
+                "mean_confidence": 0.6180450794648151,
+                "observed_quality_fraction": 0.7959183673469388
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 11,
+                "mean_confidence": 0.7769770297137174,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.1614834411113283
+          },
+          "one": {
+            "masks": 69,
+            "valid": 53,
+            "width_exact": 44,
+            "height_exact": 51,
+            "both_exact": 42,
+            "dim_mae": [
+              0.18867924528301888,
+              0.03773584905660377
+            ],
+            "pair_top1": 42,
+            "pair_top5": 53,
+            "rank_ties": 0,
+            "reprojection_mean_px": 7.8994642057508795,
+            "reprojection_median_px": 3.755035638809204,
+            "occupancy_tp": 130063,
+            "occupancy_fp": 1011,
+            "occupancy_fn": 191,
+            "occupancy_precision": 0.9922867998230007,
+            "occupancy_recall": 0.9985336342837839,
+            "exact_grid_cell_tp": 547,
+            "exact_grid_cell_fp": 1,
+            "exact_grid_cell_fn": 19,
+            "exact_grid_cell_precision": 0.9981751824817519,
+            "exact_grid_cell_recall": 0.9664310954063604,
+            "geometry_utility": 17,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 18,
+                "mean_confidence": 0.06204978092056182,
+                "observed_quality_fraction": 0.2777777777777778
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 19,
+                "mean_confidence": 0.15013150086528376,
+                "observed_quality_fraction": 0.7894736842105263
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 21,
+                "mean_confidence": 0.35337238226618084,
+                "observed_quality_fraction": 0.6190476190476191
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 7,
+                "mean_confidence": 0.6064466323171344,
+                "observed_quality_fraction": 0.8571428571428571
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 4,
+                "mean_confidence": 0.7847217917442322,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.3352468856182973
+          }
+        },
+        "objectives": {
+          "dimension": 0.1609337821456309,
+          "quad": 0.0698389149426621,
+          "occupancy": 0.090598195222743,
+          "confidence": 0.48209383650134396
+        }
+      },
+      "validation": {
+        "groups": {
+          "all": {
+            "masks": 1001,
+            "valid": 619,
+            "width_exact": 192,
+            "height_exact": 267,
+            "both_exact": 80,
+            "dim_mae": [
+              1.9208400646203554,
+              1.024232633279483
+            ],
+            "pair_top1": 80,
+            "pair_top5": 270,
+            "rank_ties": 0,
+            "reprojection_mean_px": 28.162481535617292,
+            "reprojection_median_px": 19.290817260742188,
+            "occupancy_tp": 1434941,
+            "occupancy_fp": 81102,
+            "occupancy_fn": 10250,
+            "occupancy_precision": 0.9465041558847606,
+            "occupancy_recall": 0.9929075118790527,
+            "exact_grid_cell_tp": 6896,
+            "exact_grid_cell_fp": 863,
+            "exact_grid_cell_fn": 579,
+            "exact_grid_cell_precision": 0.8887743265884779,
+            "exact_grid_cell_recall": 0.9225418060200669,
+            "geometry_utility": -767,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 261,
+                "mean_confidence": 0.0611882324783681,
+                "observed_quality_fraction": 0.0038314176245210726
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 329,
+                "mean_confidence": 0.16669681989856766,
+                "observed_quality_fraction": 0.0364741641337386
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 296,
+                "mean_confidence": 0.35950599409438466,
+                "observed_quality_fraction": 0.20608108108108109
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 99,
+                "mean_confidence": 0.6049140059586727,
+                "observed_quality_fraction": 0.32323232323232326
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 16,
+                "mean_confidence": 0.804086696356535,
+                "observed_quality_fraction": 0.6875
+              }
+            ],
+            "confidence_brier": 0.1075565470713498
+          },
+          "both": {
+            "masks": 253,
+            "valid": 211,
+            "width_exact": 65,
+            "height_exact": 66,
+            "both_exact": 26,
+            "dim_mae": [
+              1.8246445497630333,
+              1.3127962085308056
+            ],
+            "pair_top1": 26,
+            "pair_top5": 79,
+            "rank_ties": 0,
+            "reprojection_mean_px": 32.91949116336226,
+            "reprojection_median_px": 25.517993927001953,
+            "occupancy_tp": 468615,
+            "occupancy_fp": 36270,
+            "occupancy_fn": 3894,
+            "occupancy_precision": 0.9281618586410767,
+            "occupancy_recall": 0.9917588871323086,
+            "exact_grid_cell_tp": 3566,
+            "exact_grid_cell_fp": 582,
+            "exact_grid_cell_fn": 213,
+            "exact_grid_cell_precision": 0.8596914175506268,
+            "exact_grid_cell_recall": 0.9436358825086002,
+            "geometry_utility": -161,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 94,
+                "mean_confidence": 0.05724531748985991,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 76,
+                "mean_confidence": 0.1670466134030568,
+                "observed_quality_fraction": 0.11842105263157894
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 59,
+                "mean_confidence": 0.35915132296287405,
+                "observed_quality_fraction": 0.4406779661016949
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 19,
+                "mean_confidence": 0.5774929021534166,
+                "observed_quality_fraction": 0.42105263157894735
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 5,
+                "mean_confidence": 0.8112062573432922,
+                "observed_quality_fraction": 0.6
+              }
+            ],
+            "confidence_brier": 0.11365567073073782
+          },
+          "neither": {
+            "masks": 724,
+            "valid": 392,
+            "width_exact": 120,
+            "height_exact": 195,
+            "both_exact": 52,
+            "dim_mae": [
+              1.989795918367347,
+              0.8622448979591837
+            ],
+            "pair_top1": 52,
+            "pair_top5": 183,
+            "rank_ties": 0,
+            "reprojection_mean_px": 25.830344936069178,
+            "reprojection_median_px": 18.13837242126465,
+            "occupancy_tp": 925921,
+            "occupancy_fp": 43885,
+            "occupancy_fn": 6265,
+            "occupancy_precision": 0.9547486816951019,
+            "occupancy_recall": 0.9932792382636083,
+            "exact_grid_cell_tp": 3178,
+            "exact_grid_cell_fp": 274,
+            "exact_grid_cell_fn": 356,
+            "exact_grid_cell_precision": 0.9206257242178447,
+            "exact_grid_cell_recall": 0.8992642897566497,
+            "geometry_utility": -592,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 161,
+                "mean_confidence": 0.06334128137677908,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 249,
+                "mean_confidence": 0.16594975169403964,
+                "observed_quality_fraction": 0.012048192771084338
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 228,
+                "mean_confidence": 0.3588695871202569,
+                "observed_quality_fraction": 0.14912280701754385
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 76,
+                "mean_confidence": 0.6104545844228644,
+                "observed_quality_fraction": 0.2894736842105263
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 10,
+                "mean_confidence": 0.8033141016960144,
+                "observed_quality_fraction": 0.7
+              }
+            ],
+            "confidence_brier": 0.10333221919582035
+          },
+          "one": {
+            "masks": 24,
+            "valid": 16,
+            "width_exact": 7,
+            "height_exact": 6,
+            "both_exact": 2,
+            "dim_mae": [
+              1.5,
+              1.1875
+            ],
+            "pair_top1": 2,
+            "pair_top5": 8,
+            "rank_ties": 0,
+            "reprojection_mean_px": 22.566763758659363,
+            "reprojection_median_px": 14.85483694076538,
+            "occupancy_tp": 40405,
+            "occupancy_fp": 947,
+            "occupancy_fn": 91,
+            "occupancy_precision": 0.9770990520410138,
+            "occupancy_recall": 0.9977528644804425,
+            "exact_grid_cell_tp": 152,
+            "exact_grid_cell_fp": 7,
+            "exact_grid_cell_fn": 10,
+            "exact_grid_cell_precision": 0.9559748427672956,
+            "exact_grid_cell_recall": 0.9382716049382716,
+            "geometry_utility": -14,
+            "confidence_reliability": [
+              {
+                "interval": [
+                  0,
+                  0.1
+                ],
+                "masks": 6,
+                "mean_confidence": 0.06518708852430184,
+                "observed_quality_fraction": 0.16666666666666666
+              },
+              {
+                "interval": [
+                  0.1,
+                  0.25
+                ],
+                "masks": 4,
+                "mean_confidence": 0.20655573904514313,
+                "observed_quality_fraction": 0.0
+              },
+              {
+                "interval": [
+                  0.25,
+                  0.5
+                ],
+                "masks": 9,
+                "mean_confidence": 0.37795337041219074,
+                "observed_quality_fraction": 0.1111111111111111
+              },
+              {
+                "interval": [
+                  0.5,
+                  0.75
+                ],
+                "masks": 4,
+                "mean_confidence": 0.6298932582139969,
+                "observed_quality_fraction": 0.5
+              },
+              {
+                "interval": [
+                  0.75,
+                  1
+                ],
+                "masks": 1,
+                "mean_confidence": 0.7762148380279541,
+                "observed_quality_fraction": 1.0
+              }
+            ],
+            "confidence_brier": 0.170695509407106
+          }
+        },
+        "objectives": {
+          "dimension": 0.35812032930492776,
+          "quad": 0.1110404281604656,
+          "occupancy": 0.16360216381902207,
+          "confidence": 0.3522847295998336
+        }
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "epoch": 25,
+      "path": "epoch-025.pt",
+      "sha256": "03553bcd68f7ca156cedc58bace2d324e6eead0719c48f8d1a74bf7051fa49ac",
+      "validation_target_quality_proxy": -582,
+      "validation_corner_px": 17.977252960205078
+    },
+    {
+      "epoch": 20,
+      "path": "epoch-020.pt",
+      "sha256": "4a462bc94a29eed7a78f5a846557610ccbedd2cb6b79364755790d1070b71429",
+      "validation_target_quality_proxy": -584,
+      "validation_corner_px": 18.121180534362793
+    },
+    {
+      "epoch": 15,
+      "path": "epoch-015.pt",
+      "sha256": "14b3614af80e847b9b72c4fe9e99589462131ebb12acc437df5526c76fecf817",
+      "validation_target_quality_proxy": -590,
+      "validation_corner_px": 18.33023166656494
+    },
+    {
+      "epoch": 10,
+      "path": "epoch-010.pt",
+      "sha256": "af16ceef64a1003a94eaa76445be830078b5c0120abb84fed320ef72d62117fa",
+      "validation_target_quality_proxy": -590,
+      "validation_corner_px": 18.75962257385254
+    },
+    {
+      "epoch": 30,
+      "path": "epoch-030.pt",
+      "sha256": "37ee3e44380b264ddc4bc081b80d2a5f24ab9dcb7739aae85016d50560941f74",
+      "validation_target_quality_proxy": -592,
+      "validation_corner_px": 18.13837242126465
+    },
+    {
+      "epoch": 5,
+      "path": "epoch-005.pt",
+      "sha256": "76087b4814c71838446326e6268f13dd67c72b8e758d74567f9023dc7ed2572e",
+      "validation_target_quality_proxy": -596,
+      "validation_corner_px": 19.88245391845703
+    }
+  ],
+  "shortlist": [
+    {
+      "epoch": 25,
+      "path": "epoch-025.pt",
+      "sha256": "03553bcd68f7ca156cedc58bace2d324e6eead0719c48f8d1a74bf7051fa49ac",
+      "validation_target_quality_proxy": -582,
+      "validation_corner_px": 17.977252960205078
+    },
+    {
+      "epoch": 20,
+      "path": "epoch-020.pt",
+      "sha256": "4a462bc94a29eed7a78f5a846557610ccbedd2cb6b79364755790d1070b71429",
+      "validation_target_quality_proxy": -584,
+      "validation_corner_px": 18.121180534362793
+    }
+  ],
+  "selection": "Uncounted validation walls within one cell on both axes and mean reprojection <= 0.35 pitch, minus other masks. Break ties on median reprojection. Final policy chosen on independent assembler replays."
+}

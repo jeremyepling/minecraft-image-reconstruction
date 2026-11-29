@@ -18,7 +18,8 @@ def main(argv=None):
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--capture-root", type=Path, help="Folder containing the frozen capture plan")
     source.add_argument("--baseline", type=Path, help="Reuse an existing fixtures.json and source baseline")
-    parser.add_argument("--split", choices=("validation", "test"), default="test")
+    parser.add_argument("--split", choices=("validation", "test"), default="validation",
+                        help="Defaults to development validation. Select test only for a reviewed frozen fit.")
     parser.add_argument("--case", action="append", default=[], help="An explicit frame ID from the chosen capture split")
     parser.add_argument("--model", required=True, type=Path, help="Directory containing reader.pt and frozen.json")
     parser.add_argument("--out", required=True, type=Path)
@@ -39,7 +40,8 @@ def main(argv=None):
         parser.error(f"Missing frozen configuration or checkpoint in {args.model}")
     with checkpoint.open("rb") as stream:
         checkpoint_digest = file_digest(stream, "sha256").hexdigest()
-    if json.loads(frozen.read_bytes()).get("checkpoint_sha256") != checkpoint_digest:
+    freeze = json.loads(frozen.read_bytes())
+    if freeze.get("checkpoint_sha256") != checkpoint_digest:
         parser.error(f"Checkpoint digest does not match {frozen}")
 
     args.out.mkdir(parents=True, exist_ok=True)
@@ -73,9 +75,15 @@ def main(argv=None):
         [args.scoring_python, "-m", SCORER, "prepare", "--baseline", baseline, "--workers", str(args.workers)],
         env=environment, check=True,
     )
-    from training.visible_block_reader import main as reader
+    if "pilot_source_sha256" in freeze:
+        from training.visible_block_reader_pilot import main as reader
 
-    exit_code = reader(["evaluate", "--model", str(args.model), "--baseline", str(baseline), "--out", str(proposals)])
+        operation = "predict"
+    else:
+        from training.visible_block_reader import main as reader
+
+        operation = "evaluate"
+    exit_code = reader([operation, "--model", str(args.model), "--baseline", str(baseline), "--out", str(proposals)])
     if exit_code:
         return exit_code
     subprocess.run(
