@@ -1,0 +1,1224 @@
+{
+  "design": {
+    "options": [
+      "appearance_grid",
+      "source_ruler",
+      "rank-1",
+      "rank-2",
+      "rank-3",
+      "rank-4",
+      "rank-5"
+    ],
+    "reference_objectives": {
+      "position_first": [
+        [
+          "geometry",
+          "strict"
+        ],
+        [
+          "geometry",
+          "facade"
+        ],
+        [
+          "scores",
+          "strict"
+        ],
+        [
+          "scores",
+          "facade"
+        ]
+      ],
+      "id_first": [
+        [
+          "scores",
+          "strict"
+        ],
+        [
+          "scores",
+          "facade"
+        ],
+        [
+          "geometry",
+          "strict"
+        ],
+        [
+          "geometry",
+          "facade"
+        ]
+      ]
+    },
+    "tie_break": "Prefer earlier option in options order",
+    "dimensions": "One fixed rank across all eligible walls per image",
+    "gate": "All confidence; original mask, occupancy, border, empirical atlas and assembler",
+    "checkpoint": "03553bcd68f7ca156cedc58bace2d324e6eead0719c48f8d1a74bf7051fa49ac",
+    "fixtures": "c72c4e3d3f0e30135cdae968ba5eb2392fd934024b0d1c50a566aa87148af304"
+  },
+  "cases": 48,
+  "inference": {
+    "eligible": 760,
+    "model_inputs": 724,
+    "cutoff_ties_truncated": 7,
+    "pilot_gpu_rank1_proposals": 534,
+    "rank1_gpu_cpu_mask_disagreements": 0,
+    "rank1_gpu_cpu_cell_or_dimension_disagreements": 0
+  },
+  "arms": {
+    "appearance_grid": {
+      "stage": {},
+      "counts": {},
+      "paired": {},
+      "geometry": {
+        "strict": {
+          "correct": 1940,
+          "missed": 11363,
+          "extras": 3234,
+          "f1": 0.20999079937219245
+        },
+        "facade": {
+          "correct": 1931,
+          "missed": 10467,
+          "extras": 3234,
+          "f1": 0.21989409554176392
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4233,
+          "f1": 0.10185636196352221
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4227,
+          "f1": 0.1068154643284177
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1940,
+          "accuracy": 0.4850515463917526
+        },
+        "assigned": 5014,
+        "fallback": 160,
+        "assigned_correct": 917,
+        "assigned_positions": 1830
+      }
+    },
+    "source_ruler": {
+      "stage": {
+        "sampled_cells": 240,
+        "offered_cells": 240,
+        "retained_cells": 175,
+        "exported_cells": 80
+      },
+      "counts": {
+        "proposals": 10
+      },
+      "paired": {
+        "gained": 38,
+        "lost": 7,
+        "lost_ids": 2,
+        "added_extras": 30,
+        "lost_neighbors": 7
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1971,
+          "missed": 11332,
+          "extras": 3264,
+          "f1": 0.2126442981982954
+        },
+        "facade": {
+          "correct": 1962,
+          "missed": 10436,
+          "extras": 3264,
+          "f1": 0.22265093054925103
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 939,
+          "missed": 12364,
+          "extras": 4296,
+          "f1": 0.10130542669112094
+        },
+        "facade": {
+          "correct": 936,
+          "missed": 11462,
+          "extras": 4290,
+          "f1": 0.106218792555606
+        },
+        "material": {
+          "correct": 939,
+          "positions": 1971,
+          "accuracy": 0.4764079147640791
+        },
+        "assigned": 5045,
+        "fallback": 190,
+        "assigned_correct": 915,
+        "assigned_positions": 1845
+      }
+    },
+    "rank-1": {
+      "stage": {
+        "sampled_cells": 2185,
+        "offered_cells": 2111,
+        "sampled_full_cube": 18,
+        "offered_full_cube": 17,
+        "retained_cells": 19,
+        "sampled_decorative": 3,
+        "offered_decorative": 3,
+        "exported_cells": 3
+      },
+      "counts": {
+        "pilot_identical_decoded_pack": 48,
+        "proposals": 534,
+        "target_dimension_pairs": 441,
+        "exact_dimension_pairs": 52
+      },
+      "paired": {
+        "gained": 3
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1943,
+          "missed": 11360,
+          "extras": 3234,
+          "f1": 0.2102813852813853
+        },
+        "facade": {
+          "correct": 1934,
+          "missed": 10464,
+          "extras": 3234,
+          "f1": 0.22019810998519868
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4236,
+          "f1": 0.10183982683982684
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4230,
+          "f1": 0.10679722190595468
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1943,
+          "accuracy": 0.4843026248069995
+        },
+        "assigned": 5016,
+        "fallback": 161,
+        "assigned_correct": 917,
+        "assigned_positions": 1832
+      }
+    },
+    "rank-2": {
+      "stage": {
+        "sampled_cells": 2196,
+        "offered_cells": 2110,
+        "sampled_decorative": 6,
+        "offered_decorative": 5,
+        "retained_cells": 15,
+        "sampled_full_cube": 13,
+        "offered_full_cube": 13,
+        "exported_cells": 4
+      },
+      "counts": {
+        "proposals": 539,
+        "target_dimension_pairs": 445,
+        "exact_dimension_pairs": 49
+      },
+      "paired": {
+        "gained": 4
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1944,
+          "missed": 11359,
+          "extras": 3234,
+          "f1": 0.21037822628645636
+        },
+        "facade": {
+          "correct": 1935,
+          "missed": 10463,
+          "extras": 3234,
+          "f1": 0.22029942505834804
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4237,
+          "f1": 0.10183431632487419
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4231,
+          "f1": 0.10679114248306484
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1944,
+          "accuracy": 0.48405349794238683
+        },
+        "assigned": 5016,
+        "fallback": 162,
+        "assigned_correct": 917,
+        "assigned_positions": 1832
+      }
+    },
+    "rank-3": {
+      "stage": {
+        "sampled_cells": 2222,
+        "offered_cells": 2151,
+        "sampled_decorative": 4,
+        "offered_decorative": 4,
+        "retained_cells": 18,
+        "sampled_full_cube": 18,
+        "offered_full_cube": 18,
+        "exported_cells": 5,
+        "retained_full_cube": 2
+      },
+      "counts": {
+        "proposals": 538,
+        "target_dimension_pairs": 447,
+        "exact_dimension_pairs": 34
+      },
+      "paired": {
+        "gained": 5
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1945,
+          "missed": 11358,
+          "extras": 3234,
+          "f1": 0.21047505681203332
+        },
+        "facade": {
+          "correct": 1936,
+          "missed": 10462,
+          "extras": 3234,
+          "f1": 0.2204007285974499
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4238,
+          "f1": 0.1018288064062331
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4232,
+          "f1": 0.10678506375227687
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1945,
+          "accuracy": 0.4838046272493573
+        },
+        "assigned": 5016,
+        "fallback": 163,
+        "assigned_correct": 917,
+        "assigned_positions": 1832
+      }
+    },
+    "rank-4": {
+      "stage": {
+        "sampled_cells": 2315,
+        "offered_cells": 2225,
+        "sampled_full_cube": 3,
+        "offered_full_cube": 3,
+        "retained_cells": 24,
+        "exported_cells": 1,
+        "sampled_decorative": 1,
+        "offered_decorative": 1
+      },
+      "counts": {
+        "proposals": 549,
+        "target_dimension_pairs": 455,
+        "exact_dimension_pairs": 33
+      },
+      "paired": {
+        "gained": 1
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1941,
+          "missed": 11362,
+          "extras": 3234,
+          "f1": 0.2100876718259552
+        },
+        "facade": {
+          "correct": 1931,
+          "missed": 10467,
+          "extras": 3234,
+          "f1": 0.21989409554176392
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4234,
+          "f1": 0.10185084965905401
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4227,
+          "f1": 0.1068154643284177
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1941,
+          "accuracy": 0.48480164863472436
+        },
+        "assigned": 5015,
+        "fallback": 160,
+        "assigned_correct": 917,
+        "assigned_positions": 1831
+      }
+    },
+    "rank-5": {
+      "stage": {
+        "sampled_cells": 2310,
+        "offered_cells": 2239,
+        "sampled_full_cube": 18,
+        "offered_full_cube": 18,
+        "retained_cells": 23,
+        "exported_cells": 2,
+        "retained_full_cube": 1
+      },
+      "counts": {
+        "proposals": 532,
+        "target_dimension_pairs": 443,
+        "exact_dimension_pairs": 22
+      },
+      "paired": {
+        "gained": 2
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1942,
+          "missed": 11361,
+          "extras": 3234,
+          "f1": 0.21018453379511878
+        },
+        "facade": {
+          "correct": 1932,
+          "missed": 10466,
+          "extras": 3234,
+          "f1": 0.21999544522887726
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4235,
+          "f1": 0.10184533795118783
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4228,
+          "f1": 0.10680938282851286
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1942,
+          "accuracy": 0.48455200823892897
+        },
+        "assigned": 5016,
+        "fallback": 160,
+        "assigned_correct": 917,
+        "assigned_positions": 1832
+      }
+    },
+    "position_first": {
+      "stage": {
+        "sampled_cells": 492,
+        "sampled_full_cube": 1,
+        "offered_cells": 479,
+        "offered_full_cube": 1,
+        "retained_cells": 79,
+        "exported_cells": 57
+      },
+      "counts": {
+        "proposals": 69,
+        "target_dimension_pairs": 64,
+        "exact_dimension_pairs": 9,
+        "pilot_identical_decoded_pack": 1
+      },
+      "paired": {
+        "gained": 42,
+        "added_extras": 12,
+        "lost": 4,
+        "lost_neighbors": 4
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1978,
+          "missed": 11325,
+          "extras": 3246,
+          "f1": 0.21352620499811087
+        },
+        "facade": {
+          "correct": 1969,
+          "missed": 10429,
+          "extras": 3246,
+          "f1": 0.22358485209788226
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4283,
+          "f1": 0.10158147568413667
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4277,
+          "f1": 0.10651223528075852
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1978,
+          "accuracy": 0.4757330637007078
+        },
+        "assigned": 5045,
+        "fallback": 179,
+        "assigned_correct": 917,
+        "assigned_positions": 1854
+      }
+    },
+    "position_first_control_only": {
+      "stage": {
+        "sampled_cells": 100,
+        "offered_cells": 100,
+        "retained_cells": 70,
+        "exported_cells": 49
+      },
+      "counts": {
+        "proposals": 3
+      },
+      "paired": {
+        "gained": 34,
+        "added_extras": 12,
+        "lost": 4,
+        "lost_neighbors": 4
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1970,
+          "missed": 11333,
+          "extras": 3246,
+          "f1": 0.21275446838382203
+        },
+        "facade": {
+          "correct": 1961,
+          "missed": 10437,
+          "extras": 3246,
+          "f1": 0.2227776199943198
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4275,
+          "f1": 0.10162535774069874
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4269,
+          "f1": 0.10656063618290258
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1970,
+          "accuracy": 0.47766497461928936
+        },
+        "assigned": 5041,
+        "fallback": 175,
+        "assigned_correct": 917,
+        "assigned_positions": 1850
+      }
+    },
+    "id_first": {
+      "stage": {
+        "sampled_cells": 492,
+        "sampled_full_cube": 1,
+        "offered_cells": 479,
+        "offered_full_cube": 1,
+        "retained_cells": 79,
+        "exported_cells": 57
+      },
+      "counts": {
+        "proposals": 69,
+        "target_dimension_pairs": 64,
+        "exact_dimension_pairs": 9,
+        "pilot_identical_decoded_pack": 1
+      },
+      "paired": {
+        "gained": 42,
+        "added_extras": 12,
+        "lost": 4,
+        "lost_neighbors": 4
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1978,
+          "missed": 11325,
+          "extras": 3246,
+          "f1": 0.21352620499811087
+        },
+        "facade": {
+          "correct": 1969,
+          "missed": 10429,
+          "extras": 3246,
+          "f1": 0.22358485209788226
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4283,
+          "f1": 0.10158147568413667
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4277,
+          "f1": 0.10651223528075852
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1978,
+          "accuracy": 0.4757330637007078
+        },
+        "assigned": 5045,
+        "fallback": 179,
+        "assigned_correct": 917,
+        "assigned_positions": 1854
+      }
+    },
+    "id_first_control_only": {
+      "stage": {
+        "sampled_cells": 100,
+        "offered_cells": 100,
+        "retained_cells": 70,
+        "exported_cells": 49
+      },
+      "counts": {
+        "proposals": 3
+      },
+      "paired": {
+        "gained": 34,
+        "added_extras": 12,
+        "lost": 4,
+        "lost_neighbors": 4
+      },
+      "geometry": {
+        "strict": {
+          "correct": 1970,
+          "missed": 11333,
+          "extras": 3246,
+          "f1": 0.21275446838382203
+        },
+        "facade": {
+          "correct": 1961,
+          "missed": 10437,
+          "extras": 3246,
+          "f1": 0.2227776199943198
+        }
+      },
+      "scores": {
+        "strict": {
+          "correct": 941,
+          "missed": 12362,
+          "extras": 4275,
+          "f1": 0.10162535774069874
+        },
+        "facade": {
+          "correct": 938,
+          "missed": 11460,
+          "extras": 4269,
+          "f1": 0.10656063618290258
+        },
+        "material": {
+          "correct": 941,
+          "positions": 1970,
+          "accuracy": 0.47766497461928936
+        },
+        "assigned": 5041,
+        "fallback": 175,
+        "assigned_correct": 917,
+        "assigned_positions": 1850
+      }
+    }
+  },
+  "oracle_selections": {
+    "position_first": {
+      "offset-span-01-v0-p1-left-noon": "appearance_grid",
+      "corner-pavilion-13-v1-p0-near-frontal-morning": "appearance_grid",
+      "recessed-loggia-00-v1-p0-right-noon": "appearance_grid",
+      "market-court-13-v1-p0-right-morning": "appearance_grid",
+      "log-cabin-stoop-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-00-v0-p0-left-noon": "appearance_grid",
+      "open-belfry-12-v1-p1-right-dusk": "appearance_grid",
+      "split-doorway-02-v1-p0-near-frontal-noon": "appearance_grid",
+      "offset-span-00-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-00-v0-p0-left-afternoon": "appearance_grid",
+      "recessed-loggia-14-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v1-p0-left-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-right-dusk": "appearance_grid",
+      "cross-gable-02-v0-p0-near-frontal-noon": "rank-2",
+      "open-belfry-01-v0-p1-right-noon": "appearance_grid",
+      "split-doorway-12-v1-p0-right-dusk": "appearance_grid",
+      "offset-span-14-v0-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-01-v0-p0-left-noon": "appearance_grid",
+      "recessed-loggia-02-v0-p0-right-morning": "rank-3",
+      "market-court-00-v0-p1-near-frontal-noon": "appearance_grid",
+      "log-cabin-stoop-00-v0-p0-left-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-left-morning": "appearance_grid",
+      "open-belfry-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "split-doorway-00-v0-p0-right-afternoon": "appearance_grid",
+      "offset-span-14-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p0-near-frontal-noon": "appearance_grid",
+      "recessed-loggia-01-v0-p0-right-dusk": "appearance_grid",
+      "market-court-13-v1-p0-right-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-01-v0-p0-right-dusk": "rank-1",
+      "open-belfry-12-v1-p0-left-noon": "appearance_grid",
+      "split-doorway-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "offset-span-01-v0-p1-right-dusk": "appearance_grid",
+      "corner-pavilion-13-v1-p0-left-noon": "appearance_grid",
+      "recessed-loggia-00-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v0-p1-right-dusk": "appearance_grid",
+      "log-cabin-stoop-01-v1-p0-right-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-near-frontal-noon": "source_ruler",
+      "open-belfry-00-v0-p0-right-afternoon": "appearance_grid",
+      "split-doorway-12-v1-p1-right-noon": "appearance_grid",
+      "offset-span-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p1-right-morning": "appearance_grid",
+      "recessed-loggia-14-v1-p1-right-noon": "appearance_grid",
+      "market-court-00-v1-p0-near-frontal-afternoon": "appearance_grid",
+      "log-cabin-stoop-00-v1-p1-left-noon": "appearance_grid",
+      "cross-gable-01-v1-p0-left-noon": "appearance_grid",
+      "open-belfry-01-v0-p1-near-frontal-dusk": "source_ruler",
+      "split-doorway-01-v1-p0-left-noon": "appearance_grid"
+    },
+    "position_first_control_only": {
+      "offset-span-01-v0-p1-left-noon": "appearance_grid",
+      "corner-pavilion-13-v1-p0-near-frontal-morning": "appearance_grid",
+      "recessed-loggia-00-v1-p0-right-noon": "appearance_grid",
+      "market-court-13-v1-p0-right-morning": "appearance_grid",
+      "log-cabin-stoop-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-00-v0-p0-left-noon": "appearance_grid",
+      "open-belfry-12-v1-p1-right-dusk": "appearance_grid",
+      "split-doorway-02-v1-p0-near-frontal-noon": "appearance_grid",
+      "offset-span-00-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-00-v0-p0-left-afternoon": "appearance_grid",
+      "recessed-loggia-14-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v1-p0-left-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-right-dusk": "appearance_grid",
+      "cross-gable-02-v0-p0-near-frontal-noon": "appearance_grid",
+      "open-belfry-01-v0-p1-right-noon": "appearance_grid",
+      "split-doorway-12-v1-p0-right-dusk": "appearance_grid",
+      "offset-span-14-v0-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-01-v0-p0-left-noon": "appearance_grid",
+      "recessed-loggia-02-v0-p0-right-morning": "appearance_grid",
+      "market-court-00-v0-p1-near-frontal-noon": "appearance_grid",
+      "log-cabin-stoop-00-v0-p0-left-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-left-morning": "appearance_grid",
+      "open-belfry-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "split-doorway-00-v0-p0-right-afternoon": "appearance_grid",
+      "offset-span-14-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p0-near-frontal-noon": "appearance_grid",
+      "recessed-loggia-01-v0-p0-right-dusk": "appearance_grid",
+      "market-court-13-v1-p0-right-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-01-v0-p0-right-dusk": "appearance_grid",
+      "open-belfry-12-v1-p0-left-noon": "appearance_grid",
+      "split-doorway-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "offset-span-01-v0-p1-right-dusk": "appearance_grid",
+      "corner-pavilion-13-v1-p0-left-noon": "appearance_grid",
+      "recessed-loggia-00-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v0-p1-right-dusk": "appearance_grid",
+      "log-cabin-stoop-01-v1-p0-right-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-near-frontal-noon": "source_ruler",
+      "open-belfry-00-v0-p0-right-afternoon": "appearance_grid",
+      "split-doorway-12-v1-p1-right-noon": "appearance_grid",
+      "offset-span-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p1-right-morning": "appearance_grid",
+      "recessed-loggia-14-v1-p1-right-noon": "appearance_grid",
+      "market-court-00-v1-p0-near-frontal-afternoon": "appearance_grid",
+      "log-cabin-stoop-00-v1-p1-left-noon": "appearance_grid",
+      "cross-gable-01-v1-p0-left-noon": "appearance_grid",
+      "open-belfry-01-v0-p1-near-frontal-dusk": "source_ruler",
+      "split-doorway-01-v1-p0-left-noon": "appearance_grid"
+    },
+    "id_first": {
+      "offset-span-01-v0-p1-left-noon": "appearance_grid",
+      "corner-pavilion-13-v1-p0-near-frontal-morning": "appearance_grid",
+      "recessed-loggia-00-v1-p0-right-noon": "appearance_grid",
+      "market-court-13-v1-p0-right-morning": "appearance_grid",
+      "log-cabin-stoop-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-00-v0-p0-left-noon": "appearance_grid",
+      "open-belfry-12-v1-p1-right-dusk": "appearance_grid",
+      "split-doorway-02-v1-p0-near-frontal-noon": "appearance_grid",
+      "offset-span-00-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-00-v0-p0-left-afternoon": "appearance_grid",
+      "recessed-loggia-14-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v1-p0-left-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-right-dusk": "appearance_grid",
+      "cross-gable-02-v0-p0-near-frontal-noon": "rank-2",
+      "open-belfry-01-v0-p1-right-noon": "appearance_grid",
+      "split-doorway-12-v1-p0-right-dusk": "appearance_grid",
+      "offset-span-14-v0-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-01-v0-p0-left-noon": "appearance_grid",
+      "recessed-loggia-02-v0-p0-right-morning": "rank-3",
+      "market-court-00-v0-p1-near-frontal-noon": "appearance_grid",
+      "log-cabin-stoop-00-v0-p0-left-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-left-morning": "appearance_grid",
+      "open-belfry-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "split-doorway-00-v0-p0-right-afternoon": "appearance_grid",
+      "offset-span-14-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p0-near-frontal-noon": "appearance_grid",
+      "recessed-loggia-01-v0-p0-right-dusk": "appearance_grid",
+      "market-court-13-v1-p0-right-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-01-v0-p0-right-dusk": "rank-1",
+      "open-belfry-12-v1-p0-left-noon": "appearance_grid",
+      "split-doorway-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "offset-span-01-v0-p1-right-dusk": "appearance_grid",
+      "corner-pavilion-13-v1-p0-left-noon": "appearance_grid",
+      "recessed-loggia-00-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v0-p1-right-dusk": "appearance_grid",
+      "log-cabin-stoop-01-v1-p0-right-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-near-frontal-noon": "source_ruler",
+      "open-belfry-00-v0-p0-right-afternoon": "appearance_grid",
+      "split-doorway-12-v1-p1-right-noon": "appearance_grid",
+      "offset-span-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p1-right-morning": "appearance_grid",
+      "recessed-loggia-14-v1-p1-right-noon": "appearance_grid",
+      "market-court-00-v1-p0-near-frontal-afternoon": "appearance_grid",
+      "log-cabin-stoop-00-v1-p1-left-noon": "appearance_grid",
+      "cross-gable-01-v1-p0-left-noon": "appearance_grid",
+      "open-belfry-01-v0-p1-near-frontal-dusk": "source_ruler",
+      "split-doorway-01-v1-p0-left-noon": "appearance_grid"
+    },
+    "id_first_control_only": {
+      "offset-span-01-v0-p1-left-noon": "appearance_grid",
+      "corner-pavilion-13-v1-p0-near-frontal-morning": "appearance_grid",
+      "recessed-loggia-00-v1-p0-right-noon": "appearance_grid",
+      "market-court-13-v1-p0-right-morning": "appearance_grid",
+      "log-cabin-stoop-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-00-v0-p0-left-noon": "appearance_grid",
+      "open-belfry-12-v1-p1-right-dusk": "appearance_grid",
+      "split-doorway-02-v1-p0-near-frontal-noon": "appearance_grid",
+      "offset-span-00-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-00-v0-p0-left-afternoon": "appearance_grid",
+      "recessed-loggia-14-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v1-p0-left-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-right-dusk": "appearance_grid",
+      "cross-gable-02-v0-p0-near-frontal-noon": "appearance_grid",
+      "open-belfry-01-v0-p1-right-noon": "appearance_grid",
+      "split-doorway-12-v1-p0-right-dusk": "appearance_grid",
+      "offset-span-14-v0-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-01-v0-p0-left-noon": "appearance_grid",
+      "recessed-loggia-02-v0-p0-right-morning": "appearance_grid",
+      "market-court-00-v0-p1-near-frontal-noon": "appearance_grid",
+      "log-cabin-stoop-00-v0-p0-left-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-left-morning": "appearance_grid",
+      "open-belfry-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "split-doorway-00-v0-p0-right-afternoon": "appearance_grid",
+      "offset-span-14-v1-p1-left-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p0-near-frontal-noon": "appearance_grid",
+      "recessed-loggia-01-v0-p0-right-dusk": "appearance_grid",
+      "market-court-13-v1-p0-right-noon": "appearance_grid",
+      "log-cabin-stoop-12-v1-p1-near-frontal-noon": "appearance_grid",
+      "cross-gable-01-v0-p0-right-dusk": "appearance_grid",
+      "open-belfry-12-v1-p0-left-noon": "appearance_grid",
+      "split-doorway-01-v0-p1-near-frontal-noon": "appearance_grid",
+      "offset-span-01-v0-p1-right-dusk": "appearance_grid",
+      "corner-pavilion-13-v1-p0-left-noon": "appearance_grid",
+      "recessed-loggia-00-v1-p0-near-frontal-noon": "appearance_grid",
+      "market-court-01-v0-p1-right-dusk": "appearance_grid",
+      "log-cabin-stoop-01-v1-p0-right-noon": "appearance_grid",
+      "cross-gable-13-v1-p0-near-frontal-noon": "source_ruler",
+      "open-belfry-00-v0-p0-right-afternoon": "appearance_grid",
+      "split-doorway-12-v1-p1-right-noon": "appearance_grid",
+      "offset-span-00-v1-p1-near-frontal-noon": "appearance_grid",
+      "corner-pavilion-02-v0-p1-right-morning": "appearance_grid",
+      "recessed-loggia-14-v1-p1-right-noon": "appearance_grid",
+      "market-court-00-v1-p0-near-frontal-afternoon": "appearance_grid",
+      "log-cabin-stoop-00-v1-p1-left-noon": "appearance_grid",
+      "cross-gable-01-v1-p0-left-noon": "appearance_grid",
+      "open-belfry-01-v0-p1-near-frontal-dusk": "source_ruler",
+      "split-doorway-01-v1-p0-left-noon": "appearance_grid"
+    }
+  },
+  "rank_wins_over_best_control": {
+    "position_first": {
+      "cross-gable-02-v0-p0-near-frontal-noon": {
+        "rank": "rank-2",
+        "control": "appearance_grid",
+        "position_correct_delta": 2,
+        "exact_id_delta": 0,
+        "extras_delta": 0,
+        "paired_with_incumbent": {
+          "gained": 2,
+          "lost": 0,
+          "gained_ids": 0,
+          "lost_ids": 0,
+          "added_extras": 0,
+          "removed_extras": 0,
+          "lost_neighbors": 0
+        },
+        "stages": {
+          "sampled_cells": 81,
+          "sampled_full_cube": 1,
+          "sampled_decorative": 0,
+          "offered_cells": 79,
+          "offered_full_cube": 1,
+          "offered_decorative": 0,
+          "retained_cells": 2,
+          "retained_full_cube": 0,
+          "retained_decorative": 0,
+          "exported_cells": 2,
+          "exported_full_cube": 0,
+          "exported_decorative": 0
+        }
+      },
+      "recessed-loggia-02-v0-p0-right-morning": {
+        "rank": "rank-3",
+        "control": "appearance_grid",
+        "position_correct_delta": 3,
+        "exact_id_delta": 0,
+        "extras_delta": 0,
+        "paired_with_incumbent": {
+          "gained": 3,
+          "lost": 0,
+          "gained_ids": 0,
+          "lost_ids": 0,
+          "added_extras": 0,
+          "removed_extras": 0,
+          "lost_neighbors": 0
+        },
+        "stages": {
+          "sampled_cells": 49,
+          "sampled_full_cube": 0,
+          "sampled_decorative": 0,
+          "offered_cells": 47,
+          "offered_full_cube": 0,
+          "offered_decorative": 0,
+          "retained_cells": 4,
+          "retained_full_cube": 0,
+          "retained_decorative": 0,
+          "exported_cells": 3,
+          "exported_full_cube": 0,
+          "exported_decorative": 0
+        }
+      },
+      "cross-gable-01-v0-p0-right-dusk": {
+        "rank": "rank-1",
+        "control": "appearance_grid",
+        "position_correct_delta": 3,
+        "exact_id_delta": 0,
+        "extras_delta": 0,
+        "paired_with_incumbent": {
+          "gained": 3,
+          "lost": 0,
+          "gained_ids": 0,
+          "lost_ids": 0,
+          "added_extras": 0,
+          "removed_extras": 0,
+          "lost_neighbors": 0
+        },
+        "stages": {
+          "sampled_cells": 262,
+          "sampled_full_cube": 0,
+          "sampled_decorative": 0,
+          "offered_cells": 253,
+          "offered_full_cube": 0,
+          "offered_decorative": 0,
+          "retained_cells": 3,
+          "retained_full_cube": 0,
+          "retained_decorative": 0,
+          "exported_cells": 3,
+          "exported_full_cube": 0,
+          "exported_decorative": 0
+        }
+      }
+    },
+    "id_first": {
+      "cross-gable-02-v0-p0-near-frontal-noon": {
+        "rank": "rank-2",
+        "control": "appearance_grid",
+        "position_correct_delta": 2,
+        "exact_id_delta": 0,
+        "extras_delta": 0,
+        "paired_with_incumbent": {
+          "gained": 2,
+          "lost": 0,
+          "gained_ids": 0,
+          "lost_ids": 0,
+          "added_extras": 0,
+          "removed_extras": 0,
+          "lost_neighbors": 0
+        },
+        "stages": {
+          "sampled_cells": 81,
+          "sampled_full_cube": 1,
+          "sampled_decorative": 0,
+          "offered_cells": 79,
+          "offered_full_cube": 1,
+          "offered_decorative": 0,
+          "retained_cells": 2,
+          "retained_full_cube": 0,
+          "retained_decorative": 0,
+          "exported_cells": 2,
+          "exported_full_cube": 0,
+          "exported_decorative": 0
+        }
+      },
+      "recessed-loggia-02-v0-p0-right-morning": {
+        "rank": "rank-3",
+        "control": "appearance_grid",
+        "position_correct_delta": 3,
+        "exact_id_delta": 0,
+        "extras_delta": 0,
+        "paired_with_incumbent": {
+          "gained": 3,
+          "lost": 0,
+          "gained_ids": 0,
+          "lost_ids": 0,
+          "added_extras": 0,
+          "removed_extras": 0,
+          "lost_neighbors": 0
+        },
+        "stages": {
+          "sampled_cells": 49,
+          "sampled_full_cube": 0,
+          "sampled_decorative": 0,
+          "offered_cells": 47,
+          "offered_full_cube": 0,
+          "offered_decorative": 0,
+          "retained_cells": 4,
+          "retained_full_cube": 0,
+          "retained_decorative": 0,
+          "exported_cells": 3,
+          "exported_full_cube": 0,
+          "exported_decorative": 0
+        }
+      },
+      "cross-gable-01-v0-p0-right-dusk": {
+        "rank": "rank-1",
+        "control": "appearance_grid",
+        "position_correct_delta": 3,
+        "exact_id_delta": 0,
+        "extras_delta": 0,
+        "paired_with_incumbent": {
+          "gained": 3,
+          "lost": 0,
+          "gained_ids": 0,
+          "lost_ids": 0,
+          "added_extras": 0,
+          "removed_extras": 0,
+          "lost_neighbors": 0
+        },
+        "stages": {
+          "sampled_cells": 262,
+          "sampled_full_cube": 0,
+          "sampled_decorative": 0,
+          "offered_cells": 253,
+          "offered_full_cube": 0,
+          "offered_decorative": 0,
+          "retained_cells": 3,
+          "retained_full_cube": 0,
+          "retained_decorative": 0,
+          "exported_cells": 3,
+          "exported_full_cube": 0,
+          "exported_decorative": 0
+        }
+      }
+    }
+  },
+  "eligible_targets": {
+    "full_cube": 7346,
+    "decorative": 1698
+  },
+  "target_dimension_pairs": 623,
+  "frozen_source_receipts": "dcdee4e6f7677e359480bc20df51f1eca2ff55ef055744526b9c37780d3d0bd0",
+  "isolated_retained_target_walls": [
+    {
+      "id": "open-belfry-00-v1-p1-near-frontal-noon",
+      "arm": "rank-5",
+      "wall": "mask-10-wall-1",
+      "offered_wall_alone": true,
+      "retained": {
+        "cells": 1,
+        "matched": {
+          "full_cube": 1,
+          "decorative": 0
+        }
+      },
+      "exported": {
+        "cells": 0,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "matched_own_xyz": 0,
+      "selected": [
+        "mask-0"
+      ],
+      "paired": {
+        "gained": 0,
+        "lost": 0,
+        "gained_ids": 0,
+        "lost_ids": 0,
+        "added_extras": 0,
+        "removed_extras": 0,
+        "lost_neighbors": {}
+      },
+      "score": {
+        "strict": {
+          "correct": 44,
+          "missed": 345,
+          "extras": 1,
+          "f1": 0.20276497695852536
+        },
+        "facade": {
+          "correct": 44,
+          "missed": 278,
+          "extras": 1,
+          "f1": 0.23978201634877383
+        }
+      },
+      "position_plus_id": {
+        "strict": {
+          "correct": 44,
+          "missed": 345,
+          "extras": 1,
+          "f1": 0.20276497695852536
+        },
+        "facade": {
+          "correct": 44,
+          "missed": 278,
+          "extras": 1,
+          "f1": 0.23978201634877383
+        },
+        "material": {
+          "correct": 44,
+          "positions": 44,
+          "accuracy": 1.0
+        },
+        "assigned": 45,
+        "fallback": 0,
+        "assigned_correct": 44,
+        "assigned_positions": 44
+      }
+    },
+    {
+      "id": "offset-span-14-v1-p1-left-noon",
+      "arm": "rank-3",
+      "wall": "mask-12",
+      "offered_wall_alone": true,
+      "retained": {
+        "cells": 2,
+        "matched": {
+          "full_cube": 2,
+          "decorative": 0
+        }
+      },
+      "exported": {
+        "cells": 0,
+        "matched": {
+          "full_cube": 0,
+          "decorative": 0
+        }
+      },
+      "matched_own_xyz": 0,
+      "selected": [
+        "mask-18"
+      ],
+      "paired": {
+        "gained": 0,
+        "lost": 0,
+        "gained_ids": 0,
+        "lost_ids": 0,
+        "added_extras": 0,
+        "removed_extras": 0,
+        "lost_neighbors": {}
+      },
+      "score": {
+        "strict": {
+          "correct": 7,
+          "missed": 111,
+          "extras": 7,
+          "f1": 0.10606060606060606
+        },
+        "facade": {
+          "correct": 5,
+          "missed": 87,
+          "extras": 7,
+          "f1": 0.09615384615384616
+        }
+      },
+      "position_plus_id": {
+        "strict": {
+          "correct": 0,
+          "missed": 118,
+          "extras": 14,
+          "f1": 0.0
+        },
+        "facade": {
+          "correct": 0,
+          "missed": 92,
+          "extras": 12,
+          "f1": 0.0
+        },
+        "material": {
+          "correct": 0,
+          "positions": 7,
+          "accuracy": 0.0
+        },
+        "assigned": 14,
+        "fallback": 0,
+        "assigned_correct": 0,
+        "assigned_positions": 7
+      }
+    }
+  ],
+  "controls_verified_ordinary_noop": 48,
+  "rank1_saved_pilot_packs_verified": 48,
+  "missing_count_keys_mean_zero": true,
+  "sealed_test_used": false,
+  "pilot_proposal_source": "pilot-v2/fit/proposals/epoch-025/gate-all.json",
+  "evidence_interpretation": "Each rank uses the same dimension rank across all walls in one image. Selection compares seven complete builds independently per image; the resulting pooled F1 is not globally optimized. Reference-selected single-wall replays are separate follow-ups.",
+  "replay_phases": [
+    "infer",
+    "source",
+    "score",
+    "isolate"
+  ]
+}
