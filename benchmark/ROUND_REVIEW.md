@@ -49,7 +49,7 @@ For supported saved Floating comparisons, generate the stage table and component
 
 Put **Perfect from this stage** beside the measured handoff table when a checksum-matched diagnostic is available. Give each reference intervention its final F1 and percentage-point change against the same source-only arm and frame IDs. Explain what remains estimated beyond that handoff. Show coverage on every row and group stages that share an exact comparison set in the interactive chart. Reference-assisted results stay outside numbered Candidates. Record the input, output, downstream revision and per-view scores once and reuse them while those dependencies match. Regenerate the affected diagnostic after changing its intervention or consumer path. An accurate writer check measures serialization. Mark independent joins or component selection unmeasured when those inputs have no verified replay. [Perfect Stage archive and viewer](reviews/floating-perfect-stage-01/README.md)
 
-For Floating experiment reports with visual evidence, publish a phone-friendly **Scores** link and an **Image review** link for the same run in the shared Vercel project. Start the review queue from the automatic comparison. Ask for feedback on a small number of remaining questions, with an aligned visible-reference view and a first-pass hypothesis. See the [mobile review workflow](MOBILE_REVIEW.md).
+When a hosted Floating experiment review is requested or agreed as a round deliverable, publish a phone-friendly **Scores** link and an **Image review** link for the same run in the shared Vercel project. Start the review queue from the automatic comparison. Ask for feedback on a small number of remaining questions, with an aligned visible-reference view and a first-pass hypothesis. See the [mobile review workflow](MOBILE_REVIEW.md).
 
 ## From a reported error to a test
 
@@ -95,7 +95,7 @@ Use `python -m benchmark.current_placement_viewer` to regenerate the published r
 python -m benchmark.current_placement_viewer --out runs/my-preview --release PATH_TO_SCORED_RELEASE --revision CANDIDATE_REVISION
 ```
 
-Refresh the published viewer when a displayed result or stage changes. An explanation of a previously scored run can link the existing view. Use the [stage-specific runners](OFFLINE_GEOMETRY.md#stage-specific-comparisons-and-review-sheets) when the question concerns a surface, texture, camera or count.
+When updating the published viewer is part of the deliverable, refresh it when a displayed result or stage changes. An explanation of a previously scored run can link the existing view. Use the [stage-specific runners](OFFLINE_GEOMETRY.md#stage-specific-comparisons-and-review-sheets) when the question concerns a surface, texture, camera or count.
 
 After grading a material release, run `python -m benchmark.material_review --workers 6` to regenerate the material overlays, clickable block IDs and per-structure scores. The ordinary viewer loads them on its **Placement + material** stage and checks the geometry pack hash for the selected image. Candidate geometry previews have their own scores and stage assets. [Material scoring and replay](reviews/typed-structures-01/README.md)
 
@@ -116,7 +116,7 @@ The ordinary reconstruction, scoring and rendering commands make zero language-m
 
 ### Floating feedback rounds
 
-Publish an annotatable comparison with each experiment report. Keep the full source image above matched crops, mark the changed wall, show both grids and let the reviewer choose either, neither, or only part. Save a comment per case and experiment and export the annotations as JSON. Include both a successful case and a transfer failure when available. Label any reference-assisted view and give the corresponding whole-export scores. Report the most promising next experiment alongside a table of measured reference controls, with the cohort, baseline and exact handoff for each. Distinguish a perfect chooser among existing options from an exact reference input and from a deployable source-only gain.
+For a round with an agreed annotation workflow, publish an annotatable comparison. Keep the full source image above matched crops, mark the changed wall, show both grids and let the reviewer choose either, neither, or only part. Save a comment per case and experiment and export the annotations as JSON. Include both a successful case and a transfer failure when available. Label any reference-assisted view and give the corresponding whole-export scores. Report the most promising next experiment alongside a table of measured reference controls, with the cohort, baseline and exact handoff for each. Distinguish a perfect chooser among existing options from an exact reference input and from a deployable source-only gain.
 
 For grid reviews, keep the user's A/B preference distinct from absolute quality. Present cyan candidate lines and gold visible reference lines on registered crops. Include a gold-only view and a reasoned first-pass proposal. Collect independent coverage, alignment, and block-size ratings and notes for each candidate, plus a separate approve, adjust, or reject response to the proposed change. Leave missing ratings unknown, including when importing older comparative votes.
 

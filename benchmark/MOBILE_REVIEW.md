@@ -13,7 +13,7 @@ In **Image review**, use **Next mask** or the mask picker and **Evidence layer**
 
 ## Review one run
 
-Use `floating-single-run-review` with `floating_single_run_reviewer` (Sol high) for a new screenshot or an existing output the user wants to inspect. Run the requested version and settings once, or verify the saved receipts. Pass the source hash, revision, native masks, attempted grids, selected assembly and decoded pack to `floating_review_publisher`. The reviewer owns the first failure trace and the publisher owns the hosted links. One person can fill both assignments.
+Use `floating-single-run-review` with `floating_single_run_reviewer` (Sol high) for a new screenshot or an existing output the user wants to inspect. Run the requested version and settings once, or verify the saved receipts. Return the source hash, revision, native masks, attempted grids, selected assembly and decoded pack as relevant to the question. For a requested hosted review, pass the verified evidence to `floating_review_publisher`. The reviewer owns the first failure trace and the publisher owns the hosted links. One person can fill both assignments.
 
 Use the same evidence pipeline as the scored review. Reuse `benchmark.mobile_surface_evidence` for native outlines and chart coordinates, and `benchmark.mask_blocks.decoded_pack` for export readback. For a source-only image, the Scores page shows observed stage counts and decoded exports. Show accuracy as unmeasured and omit the gold reference layer. A fixture comparison can use the ordinary paired publisher below.
 
@@ -30,7 +30,7 @@ The completion check for a requested Vercel review is a verified **Image review*
 
 ### Coordinate a round
 
-Start from main. Run the stage report and publisher on the measured Baseline and Candidate. The output manifest contains `analysis.actions`, the matched Perfect groups, and the chooser pilot. With an active round the coordinator assigns the first discriminating machine test, checks its result, records the outcome, and repeats while the requested round has scope. The publisher itself runs deterministically and starts no background agent. One paired publication per Candidate preserves its own changes and question history. Ordinary rounds use the 100 Floating Front full-block noon views. Run lighting checks on matched selections and score decorative noon separately.
+Start from main. Run the stage report on the measured Baseline and Candidate. Run the publisher when a hosted review is requested or already agreed as a round deliverable. The output manifest contains `analysis.actions`, the matched Perfect groups, and the chooser pilot. With an active round the coordinator assigns the first discriminating machine test, checks its result, records the outcome, and repeats while the requested round has scope. The publisher itself runs deterministically and starts no background agent. When publishing a round, use one paired publication per Candidate to preserve its own changes and question history. Ordinary rounds use the 100 Floating Front full-block noon views. Run lighting checks on matched selections and score decorative noon separately.
 
 | Assignment | Skill and worker | Deliverable |
 | --- | --- | --- |

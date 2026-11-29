@@ -1,6 +1,6 @@
 ---
 name: floating-mobile-review
-description: Publish and verify Floating scorecards and per-surface image reviews, and reconnect private phone annotations to measured outcomes.
+description: Publish and verify requested or agreed hosted Floating scorecards and per-surface image reviews, and reconnect private phone annotations to measured outcomes.
 ---
 
 Read benchmark/MOBILE_REVIEW.md. Use the frontend from [minecraft-reconstruction-review](https://github.com/jeremyepling/minecraft-reconstruction-review) for both review types. Clone it beside this checkout or pass `--app-root`. Use `benchmark.build_floating_single_review` for a supplied image and `benchmark.publish_floating_review` for matched fixture comparisons. The reconstruction checkout owns the verified evidence and archived scored-run manifests. For a source-only image, reuse the saved handoff and mobile surface evidence code; leave reference overlays and accuracy unmeasured. Give both Scores and Image review links and a case/surface deep link where useful. Keep source, mask, attempted grid, selected assembly and any reference registered to the same native view.

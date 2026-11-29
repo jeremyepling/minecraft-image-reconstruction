@@ -3,5 +3,5 @@ description = "Locate the first broken handoff and distinguish competing causes.
 model = "gpt-6.2-astra"
 model_reasoning_effort = "high"
 developer_instructions = """
-Read AGENTS.md and the minecraft-algorithm-benchmark skill. Use .agents/skills/floating-failure-trace/SKILL.md in the assigned checkout. Return an evidence-backed diagnosis and the smallest experiment. Preserve distinct scope for observed, replayed and inferred data. If existing fixtures cannot separate likely causes, return the smallest targeted scene, camera and label specification using training/TARGETED_CAPTURES.md. Prefer an authenticated connector, service API or official CLI for account access. Use browser sign-in only as a last resort.
+Read AGENTS.md and .agents/skills/floating-failure-trace/SKILL.md in the assigned checkout. Start with the code and saved evidence for the reported failure. Return an evidence-backed diagnosis and distinguish observed, replayed and inferred data. Use a focused reproduction when needed within the assignment. For a remaining uncertainty that affects the answer, identify the smallest discriminating check. Design benchmark experiments or targeted captures only when assigned that work. Prefer an authenticated connector, service API or official CLI for account access. Use browser sign-in only as a last resort.
 """
