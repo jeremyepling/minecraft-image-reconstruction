@@ -1,0 +1,12 @@
+# Codex prompt for the builder investigation
+
+Investigate why the Minecraft reconstruction builder drops correctly identified wall faces. Explain the result in plain language and recommend a focused experiment before changing production.
+
+Use the [larger-pilot report at its measured revision](https://github.com/jeremyepling/minecraft-image-reconstruction/blob/63fbb23bb3477b578a933e1ef08e2a04bb13406a/training/visible-block-v1-evidence/LARGER_PILOT.md). The feature branch is `feature/visible-block-training-v1`. Follow the current `C:\code\minecraft` and reconstruction repository guides. The saved captures, geometry and decoded builds are in `C:\code\minecraft\workspace\artifacts\reconstruction-fixtures\training-datasets\visible-block-training-v1`.
+
+1. Trace the polished tuff face in `open-belfry-01-v0-p1-near-frontal-dusk`. In the unfiltered epoch-20 replay, the reader found its footprint and the atlas identified its material correctly. Use `evaluations/larger-pilot-v1/survival-trace.json` to identify `mask-15`, cell `[0,0]`, native face 372. Trace the first decision that excluded this cell through wall selection, attachment and export. Mark the photographed face on the source screenshot. Determine whether attaching its wall would have put the face at its correct 3D position.
+2. Check how broadly the explanation applies. Of 32 matches in that replay, three passed the material check, and all three wall regions fell outside the selected build. Explain the evidence required to accept the texture, then the evidence required to attach the wall. Quantify the losses at each step. A correct two-dimensional outline can still have a wrong material or an ambiguous 3D placement.
+3. Use `evaluations/grid-oracle-v1` for the correct-grid control. The recessed loggia had 60 sampled faces and zero retained, while all 47 retained faces on the log cabin stoop were placed with the right position and material. Identify the evidence that separated those outcomes. [Control report and images](GRID_DIAGNOSTIC.md)
+4. Recommend the smallest experiment that tests the suspected cause while preserving valid neighboring walls. Count new correct positions and materials, extra blocks, and lost neighboring positions. Label any use of reference geometry as a diagnostic. State what a screenshot-only builder would actually know.
+
+Start with saved artifacts. Give any necessary replay a private output directory. Leave active capture jobs alone, keep the sealed test closed, and keep production changes subject to Jeremy's approval.
