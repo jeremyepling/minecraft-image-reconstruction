@@ -4,6 +4,8 @@ These entries cover model inputs, rules around model outputs, and evaluation cha
 
 ### November 28, 2026
 
+- **Experiment with learned block seams.** Training a small RGB strip classifier on hard interior texture edges localized 90.18% of 499 seams on held-out same-brick walls at eighth-block resolution. Gradient reached 44.79%. Rephasing production charts cost ten correct positions and removed 22 extras on Front 100 noon. It cost 11 correct positions on 14 distinct transfer layouts. Keep automatic rephasing experimental. [Seam detector, trained weights and decoded scores](benchmark/reviews/floating-learned-block-seams/README.md)
+
 - **Shipped projected atlas re-ranking after placement.** The source crop and atlas candidates use the same native screenshot samples. The grayscale and exposure-adjusted scores must agree before changing an existing ID. On 392 views with fixed coordinates, 8,345 exact IDs were gained and 48 were lost. The matched noon material F1 improved from 34.21% / 36.03% to 36.31% / 38.23% strict/facade. [Material benchmark](benchmark/reviews/floating-projected-atlas-materials/README.md)
 
 - **Shipped guarded coplanar placement after the anchored assembly.** Independent grid lifts can place an isolated wall on the existing plane if their estimates agree, the proposed cells are free, and combined additions fit within the original component's size. Across 392 matched views this added 4,718 correct placements and 111 extras with zero correct losses. 4,702 gains had strong photographed evidence. The same rule rejects the one-layer Gatehouse 009 placements that made the unconstrained alternative unreliable. [Paired placement and promotion checks](benchmark/reviews/floating-guarded-coplanar-placement/README.md)

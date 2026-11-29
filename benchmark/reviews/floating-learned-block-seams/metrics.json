@@ -1,0 +1,397 @@
+{
+  "seed": 7351,
+  "epochs": 20,
+  "torch_version": "2.11.0+cu128",
+  "device": "cuda",
+  "parameters": 8305,
+  "train_seconds": 3.549936199997319,
+  "model_sha256": "8df92db1cfd295da9fced6e2acd43b2b92072d4bb663f7825db7bb98033077d9",
+  "frame_manifest_sha256": "c9a6e8bb2cf05096db122bd8482f9cb90d3e4daf2dcce81ddaa1ef9b46bebe5b",
+  "validation": {
+    "all": {
+      "gradient": {
+        "pairs": 1560,
+        "correct": 1371,
+        "ties": 2,
+        "accuracy": 0.8794871794871795
+      },
+      "network": {
+        "pairs": 1560,
+        "correct": 1539,
+        "ties": 0,
+        "accuracy": 0.9865384615384616
+      }
+    },
+    "noon": {
+      "gradient": {
+        "pairs": 1560,
+        "correct": 1371,
+        "ties": 2,
+        "accuracy": 0.8794871794871795
+      },
+      "network": {
+        "pairs": 1560,
+        "correct": 1539,
+        "ties": 0,
+        "accuracy": 0.9865384615384616
+      }
+    },
+    "crane": {
+      "gradient": {
+        "pairs": 746,
+        "correct": 659,
+        "ties": 1,
+        "accuracy": 0.8840482573726541
+      },
+      "network": {
+        "pairs": 746,
+        "correct": 733,
+        "ties": 0,
+        "accuracy": 0.982573726541555
+      }
+    },
+    "brick": {
+      "gradient": {
+        "pairs": 715,
+        "correct": 589,
+        "ties": 2,
+        "accuracy": 0.8251748251748252
+      },
+      "network": {
+        "pairs": 715,
+        "correct": 701,
+        "ties": 0,
+        "accuracy": 0.9804195804195804
+      }
+    },
+    "different": {
+      "gradient": {
+        "pairs": 328,
+        "correct": 296,
+        "ties": 0,
+        "accuracy": 0.9024390243902439
+      },
+      "network": {
+        "pairs": 328,
+        "correct": 328,
+        "ties": 0,
+        "accuracy": 1.0
+      }
+    },
+    "same_other": {
+      "gradient": {
+        "pairs": 517,
+        "correct": 486,
+        "ties": 0,
+        "accuracy": 0.9400386847195358
+      },
+      "network": {
+        "pairs": 517,
+        "correct": 510,
+        "ties": 0,
+        "accuracy": 0.9864603481624759
+      }
+    },
+    "water-tower": {
+      "gradient": {
+        "pairs": 814,
+        "correct": 712,
+        "ties": 1,
+        "accuracy": 0.8753071253071253
+      },
+      "network": {
+        "pairs": 814,
+        "correct": 806,
+        "ties": 0,
+        "accuracy": 0.9901719901719902
+      }
+    }
+  },
+  "validation_seconds": 0.04526620000251569,
+  "test": {
+    "all": {
+      "gradient": {
+        "pairs": 4830,
+        "correct": 4164,
+        "ties": 11,
+        "accuracy": 0.8632505175983437
+      },
+      "network": {
+        "pairs": 4830,
+        "correct": 4731,
+        "ties": 0,
+        "accuracy": 0.9795031055900622
+      }
+    },
+    "noon": {
+      "gradient": {
+        "pairs": 1610,
+        "correct": 1393,
+        "ties": 1,
+        "accuracy": 0.865527950310559
+      },
+      "network": {
+        "pairs": 1610,
+        "correct": 1575,
+        "ties": 0,
+        "accuracy": 0.9782608695652174
+      }
+    },
+    "windmill": {
+      "gradient": {
+        "pairs": 2226,
+        "correct": 1902,
+        "ties": 3,
+        "accuracy": 0.855121293800539
+      },
+      "network": {
+        "pairs": 2226,
+        "correct": 2184,
+        "ties": 0,
+        "accuracy": 0.9811320754716981
+      }
+    },
+    "brick": {
+      "gradient": {
+        "pairs": 1455,
+        "correct": 1148,
+        "ties": 4,
+        "accuracy": 0.7903780068728522
+      },
+      "network": {
+        "pairs": 1455,
+        "correct": 1411,
+        "ties": 0,
+        "accuracy": 0.9697594501718213
+      }
+    },
+    "different": {
+      "gradient": {
+        "pairs": 858,
+        "correct": 819,
+        "ties": 0,
+        "accuracy": 0.9545454545454546
+      },
+      "network": {
+        "pairs": 858,
+        "correct": 858,
+        "ties": 0,
+        "accuracy": 1.0
+      }
+    },
+    "same_other": {
+      "gradient": {
+        "pairs": 2517,
+        "correct": 2197,
+        "ties": 7,
+        "accuracy": 0.8742550655542313
+      },
+      "network": {
+        "pairs": 2517,
+        "correct": 2462,
+        "ties": 0,
+        "accuracy": 0.9781485895907827
+      }
+    },
+    "vault": {
+      "gradient": {
+        "pairs": 2604,
+        "correct": 2262,
+        "ties": 8,
+        "accuracy": 0.8701996927803379
+      },
+      "network": {
+        "pairs": 2604,
+        "correct": 2547,
+        "ties": 0,
+        "accuracy": 0.978110599078341
+      }
+    },
+    "morning-full": {
+      "gradient": {
+        "pairs": 1610,
+        "correct": 1384,
+        "ties": 6,
+        "accuracy": 0.8614906832298137
+      },
+      "network": {
+        "pairs": 1610,
+        "correct": 1578,
+        "ties": 0,
+        "accuracy": 0.9801242236024845
+      }
+    },
+    "afternoon-full": {
+      "gradient": {
+        "pairs": 1610,
+        "correct": 1387,
+        "ties": 4,
+        "accuracy": 0.8627329192546583
+      },
+      "network": {
+        "pairs": 1610,
+        "correct": 1578,
+        "ties": 0,
+        "accuracy": 0.9801242236024845
+      }
+    }
+  },
+  "test_seconds": 0.0852811000222573,
+  "transfer": {
+    "all": {
+      "gradient": {
+        "pairs": 7146,
+        "correct": 5061,
+        "ties": 41,
+        "accuracy": 0.7110971172684019
+      },
+      "network": {
+        "pairs": 7146,
+        "correct": 5351,
+        "ties": 0,
+        "accuracy": 0.7488105233697173
+      }
+    },
+    "new-layouts": {
+      "gradient": {
+        "pairs": 1781,
+        "correct": 1157,
+        "ties": 14,
+        "accuracy": 0.6535654126895003
+      },
+      "network": {
+        "pairs": 1781,
+        "correct": 1290,
+        "ties": 0,
+        "accuracy": 0.7243121841661988
+      }
+    },
+    "twinspire": {
+      "gradient": {
+        "pairs": 1536,
+        "correct": 1142,
+        "ties": 7,
+        "accuracy": 0.7457682291666666
+      },
+      "network": {
+        "pairs": 1536,
+        "correct": 1164,
+        "ties": 0,
+        "accuracy": 0.7578125
+      }
+    },
+    "same_other": {
+      "gradient": {
+        "pairs": 5947,
+        "correct": 4104,
+        "ties": 38,
+        "accuracy": 0.6932907348242812
+      },
+      "network": {
+        "pairs": 5947,
+        "correct": 4185,
+        "ties": 0,
+        "accuracy": 0.703716159408105
+      }
+    },
+    "brick": {
+      "gradient": {
+        "pairs": 1003,
+        "correct": 765,
+        "ties": 3,
+        "accuracy": 0.7642073778664008
+      },
+      "network": {
+        "pairs": 1003,
+        "correct": 977,
+        "ties": 0,
+        "accuracy": 0.9740777666999003
+      }
+    },
+    "cloister": {
+      "gradient": {
+        "pairs": 1536,
+        "correct": 1014,
+        "ties": 4,
+        "accuracy": 0.6614583333333334
+      },
+      "network": {
+        "pairs": 1536,
+        "correct": 1117,
+        "ties": 0,
+        "accuracy": 0.7272135416666666
+      }
+    },
+    "different": {
+      "gradient": {
+        "pairs": 196,
+        "correct": 192,
+        "ties": 0,
+        "accuracy": 0.9795918367346939
+      },
+      "network": {
+        "pairs": 196,
+        "correct": 189,
+        "ties": 0,
+        "accuracy": 0.9642857142857143
+      }
+    },
+    "arcbridge": {
+      "gradient": {
+        "pairs": 1514,
+        "correct": 1035,
+        "ties": 18,
+        "accuracy": 0.6895640686922061
+      },
+      "network": {
+        "pairs": 1514,
+        "correct": 1128,
+        "ties": 0,
+        "accuracy": 0.7450462351387054
+      }
+    },
+    "steppedhall": {
+      "gradient": {
+        "pairs": 1536,
+        "correct": 1074,
+        "ties": 7,
+        "accuracy": 0.7014973958333334
+      },
+      "network": {
+        "pairs": 1536,
+        "correct": 1216,
+        "ties": 0,
+        "accuracy": 0.7916666666666666
+      }
+    },
+    "watchpost": {
+      "gradient": {
+        "pairs": 1024,
+        "correct": 796,
+        "ties": 5,
+        "accuracy": 0.77978515625
+      },
+      "network": {
+        "pairs": 1024,
+        "correct": 726,
+        "ties": 0,
+        "accuracy": 0.708984375
+      }
+    },
+    "additional-views": {
+      "gradient": {
+        "pairs": 5365,
+        "correct": 3904,
+        "ties": 27,
+        "accuracy": 0.7301957129543336
+      },
+      "network": {
+        "pairs": 5365,
+        "correct": 4061,
+        "ties": 0,
+        "accuracy": 0.7569431500465983
+      }
+    }
+  },
+  "transfer_seconds": 0.09467319998657331
+}
