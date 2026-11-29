@@ -19,7 +19,7 @@ PALETTES = (
 SIZE_NAMES = ("small", "medium", "large")
 
 
-def design(number):
+def design(number, *, window_cells=None):
     """Vary bay count, roof profile, openings, depth offsets, spans and masonry per site."""
     rng = np.random.default_rng(812504 + number)
     family_idx = (number - 1) % len(FAMILIES)
@@ -114,6 +114,8 @@ def design(number):
             zs = range(back, front + 1) if cap or y == skirt or x in (0, w - 1) else (back, front)
             for z in zs:
                 if window and z in (back, front) and family not in ("arcade", "viaduct"):
+                    if window_cells is not None:
+                        window_cells[x, y, z] = "recess" if (int(t * bays) + number) % 2 == 0 and z == front else "open"
                     if (int(t * bays) + number) % 2 == 0 and z == front:
                         cells[x, y, z - 1] = trim
                     continue
