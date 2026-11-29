@@ -31,6 +31,20 @@ Use the same screenshots and visible references for the baseline and each candid
 
 The [review app](https://github.com/jeremyepling/minecraft-reconstruction-review) owns the Vercel UI for one-off images and scored experiments. Clone it beside this repository, or give the review commands its location with `--app-root`. This repository produces and validates the evidence. [Scores and image review](benchmark/MOBILE_REVIEW.md) · [Experiment log](MODEL_CHANGELOG.md)
 
+## Agent skills and review roles
+
+Use the [reconstruction agent guide](AGENTS.md#choose-the-workflow-from-the-request) to choose the workflow by request. The shared [minecraft-algorithm-benchmark](https://github.com/jeremyepling/minecraft-workspace/blob/main/workspace/skills/minecraft-algorithm-benchmark/SKILL.md) runs or reproduces measured accuracy or runtime comparisons. Ordinary implementation, architecture reviews, and questions about existing results use the checkout guide and focused evidence. Install shared skills through the [Minecraft workspace setup](https://github.com/jeremyepling/minecraft-workspace/blob/main/README.md).
+
+| Checkout skill | Use it for |
+| --- | --- |
+| [Single-run review](.agents/skills/floating-single-run-review/SKILL.md) | Inspect one screenshot or saved run and explain what was exported. |
+| [Failure trace](.agents/skills/floating-failure-trace/SKILL.md) | Find the first stage responsible for a missed or extra placement. |
+| [Perfect Stage](.agents/skills/floating-perfect-stage/SKILL.md) | Measure headroom with verified diagnostic inputs or bounded chooser replays. |
+| [Repair design](.agents/skills/floating-repair-design/SKILL.md) | Design a source-image repair after tracing a failure and decide whether to promote it. |
+| [Mobile review](.agents/skills/floating-mobile-review/SKILL.md) | Publish and verify a requested image review or experiment scorecard. |
+
+The [checkout's Codex agents](.codex/agents/) cover independent architecture review, failure tracing, experiment implementation, score verification, single-run inspection, round coordination, and publication.
+
 ## Archived floor-and-camera algorithm
 
 The previous algorithm uses pavement and floor texture to establish camera scale. Its code, setup and measured results are archived on `floor-with-camera` at `e3bd220`. [Archived README](https://github.com/jeremyepling/minecraft-image-reconstruction/blob/e3bd220188f224a0a6cf2841c8f495fd0ac9d090/README.md) · [Archived architecture](https://github.com/jeremyepling/minecraft-image-reconstruction/blob/e3bd220188f224a0a6cf2841c8f495fd0ac9d090/ARCHITECTURE.md)
