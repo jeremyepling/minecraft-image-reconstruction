@@ -26,7 +26,7 @@ M0's current projected pitches are 1.92 and 2.01 photographed blocks. The archiv
 | Half-pitch, full observed mask | 243 | 0.96 / 1.00 | 1,064 | 1,548 |
 | Half-pitch, occupied footprint | 87 | 0.96 / 1.00 | 644 | 532 |
 
-The smaller phase-only search retained zero shift at current pitch. Half-pitch fixed local size. Its median absolute center phase error remained 0.31 U and 0.38 V blocks. The footprint-constrained arm gained 449 registered correct coordinates and lost 52. All 449 gains contained zero native pixels from the block credited at that registered coordinate. The original seven-stage failure proof uses a broader wall-match definition than the strict majority-native metric in this experiment. [Terrace chart comparison](front-060-terrace-full-afternoon.png)
+The smaller phase-only search retained zero shift at current pitch. Half-pitch fixed local size. Its median absolute center phase error remained 0.31 U and 0.38 V blocks. The footprint-constrained arm gained 449 registered correct coordinates and lost 52. All 449 gains contained zero native pixels from the block credited at that registered coordinate. Here a native match requires a wall face to own a strict majority of the cell's pixels and its projected intersection-over-union to reach 0.50. [Terrace chart comparison](front-060-terrace-full-afternoon.png)
 
 ## Independent atlas check
 
