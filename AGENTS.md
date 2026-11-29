@@ -1,5 +1,7 @@
 # Single-image reconstruction
 
+When this checkout is part of Jeremy's local Minecraft workspace, also read `C:\code\minecraft\AGENTS.md` for shared worktree, testing and publishing rules.
+
 ## Choose the workflow from the request
 
 - **Architecture or code review.** Delegate substantive reviews to the read-only `reconstruction_architecture_reviewer`. Use the requested checkout or revision, product intent, code paths and relevant saved evidence. An independent second reviewer can challenge the design or verify a finding. Use a product-only brief with history withheld when the user requests a blind assessment or prior results would bias the comparison. Return findings and code references in chat unless the user asks for another deliverable.
