@@ -85,6 +85,17 @@ def oriented(charts):
     return _walls(charts)
 
 
+def selected_wall_orientation(charts, origins):
+    """Find a compass reference from walls with established axes in the exported group."""
+    walls = [c for c in charts if c['id'] in origins and abs(c['normal_axis']) != 2
+             and c.get('normal_camera')]
+    if not walls:
+        return None, None
+    anchor = max(walls,key=lambda c: (sum(not p.get('fallback') for p in c['cells']),
+                                      len(c['cells']), c['id']))
+    return dict(normal_camera=anchor['normal_camera'],local_normal_axis=anchor['normal_axis']), anchor['id']
+
+
 def _edge_depth(h, uv_midpoint, uv_center, field):
     """Extrapolate an ordinal image-depth estimate to a face's boundary."""
     if field is None:

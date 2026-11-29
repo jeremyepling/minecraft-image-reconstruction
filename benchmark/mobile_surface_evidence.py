@@ -275,6 +275,11 @@ def export_support(surfaces, oriented, arm, receipt):
     charts = {chart['id']: chart for chart in oriented}
     origins = receipt['selected_origins']
     owners = {}
+    projected = receipt.get('projected_material', {})
+    assignments = projected.get('assignments', [])
+    material = {tuple(row[:3]): tuple(row[3:]) for row in assignments}
+    if 'assignments' in projected and (len(material) != len(assignments) or len(material) != projected['changed']):
+        raise ValueError(f'Projected material count differs in {arm}.')
     for surface in surfaces.values():
         surface['exports'][arm] = dict(cells=[], overlaps=[], selectedCharts=[])
     for chart_id in sorted(origins, key=lambda key: -charts[key].get('confidence', 0)):
@@ -298,8 +303,15 @@ def export_support(surfaces, oriented, arm, receipt):
             else:
                 quad = project(np.asarray(chart['H']), UNIT + uv)
                 item.update(quad=quad.round(3).tolist(), fallback=bool(cell.get('fallback')))
+                if xyz in material:
+                    before, after = material.pop(xyz)
+                    if before != block:
+                        raise ValueError(f'Projected material source differs at {xyz} in {arm}.')
+                    item.update(block=after, previousBlock=before)
                 export['cells'].append(item)
                 owners[xyz] = item
+    if material:
+        raise ValueError(f'Projected material cells were not exported in {arm}.')
     if {p: item['block'] for p, item in owners.items()} != decoded_pack(receipt['folder'] / 'reconstruction.zip'):
         raise ValueError(f'Replayed source cells differ from the decoded {arm} pack.')
     for kind, records in [('join', receipt['joins']), ('conflict', receipt['conflicts'])]:

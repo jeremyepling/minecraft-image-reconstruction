@@ -26,7 +26,8 @@ class ProjectedAtlasMaterialTest(unittest.TestCase):
              patch.object(materials, '_catalog', return_value=None), \
              patch.object(materials, '_agreement', return_value='minecraft:bricks'):
             result = materials.reassign([chart], main, rgb, planes)
-        self.assertEqual(result, dict(eligible=1, changed=1))
+        self.assertEqual(result, dict(eligible=1, changed=1,
+                                      assignments=[[0, 0, -1, 'minecraft:stone', 'minecraft:bricks']]))
         self.assertEqual(main['blocks'], {(0, 0, -1): 'minecraft:bricks'})
         self.assertEqual(main['origins'], {'wall': [0, 0, 0]})
         self.assertEqual(main['assigned'], set())
