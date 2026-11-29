@@ -6,6 +6,8 @@ The capture follows the native grid curriculum at `experiment/floating-grid-capt
 
 ## Local environment
 
+The [exact-grid diagnostic](visible-block-v1-evidence/GRID_DIAGNOSTIC.md) follows photographed faces through the sampler, material check and final placement on the original pilot validation images. It has its own offline replay command.
+
 Run these commands from the `visible-block-training-v1` worktree. Use JDK 25, an installed Java 26.3 client, and Python with NumPy and Pillow. Training requires CUDA PyTorch for full-speed local runs. The verified CUDA environment on this PC uses PyTorch 2.11.0+cu128 and an RTX 4080.
 
 ```powershell
