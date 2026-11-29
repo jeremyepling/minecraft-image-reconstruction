@@ -12,7 +12,7 @@ from benchmark.camera_labels import screen_matrix
 from engine.atlas import digest, resource_id
 from training.framing import measure_framing
 from training.front_labels import CAMERA_FIELDS, FILES, read
-from training.visible_block_native import check_camera
+from training.visible_block_native import check_camera, is_historical_dusk_replacement, replacement_skylight_corrections
 
 
 def require(condition, detail):
@@ -108,8 +108,16 @@ def check_lighting(folder, frame, pose, owner):
     require(all(pose[key] == parent_pose[key] for key in CAMERA_FIELDS), "camera changes with lighting")
     require(frame["files"]["labels.npz"] == parent_frame["files"]["labels.npz"],
             "ownership or depth changes with lighting")
-    require(read(folder / "world-readback.json") == read(parent / "world-readback.json"),
-            "server readback changes with lighting")
+    world = read(folder / "world-readback.json")
+    reference_world = read(parent / "world-readback.json")
+    corrections = frame.get("replacement_skylight_corrections", [])
+    if corrections:
+        require(parent_frame["lighting"] == "noon" and is_historical_dusk_replacement(folder.parent.parent, frame),
+                "skylight correction is outside the historical afternoon replacement")
+        require(replacement_skylight_corrections(reference_world, world) == corrections,
+                "claimed skylight changes differ from native readback")
+    else:
+        require(world == reference_world, "server readback changes with lighting")
     with Image.open(folder / "rgb.png") as rgb, Image.open(parent / "rgb.png") as reference:
         difference = np.asarray(rgb.convert("RGB"), dtype=np.int16) - np.asarray(reference.convert("RGB"))
     change = float(np.abs(difference[owner > 0]).mean())

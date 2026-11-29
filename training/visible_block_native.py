@@ -104,7 +104,62 @@ def check_camera(view, pose, resolution, occupied_cells):
         raise ValueError(f"Native camera or client light readback disagrees for {view['id']}")
 
 
-def verify_parent(view, pose, parent, rows):
+def is_historical_dusk_replacement(root, frame):
+    from training.visible_block_dusk_replacement import ARCHIVE
+
+    fid = frame["id"]
+    if frame["lighting"] != "afternoon" or not fid.endswith("-afternoon"):
+        return False
+    mapping = root / ARCHIVE / "id-mapping.json"
+    return mapping.is_file() and read(mapping).get(fid.removesuffix("-afternoon") + "-dusk") == fid
+
+
+def replacement_skylight_corrections(reference, candidate):
+    """Allow a stale historical zero beside the build to become open-sky 15."""
+    if len(reference) != len(candidate):
+        raise ValueError("Server readback length changed")
+    key = "south_sky_light"
+    columns = {}
+    for row in candidate:
+        if resource_id(row["block_id"]) != "minecraft:air":
+            column = (row["x"], row["z"])
+            columns[column] = max(columns.get(column, row["y"]), row["y"])
+    corrections = []
+    for before, after in zip(reference, candidate):
+        if before == after:
+            continue
+        x, y, z = (after[axis] for axis in ("x", "y", "z"))
+        obstruction = columns.get((x, z + 1))
+        if (before.get(key) != 0 or after.get(key) != 15
+                or dict(before, south_sky_light=15) != after
+                or (obstruction is not None and obstruction >= y)):
+            raise ValueError(f"Readback changed beyond verified open-sky correction at {(x, y, z)}")
+        corrections.append(dict(xyz=[x, y, z], south_xyz=[x, y, z + 1], before=0, after=15))
+    return corrections
+
+
+def verify_historical_skylight(root, view, parent, rows, corrections):
+    from training.visible_block_dusk_replacement import ARCHIVE
+
+    archive = root / ARCHIVE
+    old_id = view["id"].removesuffix("-afternoon") + "-dusk"
+    old_readback = archive / "recovery" / old_id / "world-readback.json"
+    if old_readback.is_file():
+        if replacement_skylight_corrections(read(old_readback), rows) != corrections:
+            raise ValueError(f"Historical readbacks disagree on the skylight correction: {view['id']}")
+        return
+
+    old = read(archive / "dusk-receipts.json")[old_id]["frame"]
+    previous = read(archive / "verified-replacements.json")["per_id"][old_id]
+    if (previous["new_id"] != view["id"]
+            or previous["verified_open_sky_corrections"] != corrections
+            or old["files"]["world-readback.json"] != digest(parent / "world-readback.json")):
+        raise ValueError(f"Archived receipt does not prove this skylight correction: {view['id']}")
+
+
+def verify_parent(view, pose, parent, rows, root):
+    from training.visible_block_dusk_replacement import ARCHIVE
+
     original = read(parent / "camera.json")
     origin = np.array(view["origin_world"])
     parent_record = read(parent / "frame.json")
@@ -114,9 +169,17 @@ def verify_parent(view, pose, parent, rows):
     # across retries. A different pose or readback must never reuse the noon target.
     if np.any(offset) or any(original[key] != pose[key] for key in CAMERA_FIELDS):
         raise ValueError(f"Camera changed across lighting pair: {view['id']}")
-    if rows != read(parent / "world-readback.json"):
-        raise ValueError(f"Server state or lighting geometry changed across pair: {view['id']}")
-    return parent_record
+    parent_rows = read(parent / "world-readback.json")
+    corrections = []
+    if rows != parent_rows:
+        if parent_record["lighting"] != "noon" or not is_historical_dusk_replacement(root, view):
+            raise ValueError(f"Server state or lighting geometry changed across pair: {view['id']}")
+        corrections = replacement_skylight_corrections(parent_rows, rows)
+        verify_historical_skylight(root, view, parent, rows, corrections)
+    elif ((root / ARCHIVE / "verified-replacements.json").is_file()
+          and is_historical_dusk_replacement(root, view)):
+        verify_historical_skylight(root, view, parent, rows, corrections)
+    return parent_record, corrections
 
 
 def verify_effective_scene(view, pose, rows, expected):
@@ -162,11 +225,12 @@ def finalize(root, attempt, view, expected, jar, resolution, client_sha256):
             if native.format != "PNG" or native.size != resolution:
                 raise ValueError(f"Native PNG does not match camera: {fid}")
             rgb = np.asarray(native.convert("RGB"))
+        corrections = []
         if fid == view["parent_id"]:
             counts = write_labels(pose, states, view["origin_world"], frame, jar=jar, cutouts=True)
             reference = view["lighting"]
         else:
-            parent_record = verify_parent(view, pose, parent, rows)
+            parent_record, corrections = verify_parent(view, pose, parent, rows, root)
             counts = parent_record["counts"]
             reference = parent_record["lighting"]
             labels = read(parent / "labels.json")
@@ -196,6 +260,8 @@ def finalize(root, attempt, view, expected, jar, resolution, client_sha256):
             info["mean_abs_visible_rgb_change_from_noon"] = lighting_delta
         elif lighting_delta is not None:
             info.update(lighting_reference=reference,mean_abs_visible_rgb_change_from_reference=lighting_delta)
+        if corrections:
+            info["replacement_skylight_corrections"] = corrections
         write(frame / "frame.json", info)
         frame.rename(frames / fid)
     return info

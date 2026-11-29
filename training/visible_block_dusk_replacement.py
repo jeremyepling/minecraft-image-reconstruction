@@ -12,7 +12,7 @@ from time import monotonic
 from engine.atlas import digest
 from training.front_labels import FILES, read
 from training.visible_block_lighting_continuation import relight, snapshot, verified_plan
-from training.visible_block_native import retry_file_access, write
+from training.visible_block_native import replacement_skylight_corrections, retry_file_access, write
 from training.visible_block_recipes import CLOCK
 
 
@@ -144,17 +144,22 @@ def compare_frame(client_sha, candidate, old, view, original):
     framing, _, world, pose = check_frame(candidate,row)
     old_pose = read(original/"camera.json")
     old_labels, labels = (read(directory/"labels.json") for directory in (original,candidate))
+    corrections = row.get("replacement_skylight_corrections", [])
+    old_world = read(original/"world-readback.json")
+    same_readback = (replacement_skylight_corrections(old_world, world) == corrections
+                     if corrections else old_world == world)
     if (pose["clock_ticks"] % 24000 != CLOCK["afternoon"] or
         any(old_pose.get(key) != pose.get(key) for key in old_pose.keys() | pose.keys()
             if key not in ("id","clock_ticks")) or framing != old["framing"] or
-        world != read(original/"world-readback.json") or row["files"]["labels.npz"] != old["files"]["labels.npz"] or
+        not same_readback or row["files"]["labels.npz"] != old["files"]["labels.npz"] or
         dict(old_labels,frame_id=row["id"]) != labels or row["parent_id"] != old["parent_id"] or
         row["files"]["rgb.png"] == old["files"]["rgb.png"]):
         raise ValueError(f"Afternoon replacement differs beyond exposure: {view['id']}")
     return dict(new_id=row["id"], receipt_sha256=digest(candidate/"frame.json"), files=row["files"],
                 split=row["split"], actual_clock_ticks=pose["clock_ticks"],
                 noon_mean_visible_rgb_delta=row["mean_abs_visible_rgb_change_from_noon"],
-                pose_readback_labels_ownership_equal=True)
+                pose_readback_labels_ownership_equal=not corrections,
+                verified_open_sky_corrections=corrections)
 
 
 def compare_pair(task):
@@ -204,6 +209,8 @@ def cleanup(root, audit_path, workers=1):
                     verified = dict(pool.map(compare_pair,tasks,chunksize=8))
             write(evidence,dict(plan_sha256=report["plan_sha256"],audit_sha256=digest(audit_path),
                 replaced_frames=len(verified),retained_frames=len(pinned),seconds=monotonic()-start,
+                frames_with_open_sky_corrections=sorted(fid for fid,row in verified.items()
+                                                        if row.get("verified_open_sky_corrections")),
                 by_split=Counter(row["split"] for row in verified.values()),per_id=verified))
         previous = read(evidence)
         if (previous["plan_sha256"] != report["plan_sha256"] or previous["per_id"].keys() != mapping.keys()

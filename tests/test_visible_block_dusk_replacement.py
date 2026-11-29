@@ -6,10 +6,10 @@ import unittest
 from unittest.mock import patch
 
 from engine.atlas import digest
-from training.front_labels import FILES, read
+from training.front_labels import CAMERA_FIELDS, FILES, read
 from training.visible_block_dusk_replacement import ARCHIVE, activate, cleanup, derive, verify_plan
 from training.visible_block_lighting_continuation import ARCHIVE as FIRST, prepare
-from training.visible_block_native import write
+from training.visible_block_native import replacement_skylight_corrections, verify_parent, write
 from training.visible_block_recipes import CLOCK
 
 
@@ -42,6 +42,68 @@ def staged_v1(root):
 
 
 class DuskReplacementTest(unittest.TestCase):
+    def test_skylight_correction_requires_empty_vertical_column_and_identical_state(self):
+        old = dict(x=1, y=145, z=16, block_id="oak_stairs", state="outer_left",
+                   authored_state="straight", south_sky_light=0, south_block_light=0)
+        new = dict(old, south_sky_light=15)
+        self.assertEqual(replacement_skylight_corrections([old], [new]),
+                         [dict(xyz=[1, 145, 16], south_xyz=[1, 145, 17], before=0, after=15)])
+        for before, after in [
+            ([new], [old]),
+            ([old], [dict(new, south_sky_light=14)]),
+            ([old], [dict(new, south_block_light=1)]),
+            ([old], [dict(new, state="outer_right")]),
+            ([old], [dict(new, authored_state="outer_right")]),
+            ([old], [dict(new, block_id="stone")]),
+            ([old], [dict(new, x=2)]),
+        ]:
+            with self.subTest(after=after), self.assertRaises(ValueError):
+                replacement_skylight_corrections(before, after)
+        for y in (145, 146):
+            obstruction = dict(old, y=y, z=17, block_id="stone")
+            with self.assertRaises(ValueError):
+                replacement_skylight_corrections([old, obstruction], [new, obstruction])
+
+    def test_parent_exception_requires_mapping_and_both_historical_readbacks(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent = root / "frames" / "one-noon"
+            parent.mkdir(parents=True)
+            pose = dict.fromkeys(CAMERA_FIELDS, 0)
+            origin = [1, 145, 16]
+            row = dict(x=1, y=145, z=16, block_id="stone", state="stone",
+                       south_sky_light=0, south_block_light=0)
+            write(parent / "camera.json", pose)
+            write(parent / "frame.json", dict(origin_world=origin, lighting="noon"))
+            write(parent / "world-readback.json", [row])
+            candidate = [dict(row, south_sky_light=15)]
+            view = dict(id="one-afternoon", lighting="afternoon", origin_world=origin)
+            original = root / ARCHIVE / "recovery" / "one-dusk"
+            original.mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "geometry changed"):
+                verify_parent(view, pose, parent, candidate, root)
+            write(root / ARCHIVE / "id-mapping.json", {"one-dusk": "one-afternoon"})
+            write(original / "world-readback.json", candidate)
+            with self.assertRaisesRegex(ValueError, "Historical readbacks disagree"):
+                verify_parent(view, pose, parent, candidate, root)
+            write(original / "world-readback.json", [row])
+            record, changes = verify_parent(view, pose, parent, candidate, root)
+            self.assertEqual(record["lighting"], "noon")
+            self.assertEqual(len(changes), 1)
+            old_digest = digest(original / "world-readback.json")
+            write(root / ARCHIVE / "dusk-receipts.json",
+                  {"one-dusk": {"frame": {"files": {"world-readback.json": old_digest}}}})
+            proof = dict(new_id="one-afternoon", verified_open_sky_corrections=changes)
+            write(root / ARCHIVE / "verified-replacements.json", {"per_id": {"one-dusk": proof}})
+            (original / "world-readback.json").unlink()
+            self.assertEqual(verify_parent(view, pose, parent, candidate, root), (record, changes))
+            with self.assertRaisesRegex(ValueError, "Archived receipt does not prove"):
+                verify_parent(view, pose, parent, [row], root)
+            write(root / ARCHIVE / "verified-replacements.json",
+                  {"per_id": {"one-dusk": dict(proof, verified_open_sky_corrections=[])}})
+            with self.assertRaisesRegex(ValueError, "Archived receipt does not prove"):
+                verify_parent(view, pose, parent, candidate, root)
+
     def test_interrupted_activation_resumes_exact_frame_moves(self):
         with TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()

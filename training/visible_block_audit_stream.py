@@ -211,6 +211,10 @@ def run(root, out, workers, follow, previous=None):
     markers = {p.parent.name for p in (root/"frames").glob("*/frame.json")}
     require(digest(plan_path) == plan_sha, "capture plan changed during the audit")
     result = combine(root,plan,audited.values())
+    lighting_by_split = defaultdict(Counter)
+    for batch in plan["batches"]:
+        for view in batch:
+            lighting_by_split[view["split"]][view["lighting"]] += 1
     result.update(batch_receipt_sha256={str(i):digest(out/"batches"/f"{i:04d}.json") for i in jobs},
                   audit_source_sha256=revision, audit_wall_seconds=monotonic()-started,
                   audit_worker_seconds=sum(row["worker_seconds"] for row in audited.values()),
@@ -218,6 +222,7 @@ def run(root, out, workers, follow, previous=None):
                   audit_cache_peak_bytes=peak_bytes, free_disk_bytes=disk_usage(root).free,
                   canonical_report_sha256=digest(root/"report.json"), canonical_storage_bytes=report["storage_bytes"],
                   canonical_elapsed_capture_seconds=report["elapsed_capture_seconds"],
+                  lighting_by_split=dict(lighting_by_split),
                   geometry_pairs_by_shared_light_count=geometry_light_coverage(plan),
                   unexpected_receipts=sorted(markers-planned),
                   sealed_use="dataset integrity only")
