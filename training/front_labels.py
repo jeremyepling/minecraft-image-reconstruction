@@ -43,7 +43,7 @@ def check_scene(view, pose, rows, expected):
     return {p: row for p, row in states.items() if row["block_id"] != "air"}
 
 
-def finalize(root, jar):
+def finalize(root, jar, *, dataset=DATASET, decorative_kinds=("fence", "trapdoor", "slab", "stairs")):
     layout = read(root / "layout.json")
     if digest(jar) != layout["client_sha256"]:
         raise ValueError("Label assets and capture jar differ")
@@ -80,7 +80,7 @@ def finalize(root, jar):
                     raise ValueError(f"Image does not match camera: {fid}")
             if view["condition"] == "decorative":
                 counts = write_partial(pose, states, view["origin_world"], frame, jar=jar)
-                if not {"fence", "trapdoor", "slab", "stairs"} <= counts["visible_block_kinds"].keys():
+                if not set(decorative_kinds) <= counts["visible_block_kinds"].keys():
                     raise ValueError(f"Missing visible decoration: {fid}")
             elif view["lighting"] == "noon":
                 counts = write_full(pose, states, view["origin_world"], frame)
@@ -107,7 +107,7 @@ def finalize(root, jar):
             # Earlier standard captures have neither marker. The first reload pilot
             # recorded its verified client-cell count before the named mode existed.
             mode = pose.get("capture_lighting_mode", "reload" if "client_skylight_checked_cells" in pose else "standard")
-            info.update(capture_lighting_mode=mode, dataset=DATASET, version=VERSION, client_sha256=layout["client_sha256"],
+            info.update(capture_lighting_mode=mode, dataset=dataset, version=VERSION, client_sha256=layout["client_sha256"],
                         ground_y=64, floor="void", directory="frames/" + fid, counts=counts,
                         framing=framing, files={file: digest(frame / file) for file in FILES})
             write(frame / "frame.json", info)

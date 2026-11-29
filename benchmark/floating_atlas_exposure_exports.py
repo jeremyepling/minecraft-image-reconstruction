@@ -30,11 +30,12 @@ from runtime.mode import image_only
 def run(job):
     runs, case, expected, out, keep_ordinary = job
     name = case['id']
-    light = case.get('lighting', 'distinct-layouts')
+    light = case.get('lighting', 'additional-views' if expected['cohort'] == 'additional-views' else 'distinct-layouts')
     cohort = expected['cohort']
     base = runs / 'floating-grid-headroom-round/grid-bank' / ('guard-' + cohort) / 'appearance/original' / name
     historical = {'noon': runs / 'front100-expanded-split-border-20261128',
-                  'distinct-layouts': runs / 'floating-grid-headroom-round/baseline/new-layouts'}
+                  'distinct-layouts': runs / 'floating-grid-headroom-round/baseline/new-layouts',
+                  'additional-views': runs / 'floating-grid-headroom-round/baseline/additional-views'}
     older = historical.get(light, runs / 'front100-lighting-material-round' / (light + '-baseline'))
     planes_file = older / 'original' / name / 'source-handoff/surfaces.json'
     source = Path(case['variants']['original']['image'])
@@ -142,7 +143,9 @@ def main():
     parser.add_argument('--all-heldout', action='store_true', help='Replay every validation and test layout.')
     parser.add_argument('--keep-ordinary', action='store_true',
                         help='Keep accepted ordinary replacements and normalize only on abstentions.')
-    parser.add_argument('--distinct-layouts', action='store_true', help='Use 23 independent non-Front layouts.')
+    cohort = parser.add_mutually_exclusive_group()
+    cohort.add_argument('--distinct-layouts', action='store_true', help='Use 23 independent non-Front layouts.')
+    cohort.add_argument('--additional-views', action='store_true', help='Use 69 alternate views of the distinct layouts.')
     args = parser.parse_args()
     bank = args.runs / 'floating-grid-headroom-round/grid-bank'
     _, layouts = selected(bank, per_family=None if args.all_heldout else 2)
@@ -150,6 +153,8 @@ def main():
     cases = [c for group in layouts for c in group if c['split'] != 'train']
     if args.distinct_layouts:
         cases = read(bank / 'guard-new-layouts/appearance/fixtures.json')['cases']
+    if args.additional_views:
+        cases = read(bank / 'guard-additional-views/appearance/fixtures.json')['cases']
     jobs = [(args.runs, c, expected[c['id']], args.output, args.keep_ordinary) for c in cases]
     with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(run, jobs))
