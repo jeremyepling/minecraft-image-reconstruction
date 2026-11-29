@@ -2,6 +2,10 @@
 
 These entries cover model inputs, rules around model outputs, and evaluation changes. **Shipped** means ordinary builds use the adjustment. **Experiment** means it was tested and left out of the default. **Diagnostic** means we learned something about errors without changing predictions.
 
+### November 29, 2026
+
+- **Experiment with physical block pitch and rectified grid verification.** A 40/200-pixel RGB reader learned the curriculum's physical pitch and phase, but the incumbent already measured the existing transfer walls more precisely. A second verifier trained against half/double scale, origin and skew errors gained 108 correct placements for eleven extras on 42 lighting views, all on Windmill 041. It lost 56 correct placements for three additional extras on 56 transfer views. Directly seeding three diagnosed missing wall charts yielded no verified cells. Keep both checkpoints experimental. [Training, uncharted-mask pilots and decoded comparisons](benchmark/reviews/floating-wide-grid-reader/README.md)
+
 ### November 28, 2026
 
 - **Experiment with targeted native grid training.** The 144-frame audited dataset improved held-out portal corner F1 from 9.89% to 26.98%. Using the trained fields to choose whole grids lost 110 correct placements and added 150 extras across 56 transfer views. Retain the checkpoint and the dataset for wider-context block-scale and grid fitting. [Experiment and replay](benchmark/reviews/floating-grid-curriculum-probe/README.md)

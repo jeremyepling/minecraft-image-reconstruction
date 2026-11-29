@@ -117,6 +117,7 @@ def rebuild(args):
                               coplanar_placement=True,projected_material=True)
         base, aligned=score_export(case,raw/"reconstruction.zip",assembly)
         originally_selected=set(assembly["selected"])
+        original_assembly = assembly
         result["selected_before"] = sorted(originally_selected)
         result["selected_after"] = {}
         routes = [
@@ -161,12 +162,28 @@ def rebuild(args):
                 apply = candidate_cells >= max(1,minimum)
                 trace[cid]=dict(original=len(chart["cells"]), shifted=candidate_cells,
                                 selected_before=cid in originally_selected, applied=apply)
+                if method in row.get("footprint_guard", []):
+                    from benchmark.floating_wide_grid_guard import supported_cells
+                    support = supported_cells(chart, phases["candidate"])
+                    apply = apply and support["preserved"] == support["original"]
+                    trace[cid].update(footprints=support, applied=apply)
                 after.append(phases["candidate"] if apply else chart)
             arm=case_root/method
             with TemporaryDirectory(dir=case_root) as tmp:
                 actual=Path(tmp)/"export"
                 assembly=assemble_arm(dict(packet,charts=after),planes,rgb,{},2.5,actual,save_trace=True,
                                       appearance_join=True,coplanar_placement=True,projected_material=True)
+                if method in row.get("footprint_guard", []) or method in row.get("neighbor_guard", []):
+                    from benchmark.floating_wide_grid_guard import stable_assembly
+                    modified = {cid for cid, item in trace.items() if item["applied"]}
+                    report = stable_assembly(original_assembly, assembly, originally_selected-modified)
+                    if method in row.get("neighbor_guard", []):
+                        # Reranking may replace the detailed edges on the same selected wall.
+                        report = {k:v for k,v in report.items() if k!="joins_retained"}
+                    result.setdefault("assembly_guard", {})[method] = report
+                    if not all(report.values()):
+                        (actual/"reconstruction.zip").write_bytes((raw/"reconstruction.zip").read_bytes())
+                        assembly = original_assembly
                 score, candidate=score_export(case,actual/"reconstruction.zip",assembly)
                 result["selected_after"][method] = sorted(assembly["selected"])
                 for cid,item in trace.items():
