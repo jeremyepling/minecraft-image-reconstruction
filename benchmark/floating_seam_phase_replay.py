@@ -117,6 +117,8 @@ def rebuild(args):
                               coplanar_placement=True,projected_material=True)
         base, aligned=score_export(case,raw/"reconstruction.zip",assembly)
         originally_selected=set(assembly["selected"])
+        result["selected_before"] = sorted(originally_selected)
+        result["selected_after"] = {}
         routes = [
             bank/("guard-"+row["cohort"])/"appearance/original"/row["case"]/"reconstruction.zip",
             bank.parent.parent/"floating-appearance-grid-promotion/anchored-replay-integrity"/row["cohort"]/row["case"]/"reconstruction.zip",
@@ -142,7 +144,10 @@ def rebuild(args):
                 mask=native_mask(plane,rgb.shape[1::-1]) & ~sky
                 phases={}
                 for name,shift in [("noop",[0,0]),("candidate",changed[cid])]:
-                    H=np.asarray(chart["H"])@np.float64([[1,0,shift[0]],[0,1,shift[1]],[0,0,1]])
+                    if isinstance(shift, dict):
+                        H=np.asarray(shift["H"], dtype=np.float64)
+                    else:
+                        H=np.asarray(chart["H"])@np.float64([[1,0,shift[0]],[0,1,shift[1]],[0,0,1]])
                     sampled=_fit_chart(plane,chart,dict(H=H),chart["method"],mask,rgb)
                     sampled=border_filter([sampled],sky)[0][0]
                     cells=empirical_cells(sampled,rgb)
@@ -151,15 +156,19 @@ def rebuild(args):
                 if coords(phases["noop"])!=coords(chart):
                     raise ValueError(f"No-op resampling changed {row['case']} {cid}")
                 result["noop"][cid]=len(chart["cells"])
-                trace[cid]=dict(original=len(chart["cells"]), shifted=len(phases["candidate"]["cells"]),
-                                selected_before=cid in originally_selected)
-                after.append(phases["candidate"] if phases["candidate"]["cells"] else chart)
+                candidate_cells = len(phases["candidate"]["cells"])
+                minimum = len(chart["cells"]) if row.get("preserve_cell_count") else 1
+                apply = candidate_cells >= max(1,minimum)
+                trace[cid]=dict(original=len(chart["cells"]), shifted=candidate_cells,
+                                selected_before=cid in originally_selected, applied=apply)
+                after.append(phases["candidate"] if apply else chart)
             arm=case_root/method
             with TemporaryDirectory(dir=case_root) as tmp:
                 actual=Path(tmp)/"export"
                 assembly=assemble_arm(dict(packet,charts=after),planes,rgb,{},2.5,actual,save_trace=True,
                                       appearance_join=True,coplanar_placement=True,projected_material=True)
                 score, candidate=score_export(case,actual/"reconstruction.zip",assembly)
+                result["selected_after"][method] = sorted(assembly["selected"])
                 for cid,item in trace.items():
                     item["selected_after"]=cid in assembly["selected"]
                 result["paired"].setdefault(method,{})["same_decoded_pack"]=decoded_pack(raw/"reconstruction.zip")==decoded_pack(actual/"reconstruction.zip")

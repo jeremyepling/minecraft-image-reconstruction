@@ -4,6 +4,8 @@ These entries cover model inputs, rules around model outputs, and evaluation cha
 
 ### November 28, 2026
 
+- **Experiment with a dense wall-grid reader.** A four-head RGB network trained on 25,344 visible wall crops localized 91.56% of official held-out known-pitch seams. Choosing complete rulers gained 286 correct blocks and removed 61 extras on Front 100 noon. One Gabled Hall training view gained 338 correct blocks after a second wall joined. The five-family transfer panel lost 102 correct blocks and added 167 extras, including a sandstone wall whose 36 matched faces fell to zero. Keep the reader experimental. [Checkpoint, native diagnostics and decoded comparisons](benchmark/reviews/floating-dense-grid-reader/README.md)
+
 - **Experiment with learned block seams.** Training a small RGB strip classifier on hard interior texture edges localized 90.18% of 499 seams on held-out same-brick walls at eighth-block resolution. Gradient reached 44.79%. Rephasing production charts cost ten correct positions and removed 22 extras on Front 100 noon. It cost 11 correct positions on 14 distinct transfer layouts. Keep automatic rephasing experimental. [Seam detector, trained weights and decoded scores](benchmark/reviews/floating-learned-block-seams/README.md)
 - **Shipped a selected-wall orientation fallback.** When the largest measured chart cannot supply a compass reference, an already oriented wall in the exported component supplies it. Three previously unregistered Cloister views gained 339 visibly supported registered positions on the 392-view guard. The world-facing hint is the only change. Block coordinates and IDs remain identical. [Matched unchanged-pack control](benchmark/reviews/floating-selected-wall-orientation/README.md)
 
