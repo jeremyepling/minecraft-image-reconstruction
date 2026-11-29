@@ -108,7 +108,7 @@ def reassign(charts, main, rgb, planes):
     by_plane = {plane['id']: plane for plane in planes if plane.get('support')}
     origins, blocks = main['origins'], main['blocks']
     seen, masks = set(), {}
-    eligible, changed = 0, 0
+    eligible, assignments = 0, []
     sort_key = lambda cid: -by_chart[cid].get('confidence', 0.)
     for cid in sorted(origins, key=sort_key):
         chart = by_chart[cid]
@@ -141,5 +141,5 @@ def reassign(charts, main, rgb, planes):
             replacement = _agreement(*sample, face, current, _catalog())
             if replacement != current:
                 blocks[xyz] = replacement
-                changed += 1
-    return dict(eligible=eligible, changed=changed)
+                assignments.append([*xyz, current, replacement])
+    return dict(eligible=eligible, changed=len(assignments), assignments=assignments)

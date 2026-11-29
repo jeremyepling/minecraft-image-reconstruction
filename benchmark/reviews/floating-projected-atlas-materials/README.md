@@ -4,6 +4,8 @@ After placing the visible wall cells, the material pass samples an atlas candida
 
 The ranker uses the frozen Java 26.3 atlas and placement index. It needs at least an eight-pixel shortest edge and 90% coverage by the predicted visible surface. It reads only existing selected wall cells. The exported coordinates, chart origins, and whether a cell came from an already verified read stay fixed. The ordinary trace records eligible and changed counts in `assembly.json`.
 
+The trace includes changed coordinates and each before/after ID. The review exporter checks the original ID against the owning source chart and the replacement against the decoded pack. An ordinary Water Tower 012 noon build generated review data for all 216 material substitutions and reproduced the previous decoded pack and scores.
+
 On exact reference crops from Front 100 noon, projected exposure ranked 3,683 of 4,528 IDs correctly, compared with 3,395 for the earlier atlas ranker. The exact-crop test isolates material discrimination. The end-to-end tests below instead used source-estimated crops, the existing guarded placements, and the decoded output pack. Requiring agreement preserved most of the gains from the exposure-only score while limiting losses from 980 to 48. [Ablations, fixed-output replays, and labeled Water Tower 012](https://github.com/jeremyepling/minecraft-image-reconstruction/tree/c596861/benchmark/reviews/floating-atlas-and-corner-checks)
 
 The production pass reproduced the paired material replay on 392 saved handoffs. The same ordinary build starting from the screenshots and pinned vision fields matched on four controls, including the 182-block coplanar Gabled Hall recovery. [Verification](verification.json.gz)
