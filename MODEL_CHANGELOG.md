@@ -4,6 +4,8 @@ These entries cover model inputs, rules around model outputs, and evaluation cha
 
 ### November 28, 2026
 
+- **Diagnostic and experiment on native directions and shallow wall offsets.** Native DeepLSD supplied two accurate and two misleading frames on 25 Front 100 noon classical abstentions. DA3 independently calibrated on other recorded planes recovered 389 of 503 exact one-block wall offsets, against 327 for V2. Source-grid depth confirmation retained 665 of the 5,265 net correct placements gained by the existing coplanar rule across 392 views. Keep the line fallback and depth confirmation experimental. [Matched sources, signed offsets and pack decisions](benchmark/reviews/floating-local-line-depth-cues/README.md)
+
 - **Shipped anchored placement for isolated coplanar appearance grids.** The selected component stays fixed while the assembler tests an isolated grid against both photographed rulers, measured depth agreement and occupied coordinates. Across 392 paired views it gained 2,008 correct placements with 32 new extras and zero correct placements lost. [Paired replay](benchmark/reviews/floating-appearance-join/README.md)
 
 - **Shipped Appearance Grid as the default Floating grid method.** Independent texture repeats and corroborated sprite anchors refit eligible walls, then the appearance check limits the retained footprint. On the same 100 noon captures the new default gained 11,838 correct positions, removed 37,074 extras and gained 26,224 exact block IDs. Terrace 060 afternoon remains a known case of an oversized grid. Cloister 3 cool high-right remains a known case of a good grid lost at the assembly handoff. [Promotion evidence and failure trace](benchmark/reviews/floating-appearance-grid-promotion/README.md)
