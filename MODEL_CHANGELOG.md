@@ -2,6 +2,10 @@
 
 These entries cover model inputs, rules around model outputs, and evaluation changes. **Shipped** means ordinary builds use the adjustment. **Experiment** means it was tested and left out of the default. **Diagnostic** means we learned something about errors without changing predictions.
 
+### November 29, 2026
+
+- **Experiment with source-only neighbor retention.** Rejecting ruler changes that displace previously selected neighboring charts recovered 131 correct placements and removed 147 extras relative to the raw curriculum reader on 56 transfer views. The guarded candidate gained 21 correct and added three extras versus Appearance Grid. A strict projected-overlap requirement lost useful lighting-view improvements. Retain only the neighbor and relative-origin check as a challenger. [Verified comparisons](benchmark/reviews/floating-photographed-cell-retention/README.md)
+
 ### November 28, 2026
 
 - **Experiment with targeted native grid training.** The 144-frame audited dataset improved held-out portal corner F1 from 9.89% to 26.98%. Using the trained fields to choose whole grids lost 110 correct placements and added 150 extras across 56 transfer views. Retain the checkpoint and the dataset for wider-context block-scale and grid fitting. [Experiment and replay](benchmark/reviews/floating-grid-curriculum-probe/README.md)

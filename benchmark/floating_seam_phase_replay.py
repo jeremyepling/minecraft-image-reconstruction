@@ -167,6 +167,11 @@ def rebuild(args):
                 actual=Path(tmp)/"export"
                 assembly=assemble_arm(dict(packet,charts=after),planes,rgb,{},2.5,actual,save_trace=True,
                                       appearance_join=True,coplanar_placement=True,projected_material=True)
+                if row.get("retention_audit"):
+                    from benchmark.floating_grid_retention import audit
+                    applied = {cid for cid, item in trace.items() if item["applied"]}
+                    result.setdefault("source_retention", {})[method] = audit(
+                        packet["charts"], after, read(raw/"assembly.json"), assembly, applied)
                 score, candidate=score_export(case,actual/"reconstruction.zip",assembly)
                 result["selected_after"][method] = sorted(assembly["selected"])
                 for cid,item in trace.items():
