@@ -514,20 +514,29 @@ def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('runs',type=Path)
     parser.add_argument('out',type=Path)
-    parser.add_argument('cohort',choices=['development','transfer'])
+    parser.add_argument('cohort',choices=['development','transfer','gabled-morning','camera-variants'])
     parser.add_argument('--workers',type=int,default=4)
     args=parser.parse_args()
     runs,out=args.runs.resolve(),args.out.resolve()
     jobs=[]
     development=args.cohort=='development'
-    for cohort in (['additional-views','afternoon-full'] if development else ['noon','new-layouts']):
+    groups=['additional-views','afternoon-full'] if development else ['noon','new-layouts']
+    if args.cohort=='gabled-morning':
+        groups=['morning-full']
+    elif args.cohort=='camera-variants':
+        groups=['additional-views']
+    for cohort in groups:
         bank=runs/'floating-grid-headroom-round/grid-bank'/('guard-'+cohort)/'appearance'
         anchor_rows=read(runs/'floating-appearance-grid-promotion/anchored-replay-integrity'/cohort/'rows.json.gz')
         base={r['id']:r for r in anchor_rows}
         for case in read(bank/'fixtures.json')['cases']:
+            if args.cohort=='camera-variants' and case['id'].startswith('validation-cloister3-'):
+                continue
+            if args.cohort=='gabled-morning' and case['id']!='front-080-gabled-hall-full-morning':
+                continue
             if not development or case['id'] in DEV:
                 jobs.append((runs,out,cohort,case,base[case['id']],development))
-    assert len(jobs)==(3 if development else 123)
+    assert len(jobs)=={'development':3,'transfer':123,'gabled-morning':1,'camera-variants':66}[args.cohort]
     with ProcessPoolExecutor(args.workers) as pool:
         futures=[pool.submit(run_case,j) for j in jobs]
         rows=[future.result() for future in as_completed(futures)]
@@ -542,4 +551,5 @@ def main():
 
 if __name__=='__main__':
     main()
+
 

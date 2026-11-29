@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -78,17 +79,28 @@ def local_overlay(path,rgb,original,new_chart,refdata,base_native,candidate_nati
     lo=np.maximum(lower,np.minimum(middle-[180,130],upper-[360,260])).astype(int)
     hi=np.minimum(upper,lo+[360,260])
     frame=(*lo,*hi)
-    refquads=[np.asarray(faces[f]['corners_px']) for f in np.unique(owner[lo[1]:hi[1],lo[0]:hi[0]]) if f]
+    # Only show recorded corners where the first hit belongs to that wall face.
+    ox,oy=lo
+    crop_owners=owner[oy:hi[1],ox:hi[0]]
+    truth=rgb[oy:hi[1],ox:hi[0]].copy()
+    for fid in np.unique(crop_owners):
+        if not fid or faces[fid]['normal_world'][1]:
+            continue
+        line=np.zeros(crop_owners.shape,'B')
+        q=np.rint(np.asarray(faces[fid]['corners_px'])-lo).astype('i')
+        cv2.polylines(line,[q],True,1)
+        visible=cv2.dilate((crop_owners==fid).astype('B'),np.ones((3,3),'B'))
+        truth[(line>0)&(visible>0)]=(117,255,107)
     panels=[]
     for label,group,color in [
-            (f'Incumbent | {base_native} matched faces',old,(255,177,61)),
-            (f'Frozen source rule | {candidate_native} matched faces',new,(32,230,246)),
-            ('Recorded visible wall-face corners',refquads,(117,255,107))]:
+            (f'Incumbent | {base_native} chart matches',old,(255,177,61)),
+            (f'Source rule | {candidate_native} chart matches',new,(32,230,246)),
+            ('Recorded first-hit wall face edges',[],(117,255,107))]:
         photo=image.copy()
         draw=ImageDraw.Draw(photo)
         for q in group:
             draw.line([tuple(x) for x in [*q,q[0]]],fill=color,width=1)
-        crop=photo.crop(frame)
+        crop=photo.crop(frame) if len(group) else Image.fromarray(truth)
         crop=crop.resize((420,round(420*crop.height/crop.width)),Image.Resampling.LANCZOS)
         panel=Image.new('RGB',(crop.width,crop.height+30),(25,30,33))
         panel.paste(crop,(0,30))
@@ -144,7 +156,13 @@ def case_audit(job):
             material['exact_lost_on_shared']-material['exact_lost_off_shared']
             ==replay['scores']['strict']['correct']-baseline['scores']['strict']['correct'])
     source_ledger=offset_audit(candidate,candidate_score,labels)
-    receipt=dict(id=name,cohort=cohort,resample_score=score,
+    original_assembly=read(current/'assembly.json')
+    def incident(rec):
+        return sorted((tuple(sorted(j['chart_ids'])),j.get('kind',j.get('type')))
+                      for j in rec['joins'] if chart['id'] in j['chart_ids'])
+    joins=dict(original=incident(original_assembly),candidate=incident(record),
+               original_selected=original_assembly['selected'],candidate_selected=record['selected'])
+    receipt=dict(id=name,cohort=cohort,resample_score=score,joins=joins,
              resampler_material=material_delta(before,same,ref.truth), candidate_material=material,
              chart=chart['id'],candidate_registration=source_ledger)
     if name in (DEV[0],DEV[1],'front-009-gatehouse-full-noon'):
